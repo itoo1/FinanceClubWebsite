@@ -16,7 +16,7 @@ const GALLERY = [
     src: '/images/galeria/btg-day.webp',
     partner: 'BTG Pactual',
     location: 'Santiago',
-    title: 'Participación del club en el BTG Day: panel con ejecutivos de Investment Advisory y Digital Platforms',
+    title: 'Participación del club en el BTG Day: panel de expertos con ejecutivos de Tesorería, Asset Management y Macro Research',
     year: '2026',
   },
   {
