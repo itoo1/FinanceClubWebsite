@@ -13,6 +13,13 @@ const PILLARS = [
 
 const GALLERY = [
   {
+    src: '/images/galeria/btg-day.webp',
+    partner: 'BTG Pactual',
+    location: 'Santiago',
+    title: 'Participación del club en el BTG Day: panel con ejecutivos de Investment Advisory y Digital Platforms',
+    year: '2026',
+  },
+  {
     src: '/images/galeria/lse-charla.webp',
     partner: 'London School of Economics · Fundación Luksic',
     location: 'Concepción',
