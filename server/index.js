@@ -73,7 +73,7 @@ app.get('/api/news',     (req, res) => res.json(NEWS));
 const MEMBERS = [
   // ─── Directiva ───
   { id:1,  name:'Benjamín Pérez',    role:'Presidente',                         career:'Economía',             year:'4.º', area:'Banca de Inversión',      avatar:'BP', photo:'/images/directiva/benjamin-perez.webp', bio:'Lidera la estrategia general del club y representa a la organización ante la facultad y los socios institucionales.' , linkedin:'' },
-  { id:2,  name:'Javiera Espinoza',   role:'Vicepresidenta',                      career:'Administración',        year:'4.º', area:'Macro & FX',           avatar:'JE', photo:'/images/directiva/javiera-espinoza.webp', bio:'Coordina las áreas internas del club y supervisa la calidad de los contenidos académicos producidos por los socios.' , linkedin:'' },
+  { id:2,  name:'Javiera Espinoza',   role:'Vicepresidenta',                      career:'Administración',        year:'4.º', area:'Banca de Inversión',           avatar:'JE', photo:'/images/directiva/javiera-espinoza.webp', bio:'Coordina las áreas internas del club y supervisa la calidad de los contenidos académicos producidos por los socios.' , linkedin:'' },
   { id:3,  name:'Claudio San Martín', role:'Director de Relaciones Corporativas', career:'Administración',        year:'5.º', area:'Banca de Inversión',  avatar:'CS', photo:'/images/directiva/claudio-san-martin.webp', bio:'Gestiona vínculos con empresas, instituciones financieras y partners para abrir oportunidades a los miembros.' , linkedin:'' },
   { id:4,  name:'Macarena Pereira',  role:'Directora de Comunicación',            career:'Administración',        year:'4.º', area:'Comunicaciones',      avatar:'MP', photo:'/images/directiva/macarena-pereira.webp', bio:'Responsable de la identidad visual del club, redes sociales y comunicación pública de las actividades.' , linkedin:'' },
   { id:5,  name:'Ignacia Inostroza', role:'Directora de Eventos y Formación',    career:'Ingeniería Comercial', year:'3.º', area:'Formación',            avatar:'II', photo:'/images/directiva/ignacia-inostroza.webp', bio:'Planifica el calendario de talleres, charlas y formación técnica que reciben los miembros durante el semestre.' , linkedin:'' },
@@ -93,6 +93,16 @@ const MEMBERS = [
   { id:17, name:'Jaasiel Cea',               role:'Miembro', career:'Ingeniería Comercial', year:'3.º', area:'Renta Variable', avatar:'JC', bio:'', linkedin:'' },
   { id:18, name:'Camilo Torres Vasquez',         role:'Miembro', career:'Ingeniería Comercial', year:'4.º', area:'Renta Variable', avatar:'CT', bio:'', linkedin:'' },
   { id:19, name:'Angelina Toledo Villa',         role:'Miembro', career:'Ingeniería Comercial', year:'2.º', area:'Renta Variable', avatar:'AT', bio:'', linkedin:'' },
+  { id:20, name:'Gustavo Osvaldo Poo Barra',          role:'Miembro', career:'Ingeniería Civil Industrial', year:'4.º', area:'Renta Variable', avatar:'GP', bio:'', linkedin:'' },
+  { id:21, name:'Rafael Hernán Vega Ríos',            role:'Miembro', career:'Ingeniería Comercial',        year:'3.º', area:'Renta Variable', avatar:'RV', bio:'', linkedin:'' },
+  { id:22, name:'Diego Esteban Inzunza Silva',        role:'Miembro', career:'Ingeniería Civil Industrial', year:'4.º', area:'Renta Variable', avatar:'DI', bio:'', linkedin:'' },
+  { id:23, name:'Branco Luis Angel Paredes Subiabre', role:'Miembro', career:'Ingeniería Comercial',        year:'4.º', area:'Renta Variable', avatar:'BP', bio:'', linkedin:'' },
+  { id:24, name:'Nathalia Isidora Rivera Obreque',    role:'Miembro', career:'Ingeniería Comercial',        year:'3.º', area:'Renta Variable', avatar:'NR', bio:'', linkedin:'' },
+  { id:25, name:'Martina Alondra Arrepol San Martín', role:'Miembro', career:'Ingeniería Comercial',        year:'4.º', area:'Renta Variable', avatar:'MA', bio:'', linkedin:'' },
+  { id:26, name:'María-Gracia Marlene Cabrera',       role:'Miembro', career:'Ingeniería Comercial',        year:'3.º', area:'Renta Variable', avatar:'MC', bio:'', linkedin:'' },
+  { id:27, name:'Catalina Antonia Ruiz Ruiz',         role:'Miembro', career:'Ingeniería Comercial',        year:'5.º', area:'Renta Variable', avatar:'CR', bio:'', linkedin:'' },
+  { id:28, name:'Constanza Belén Chandía Cabrera',    role:'Miembro', career:'Ingeniería Comercial',        year:'3.º', area:'Renta Variable', avatar:'CC', bio:'', linkedin:'' },
+  { id:29, name:'Guido Leon Salazar Saint-Jour',      role:'Miembro', career:'Ingeniería Civil Industrial', year:'5.º', area:'Renta Variable', avatar:'GS', bio:'', linkedin:'' },
 ];
 
 const EVENTS = [
@@ -100,7 +110,6 @@ const EVENTS = [
   { id:7, day:'12', month:'AGO', name:'Get to Know Santiago',             time:'19:30', location:'Santiago',          format:'Presencial', category:'Conferencia', desc:'Evento organizado por Bain & Company. Instancia de networking y acercamiento a la industria de consultoría estratégica.', image:'', type:'club' },
   { id:8, day:'19', month:'AGO', name:'Inicio Certificación Bloomberg Market Concepts', time:'12:15', location:'Lab. Finanzas · FACEA', format:'Presencial', category:'Inscripción', desc:'Comienzo del proceso de certificación oficial Bloomberg Market Concepts (BMC). Sesiones el 19 y 20 de agosto en el Laboratorio de Finanzas.', image:'', type:'club' },
   { id:9, day:'31', month:'AGO', name:'Vinculación con estudiantes de primer y segundo año', time:'12:15', location:'Universidad de Concepción', format:'Presencial', category:'Conferencia', desc:'Actividad de vinculación abierta a estudiantes de primer y segundo año de la Universidad de Concepción. Instancia para conocer el club, sus áreas de trabajo y las oportunidades de formación en finanzas.', image:'', type:'club' },
-  { id:10, day:'12', month:'OCT', name:'Inicio Torneo Interuniversitario de Trading', time:'00:00', location:'Online · Plataforma XTB', format:'Online', category:'Competición', desc:'Comienzo oficial del Torneo Interuniversitario de Trading organizado por FEN Investment Group y XTB. Participan equipos de las principales universidades del país.', image:'', type:'club' },
 ];
 
 // Eventos externos recomendados — organizados por terceros (no por el club)
