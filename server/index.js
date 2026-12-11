@@ -103,6 +103,7 @@ const MEMBERS = [
   { id:27, name:'Catalina Antonia Ruiz Ruiz',         role:'Miembro', career:'Ingeniería Comercial',        year:'5.º', area:'Renta Variable', avatar:'CR', bio:'', linkedin:'' },
   { id:28, name:'Constanza Belén Chandía Cabrera',    role:'Miembro', career:'Ingeniería Comercial',        year:'3.º', area:'Renta Variable', avatar:'CC', bio:'', linkedin:'' },
   { id:29, name:'Guido Leon Salazar Saint-Jour',      role:'Miembro', career:'Ingeniería Civil Industrial', year:'5.º', area:'Renta Variable', avatar:'GS', bio:'', linkedin:'' },
+  { id:30, name:'Stefano Erazo',                      role:'Miembro', career:'Ingeniería Civil Industrial', year:'3.º', area:'Renta Variable', avatar:'SE', bio:'', linkedin:'' },
 ];
 
 const EVENTS = [
