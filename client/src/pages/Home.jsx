@@ -238,14 +238,13 @@ export default function Home() {
           <div className={`${s.sectionHeader} reveal`}>
             <div>
               <div className={s.sectionLabel}>Sobre el Club</div>
-              <h2 className={s.sectionTitle}>Formando analistas<br /><em>con criterio propio</em></h2>
+              <h2 className={s.sectionTitle}>Una nueva generación<br /><em>de analistas</em></h2>
             </div>
           </div>
 
           <blockquote className={`${s.leadQuote} reveal`}>
-            Desde 2026, cultivamos el pensamiento crítico y las habilidades técnicas
-            necesarias para navegar la complejidad de los mercados modernos.{' '}
-            <strong>Profesionalidad, tecnología y análisis cuantitativo.</strong>
+            Formamos a los profesionales que marcarán la próxima década del mercado chileno.{' '}
+            <strong>Rigor cuantitativo, criterio institucional y una red que trasciende la universidad.</strong>
           </blockquote>
 
           <div className={s.pillarGrid}>

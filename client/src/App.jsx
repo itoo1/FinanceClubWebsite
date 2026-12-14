@@ -19,6 +19,32 @@ function ScrollToTop() {
   return null
 }
 
+/* Scroll-progress bar: barra fina azul arriba del todo que avanza con el scroll */
+function ScrollProgress() {
+  const ref = React.useRef(null)
+  React.useEffect(() => {
+    let raf = 0
+    const update = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const h = document.documentElement
+        const max = h.scrollHeight - h.clientHeight
+        const p = max > 0 ? window.scrollY / max : 0
+        if (ref.current) ref.current.style.setProperty('--p', String(p))
+      })
+    }
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    update()
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+  return <div ref={ref} className="scrollProgress" aria-hidden="true" />
+}
+
 function PageWrapper({ children }) {
   const [visible, setVisible] = React.useState(false)
   React.useEffect(() => {
@@ -55,6 +81,7 @@ export default function App() {
   return (
     <>
       <ScrollToTop />
+      <ScrollProgress />
       <Header />
       <AnimatedRoutes />
       <Footer />
