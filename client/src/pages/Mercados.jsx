@@ -15,13 +15,6 @@ const FALLBACK = [
   {sym:'Cobre',price:4.58,chg:0.73,high:4.62,low:4.51},{sym:'VIX',price:14.23,chg:-0.31,high:14.9,low:13.8},
 ]
 
-const LAB_STATS = [
-  { k: '18', l: 'Instrumentos', d: 'Índices, divisas, materias primas, cripto y acciones' },
-  { k: '4',  l: 'Estrategias', d: 'Tendencia, reversión, ruptura y arbitraje estadístico' },
-  { k: '3',  l: 'Pares cointegrados', d: 'KO/PEP · ES/NQ · EUR/GBP' },
-  { k: '95 %', l: 'VaR paramétrico', d: 'Riesgo agregado en R, con Kelly y correlaciones' },
-]
-
 const HOW = [
   { n: '01', t: 'Un mercado con estructura', b: 'Factor de mercado con betas, volatilidad estocástica, regímenes de tendencia y rango, saltos y pares cointegrados. Suficiente estructura para que una estrategia tenga algo que encontrar.' },
   { n: '02', t: 'Señales con probabilidad', b: 'Cada estrategia propone operaciones con probabilidad calibrada contra su historial, retorno esperado en múltiplos de R y tamaño Kelly. Las que no superan el umbral se filtran.' },
@@ -64,29 +57,16 @@ export default function Mercados() {
   return (
     <main className={s.page}>
 
-      {/* ── Encabezado editorial ── */}
-      <header className={s.hero}>
-        <div className={s.heroInner}>
-          <div className={s.heroText}>
-            <div className={s.eyebrow}><span className={s.eyebrowDot} />FC Lab · Entorno simulado</div>
-            <h1 className={s.title}>Simulador de <em>mercados</em></h1>
-            <p className={s.lead}>
-              El entorno de práctica del Finance Club. Un motor que simula 18 instrumentos y corre cuatro
-              estrategias cuantitativas en tiempo real: emite señales, gestiona posiciones y mide el riesgo,
-              para aprender a leer un mercado antes de operar uno real.
-            </p>
-          </div>
-          <div className={s.heroStats}>
-            {LAB_STATS.map(m => (
-              <div key={m.l} className={s.heroStat}>
-                <div className={s.heroStatK}>{m.k}</div>
-                <div className={s.heroStatL}>{m.l}</div>
-                <div className={s.heroStatD}>{m.d}</div>
-              </div>
-            ))}
-          </div>
+      {/* ── Aviso: plataforma simulada ── */}
+      <div className={s.notice}>
+        <div className={s.noticeInner}>
+          <span className={s.noticeTag}><span className={s.noticeDot} />FC Lab</span>
+          <span className={s.noticeText}>
+            Plataforma de mercado simulado con fines educativos. Los precios, señales y resultados son sintéticos
+            y no constituyen recomendaciones de inversión.
+          </span>
         </div>
-      </header>
+      </div>
 
       {/* ── Terminal en vivo ── */}
       <section className={s.termSection}>
