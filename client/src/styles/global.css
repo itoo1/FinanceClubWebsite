@@ -95,7 +95,7 @@ body::before {
 }
 
 /* Hover magnético-visual en todos los botones <button> o enlaces con clase que incluya "Btn" */
-button, a[class*="Btn"], a[class*="btn"] {
+button:not(.q-root *), a[class*="Btn"], a[class*="btn"] {
   transition: background .25s cubic-bezier(.22,1,.36,1),
               color .25s cubic-bezier(.22,1,.36,1),
               transform .4s cubic-bezier(.22,1,.36,1),
@@ -105,16 +105,16 @@ button, a[class*="Btn"], a[class*="btn"] {
   overflow: hidden;
   isolation: isolate;
 }
-button:hover, a[class*="Btn"]:hover, a[class*="btn"]:hover {
+button:not(.q-root *):hover, a[class*="Btn"]:hover, a[class*="btn"]:hover {
   transform: translateY(-2px);
 }
-button:active, a[class*="Btn"]:active, a[class*="btn"]:active {
+button:not(.q-root *):active, a[class*="Btn"]:active, a[class*="btn"]:active {
   transform: translateY(0);
   transition: transform .12s;
 }
 
 /* Shimmer: línea de brillo recorre el botón al hover */
-button::after, a[class*="Btn"]::after, a[class*="btn"]::after {
+button:not(.q-root *)::after, a[class*="Btn"]::after, a[class*="btn"]::after {
   content: "";
   position: absolute;
   top: 0; left: -120%;
@@ -126,7 +126,7 @@ button::after, a[class*="Btn"]::after, a[class*="btn"]::after {
   pointer-events: none;
   z-index: 0;
 }
-button:hover::after, a[class*="Btn"]:hover::after, a[class*="btn"]:hover::after {
+button:not(.q-root *):hover::after, a[class*="Btn"]:hover::after, a[class*="btn"]:hover::after {
   left: 160%;
 }
 
@@ -134,7 +134,7 @@ button:hover::after, a[class*="Btn"]:hover::after, a[class*="btn"]:hover::after 
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; filter: none; transition: none; }
   body::before, .scrollProgress { display: none; }
-  button::after, a[class*="Btn"]::after, a[class*="btn"]::after { display: none; }
+  button:not(.q-root *)::after, a[class*="Btn"]::after, a[class*="btn"]::after { display: none; }
   html { scroll-behavior: auto; }
 }
 

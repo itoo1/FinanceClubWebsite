@@ -63,6 +63,33 @@ app.get('/api/market',  (req, res) => {
   res.json({ quotes: marketCache.data, updatedAt: marketCache.updatedAt });
 });
 
+// ─── FC LAB · precios reales para anclar el simulador ───────────────────────
+// El motor corre en el navegador; solo arranca desde estos precios (si fallan, usa los de respaldo).
+const LAB_QUOTES = ['^GSPC','^NDX','EURUSD=X','GBPUSD=X','JPY=X','CLP=X','GC=F','CL=F','HG=F',
+                    'BTC-USD','ETH-USD','NVDA','AAPL','MSFT','JPM','KO','PEP','SQM'];
+let labAnchors = { anchors: {}, updatedAt: 0 };
+
+async function refreshLabAnchors() {
+  const results = await Promise.allSettled(LAB_QUOTES.map(async (q) => {
+    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(q)}?range=1d&interval=1d`;
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 6000 });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = await r.json();
+    const p = j?.chart?.result?.[0]?.meta?.regularMarketPrice;
+    if (!(typeof p === 'number' && p > 0)) throw new Error('sin precio');
+    return [q, p];
+  }));
+  const anchors = Object.fromEntries(results.filter(r => r.status === 'fulfilled').map(r => r.value));
+  if (Object.keys(anchors).length) labAnchors = { anchors, updatedAt: Date.now() };
+}
+
+app.get('/api/lab/anchors', async (req, res) => {
+  if (Date.now() - labAnchors.updatedAt > 10 * 60_000) {
+    try { await refreshLabAnchors(); } catch {}
+  }
+  res.json(labAnchors);
+});
+
 app.get('/api/members',  (req, res) => res.json(MEMBERS));
 app.get('/api/events',   (req, res) => res.json(EVENTS));
 app.get('/api/industry-events', (req, res) => res.json(INDUSTRY_EVENTS));
