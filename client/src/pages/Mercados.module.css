@@ -281,8 +281,8 @@
 /* ══════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════ */
-/* Bajo 1280 px la terminal apila sus paneles: el marco crece y la página hace el scroll */
-@media (max-width: 1279px) {
+/* Bajo 1024 px la terminal apila sus paneles: el marco crece y la página hace el scroll */
+@media (max-width: 1023px) {
   .termFrame { height: auto; overflow: visible; }
   .termFrame:fullscreen { overflow: auto; }
   .termHint { display: none; }
