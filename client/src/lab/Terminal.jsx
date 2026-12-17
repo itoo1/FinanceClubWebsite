@@ -1,3 +1,4 @@
+import "@fontsource-variable/inter/index.css";
 import "./lab.css";
 import { useEffect, useRef, useState } from "react";
 import { SESSIONS, sessionState } from "./sessions";

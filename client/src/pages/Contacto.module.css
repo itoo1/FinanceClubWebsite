@@ -1,14 +1,14 @@
 .page { min-height: calc(100vh - 120px); }
 .header { background: var(--surface); border-bottom: 1px solid var(--border2); padding: 64px 48px; }
-.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 6px; font-family: var(--sans); }
-.title { font-family: var(--serif); font-size: 52px; font-weight: 400; color: var(--white); letter-spacing: -0.02em; margin-bottom: 8px; }
+.eyebrow { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; font-family: var(--sans); }
+.title { font-family: var(--serif); font-size: 52px; font-weight: 700; color: var(--white); letter-spacing: -.02em; margin-bottom: 8px; }
 .subtitle { font-size: 14px; color: var(--text-sec); max-width: 640px; line-height: 1.6; }
 
 .grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 480px; }
 .left { padding: 48px 24px; border-right: 1px solid var(--border); }
 .right { padding: 48px 24px; background: var(--bg2); }
 
-.secTitle { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 24px; border-bottom: 1px solid var(--border2); padding-bottom: 12px; }
+.secTitle { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 24px; border-bottom: 1px solid var(--border2); padding-bottom: 12px; }
 
 .infoRow { display: grid; grid-template-columns: 120px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--border); align-items: start; }
 .infoRow:first-of-type { border-top: 1px solid var(--border); }
@@ -23,7 +23,7 @@
 .bulletAccent { color: var(--accent); font-weight: 700; flex-shrink: 0; }
 
 .formBox { background: var(--surface); border: 1px solid var(--border2); border-top: 3px solid var(--accent); padding: 32px; }
-.formTitle { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 24px; }
+.formTitle { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--white); margin-bottom: 24px; }
 .form { display: flex; flex-direction: column; gap: 16px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .label { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-family: var(--sans); }
@@ -31,7 +31,7 @@
 .input:focus { border-color: var(--accent); }
 .input::placeholder { color: var(--muted); }
 
-.submitBtn { font-size: 13.5px; font-weight: 500; letter-spacing: 0.01em; text-transform: none; color: #fff; background: var(--accent); border: none; padding: 14px; cursor: pointer; transition: opacity .2s; font-family: var(--sans); margin-top: 4px; }
+.submitBtn { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--accent); border: none; padding: 14px; cursor: pointer; transition: opacity .2s; font-family: var(--sans); margin-top: 4px; }
 .submitBtn:hover:not(:disabled) { opacity: .85; }
 .submitBtn:disabled { opacity: .7; cursor: not-allowed; }
 .done { background: var(--green) !important; }
