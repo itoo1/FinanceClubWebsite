@@ -724,7 +724,3 @@ img.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: 
 .division-row .mini-tags span:first-child { font-size: 11px; opacity: .8; grid-column: auto; }
 @media (max-width: 480px) { .hero-media h1 { font-size: 42px; max-width: none; right: 24px; } }
 
-/* Logo con F blanca sobre header blanco: va dentro de una insignia oscura */
-.site-header .logo img { width: 44px; height: 44px; padding: 7px 8px; background: #0b1426; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06), 0 6px 16px -8px rgba(8,34,90,.5); transition: transform .3s var(--ease); }
-.site-header .logo:hover img { transform: rotate(-4deg) scale(1.04); }
-@media (max-width: 900px) { .site-header .logo img { width: 38px; height: 38px; padding: 6px 7px; } }
