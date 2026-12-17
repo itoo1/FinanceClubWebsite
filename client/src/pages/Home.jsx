@@ -45,13 +45,24 @@ export default function Home() {
       </div>
 
       <section className="about reveal" data-from="zoom" style={{ marginTop: 24 }}>
-        <div className="label reveal" data-from="left" style={{ '--d': '300ms' }}>Sobre el club</div>
+        <div className="about-side">
+          <div className="eyebrow reveal" data-from="left" style={{ '--d': '200ms' }}>Sobre el club</div>
+          <ul className="about-facts" data-stagger="120">
+            <li className="reveal" data-from="left"><strong>UdeC</strong><span>Universidad de Concepción · FACEA</span></li>
+            <li className="reveal" data-from="left"><strong>4</strong><span>Equipos de análisis</span></li>
+            <li className="reveal" data-from="left"><strong>Quant</strong><span>Datos, modelos y programación</span></li>
+          </ul>
+        </div>
         <div>
           <SplitText
             className="h-md"
             text="Potenciamos el desarrollo profesional en la industria financiera. Conectamos a la Universidad de Concepción con la industria."
             delay={200}
           />
+          <p className="lead reveal about-lead" data-from="up" style={{ '--d': '700ms' }}>
+            Investigamos los mercados con el mismo rigor que una mesa cuantitativa: hipótesis claras, datos limpios,
+            backtesting y revisión entre equipos. Y llevamos ese trabajo a charlas, visitas y proyectos con la industria.
+          </p>
           <div className="reveal" data-from="up" style={{ '--d': '900ms', marginTop: 36 }}>
             <Link to="/club" className="btn btn--blue">Conoce el club</Link>
           </div>

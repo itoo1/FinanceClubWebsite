@@ -723,3 +723,24 @@ img.fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: 
 .division-row .mini-tags span:first-child { font-size: 11px; opacity: .8; grid-column: auto; }
 @media (max-width: 480px) { .hero-media h1 { font-size: 42px; max-width: none; right: 24px; } }
 
+
+/* Hero: borde azul que se despliega junto al texto de presentación */
+.hero-intro p { position: relative; padding-left: 22px; }
+.hero-intro p::before { content: ""; position: absolute; left: 0; top: 2px; bottom: 2px; width: 3px; background: var(--blue); transform: scaleY(0); transform-origin: 50% 0; transition: transform 1.1s var(--ease) 1.1s; }
+.hero-intro.in p::before { transform: scaleY(1); }
+
+/* Sobre el club: columna izquierda con datos clave */
+.about { grid-template-columns: minmax(240px, 1fr) 3fr; gap: clamp(32px, 5vw, 80px); align-items: start; }
+.about-side .eyebrow { margin-bottom: 28px; }
+.about-facts { list-style: none; display: grid; gap: 22px; }
+.about-facts li { border-left: 3px solid var(--blue); padding: 2px 0 2px 16px; }
+.about-facts strong { display: block; font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.05; color: var(--navy); }
+.about-facts span { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+@media (max-width: 900px) {
+  .about { grid-template-columns: 1fr; }
+  .about-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .about-facts strong { font-size: 26px; }
+}
+@media (max-width: 480px) { .about-facts { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .hero-intro p::before { transform: none; transition: none; } }
+.about-lead { margin-top: 28px; max-width: 640px; color: var(--ink); }
