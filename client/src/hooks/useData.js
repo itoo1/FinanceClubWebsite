@@ -1,4 +1,5 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useMemo } from 'react'
+import { FALLBACK_QUOTES, SYMBOL_GROUP } from '../content'
 
 const API = import.meta.env.VITE_API_URL || 'https://financeclubwebsite-production.up.railway.app'
 
@@ -18,7 +19,12 @@ export function useMarket() {
   }, [])
 
   useEffect(() => { fetch_(); const id = setInterval(fetch_, 60_000); return () => clearInterval(id) }, [fetch_])
-  return { ...data, loading, error, refresh: fetch_ }
+  const live = (data.quotes?.length || 0) >= 4
+  const quotes = useMemo(
+    () => (live ? data.quotes : FALLBACK_QUOTES).map(q => ({ ...q, group: SYMBOL_GROUP[q.sym] })),
+    [live, data.quotes]
+  )
+  return { quotes, updatedAt: data.updatedAt, live, loading, error, refresh: fetch_ }
 }
 
 function useSimple(path) {

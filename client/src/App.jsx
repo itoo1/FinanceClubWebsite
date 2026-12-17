@@ -1,90 +1,71 @@
-import React from 'react'
+import { useEffect } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
-import Header     from './components/Header'
-import Footer     from './components/Footer'
-import Home       from './pages/Home'
+import Header from './components/Header'
+import Footer from './components/Footer'
+import Motion from './components/Motion'
+import Home from './pages/Home'
+import Club from './pages/Club'
+import Noticias from './pages/Noticias'
 import Directorio from './pages/Directorio'
-import Mercados   from './pages/Mercados'
-import Eventos    from './pages/Eventos'
-import Research   from './pages/Research'
-import Contacto   from './pages/Contacto'
+import Mercados from './pages/Mercados'
+import Eventos from './pages/Eventos'
+import Research from './pages/Research'
+import Contacto from './pages/Contacto'
 import Privacidad from './pages/Privacidad'
+import NotFound from './pages/NotFound'
 
-function ScrollToTop() {
-  const location = useLocation()
-  React.useEffect(() => {
+const TITLES = {
+  '/': 'Finance Club | Club de Finanzas UdeC · Universidad de Concepción',
+  '/club': 'El Club | Finance Club UdeC',
+  '/noticias': 'Noticias | Finance Club UdeC',
+  '/mercados': 'Mercados · FC Lab | Finance Club UdeC',
+  '/research': 'Research | Finance Club UdeC',
+  '/eventos': 'Eventos | Finance Club UdeC',
+  '/directorio': 'Directorio | Finance Club UdeC',
+  '/contacto': 'Únete al club | Finance Club UdeC',
+  '/privacidad': 'Privacidad y términos | Finance Club UdeC',
+}
+
+// Sube al inicio al cambiar de página, o baja al ancla (#seccion) si la hay
+function ScrollManager() {
+  const { pathname, hash } = useLocation()
+  useEffect(() => {
+    document.title = TITLES[pathname] || 'Página no encontrada | Finance Club UdeC'
+    if (hash) {
+      const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120)
+      return () => clearTimeout(t)
+    }
     window.scrollTo(0, 0)
-  }, [location.pathname])
+  }, [pathname, hash])
   return null
 }
 
-/* Scroll-progress bar: barra fina azul arriba del todo que avanza con el scroll */
-function ScrollProgress() {
-  const ref = React.useRef(null)
-  React.useEffect(() => {
-    let raf = 0
-    const update = () => {
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const h = document.documentElement
-        const max = h.scrollHeight - h.clientHeight
-        const p = max > 0 ? window.scrollY / max : 0
-        if (ref.current) ref.current.style.setProperty('--p', String(p))
-      })
-    }
-    window.addEventListener('scroll', update, { passive: true })
-    window.addEventListener('resize', update)
-    update()
-    return () => {
-      window.removeEventListener('scroll', update)
-      window.removeEventListener('resize', update)
-      cancelAnimationFrame(raf)
-    }
-  }, [])
-  return <div ref={ref} className="scrollProgress" aria-hidden="true" />
-}
-
-function PageWrapper({ children }) {
-  const [visible, setVisible] = React.useState(false)
-  React.useEffect(() => {
-    const id = setTimeout(() => setVisible(true), 30)
-    return () => clearTimeout(id)
-  }, [])
-  return (
-    <div style={{
-      opacity: visible ? 1 : 0,
-      transform: visible ? 'none' : 'translateY(10px)',
-      transition: 'opacity 0.45s ease, transform 0.45s ease',
-    }}>
-      {children}
-    </div>
-  )
-}
-
-function AnimatedRoutes() {
+export default function App() {
   const location = useLocation()
   return (
-    <Routes location={location} key={location.pathname}>
-      <Route path="/"            element={<PageWrapper><Home /></PageWrapper>}       />
-      <Route path="/directorio"  element={<PageWrapper><Directorio /></PageWrapper>} />
-      <Route path="/mercados"    element={<PageWrapper><Mercados /></PageWrapper>}   />
-      <Route path="/eventos"     element={<PageWrapper><Eventos /></PageWrapper>}    />
-      <Route path="/research"    element={<PageWrapper><Research /></PageWrapper>}   />
-      <Route path="/contacto"    element={<PageWrapper><Contacto /></PageWrapper>}   />
-      <Route path="/privacidad"  element={<PageWrapper><Privacidad /></PageWrapper>} />
-    </Routes>
-  )
-}
-
-export default function App() {
-  return (
     <>
-      <ScrollToTop />
-      <ScrollProgress />
+      <a href="#contenido" className="skip">Saltar al contenido</a>
+      <ScrollManager />
       <Header />
-      <AnimatedRoutes />
+      <main id="contenido">
+        <div className="page-enter" key={location.pathname}>
+          <Routes location={location}>
+            <Route path="/" element={<Home />} />
+            <Route path="/club" element={<Club />} />
+            <Route path="/noticias" element={<Noticias />} />
+            <Route path="/mercados" element={<Mercados />} />
+            <Route path="/research" element={<Research />} />
+            <Route path="/eventos" element={<Eventos />} />
+            <Route path="/directorio" element={<Directorio />} />
+            <Route path="/contacto" element={<Contacto />} />
+            <Route path="/privacidad" element={<Privacidad />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
+      </main>
       <Footer />
+      <Motion />
       <Analytics />
     </>
   )

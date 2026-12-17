@@ -163,7 +163,7 @@ function EngineBar({ q, follow, onFollow }) {
     return (<div className="q-scroll flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-[var(--q-line)] bg-[#0d0e11]">
       <div className="flex items-center gap-2 border-r border-[var(--q-line)] px-3">
         <span className={`h-2 w-2 rounded-full ${live ? "live-dot bg-[var(--q-up)]" : "bg-[var(--q-down)]"}`}/>
-        <span className="whitespace-nowrap text-[11.5px] font-semibold tracking-[0.04em] text-white">Motor quant</span>
+        <span className="whitespace-nowrap text-[11.5px] font-semibold tracking-[0.04em] text-white q-title">Motor quant</span>
         <span className={`whitespace-nowrap text-[11px] ${live ? "q-up" : "q-down"}`}>{live ? "En vivo" : q.status === "connecting" ? "Conectando" : q.status === "stale" ? "Reconectando" : "Sin conexión"}</span>
       </div>
       {items.map(([k, v, cl]) => (<div key={k} className="flex items-center gap-2 whitespace-nowrap border-r border-[var(--q-line)] px-2.5 text-[11.5px]">

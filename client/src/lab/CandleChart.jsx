@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchBars, fx, fxs, clock, useBars, useTicks } from "./store";
 import { Seg, Sep } from "./ui";
-const C = { up: "#2fc26e", down: "#f2504b", gold: "#ff9a1f", blue: "#4f8cff", violet: "#b48cff", line: "#7b8fff", grid: "#1b1d22", axis: "#7a7f88", text: "#e4e6ea", panel: "#111215", ink: "#0a0b0d" };
+const C = { up: "#0c8a52", down: "#d23b3b", gold: "#b86a00", blue: "#144aa5", violet: "#7b4fd0", line: "#3557c9", grid: "#eef0f3", axis: "#6b7380", text: "#0f1c33", panel: "#ffffff", ink: "#ffffff" };
 const MONO = "var(--font-sans)";
 const SPANS = [60, 120, 240];
 export function CandleChart({ sym, digits, spread, signals }) {
@@ -181,12 +181,12 @@ export function CandleChart({ sym, digits, spread, signals }) {
                   {fx(v, d)}
                 </text>
               </g>))}
-            <line x1={plotW} x2={plotW} y1={0} y2={H1 + H2} stroke="#2a2d33"/>
+            <line x1={plotW} x2={plotW} y1={0} y2={H1 + H2} stroke="#dfe3e8"/>
             {/* eje de tiempo */}
             <g transform={`translate(0, ${H1 + H2})`}>
-              <line x1={0} x2={plotW} y1={0} y2={0} stroke="#2a2d33"/>
+              <line x1={0} x2={plotW} y1={0} y2={0} stroke="#dfe3e8"/>
               {rows.map((r, i) => i % Math.max(1, Math.round(span / 6)) === 0 && X(i) > 24 && X(i) < plotW - 24 ? (<g key={`t${i}`}>
-                    <line x1={X(i)} x2={X(i)} y1={0} y2={4} stroke="#3a3d44"/>
+                    <line x1={X(i)} x2={X(i)} y1={0} y2={4} stroke="#cdd3db"/>
                     <text x={X(i)} y={14} fontSize="10" fill={C.axis} textAnchor="middle" fontFamily={MONO}>
                       {clock(r[0]).slice(0, 5)}
                     </text>
@@ -294,10 +294,10 @@ export function CandleChart({ sym, digits, spread, signals }) {
 
             {/* cruceta */}
             {hover && (<g pointerEvents="none">
-                <line x1={X(hover.i)} x2={X(hover.i)} y1={0} y2={H1 + H2} stroke="#c9ccd2" strokeOpacity="0.35"/>
+                <line x1={X(hover.i)} x2={X(hover.i)} y1={0} y2={H1 + H2} stroke="#08225a" strokeOpacity="0.3"/>
                 {hover.y < H1 && (<>
-                    <line x1={0} x2={plotW} y1={hover.y} y2={hover.y} stroke="#c9ccd2" strokeOpacity="0.35"/>
-                    <rect x={plotW + 1} y={hover.y - 8} width={padR - 2} height="16" fill="#2a3550"/>
+                    <line x1={0} x2={plotW} y1={hover.y} y2={hover.y} stroke="#08225a" strokeOpacity="0.3"/>
+                    <rect x={plotW + 1} y={hover.y - 8} width={padR - 2} height="16" fill="#08225a"/>
                     <text x={plotW + 5} y={hover.y + 3.5} fontSize="10" fill="#fff" fontFamily={MONO}>
                       {fx(invY(hover.y, g), d)}
                     </text>

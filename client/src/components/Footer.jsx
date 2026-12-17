@@ -1,38 +1,38 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
-import s from './Footer.module.css'
+import Logo from './Logo'
+import { EMAIL, NAV, SOCIAL } from '../content'
 
 export default function Footer() {
   return (
-    <footer className={s.footer}>
-      <div className={`container ${s.inner}`}>
-        <div className={s.grid}>
-          <div className={s.brand}>
-            <Link to="/" className={s.logo}>Finance <span>Club</span></Link>
-            <p className={s.tagline}>El espacio de análisis financiero, macroeconomía y mercados de capital para la próxima generación de profesionales.</p>
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="foot-top">
+          <div className="foot-brand">
+            <Logo light />
+            <p>El club de finanzas de la Universidad de Concepción. Finanzas cuantitativas, investigación de mercados y estrategias de inversión.</p>
+            <a href={`mailto:${EMAIL}`} className="link-underline">{EMAIL}</a>
           </div>
-          {[
-            ['Secciones', [['/', 'Inicio'], ['/mercados', 'Mercados'], ['/research', 'Análisis'], ['/directorio', 'Directorio'], ['/eventos', 'Eventos']]],
-            ['Club',      [['/contacto','Únete al Club'], ['/directorio','Equipo'], ['/eventos','Eventos'], ['/contacto','Newsletter'], ['/contacto','Contacto']]],
-            ['Recursos',  [['#','Glosario Financiero'], ['#','Modelos Excel'], ['#','Casos de Estudio'], ['#','Biblioteca'], ['#','Podcasts']]],
-          ].map(([title, links]) => (
-            <div key={title}>
-              <div className={s.colTitle}>{title}</div>
-              <ul className={s.colLinks}>
-                {links.map(([href, label]) => (
-                  <li key={label}><Link to={href}>{label}</Link></li>
+          <div className="foot-cols">
+            {NAV.map((item) => (
+              <ul key={item.href}>
+                <li><Link to={item.href} className="link-underline">{item.label}</Link></li>
+                {item.children.slice(0, 4).map((c) => (
+                  <li key={c.href}><Link to={c.href} className="link-underline">{c.label}</Link></li>
                 ))}
               </ul>
-            </div>
-          ))}
-        </div>
-        <div className={s.bottom}>
-          <span>© 2026 Finance Club · Todos los derechos reservados</span>
-          <div className={s.social}>
-            <a href="https://www.linkedin.com/company/finance-club-udec/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            <a href="https://www.instagram.com/fcudec/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            ))}
           </div>
-          <Link to="/privacidad">Privacidad · Términos</Link>
+        </div>
+        <div className="foot-bottom">
+          <div className="legal">
+            <Link to="/privacidad">Privacidad y términos</Link>
+            <Link to="/contacto">Contacto</Link>
+          </div>
+          <div className="copy">© {new Date().getFullYear()} Finance Club UdeC · FACEA · Universidad de Concepción</div>
+          <div className="social">
+            <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">in</a>
+            <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">ig</a>
+          </div>
         </div>
       </div>
     </footer>

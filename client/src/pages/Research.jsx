@@ -1,52 +1,44 @@
-import { useHeaderOffset } from '../hooks/useHeaderHeight'
-import React, { useState } from 'react'
+import { Link, useSearchParams } from 'react-router-dom'
+import PlainHero from '../components/PlainHero'
+import { RESEARCH_AREAS } from '../content'
 import { useResearch } from '../hooks/useData'
-import s from './Research.module.css'
-
-const AREAS = ['Todos','Macro','Equities','Renta Fija','Quant','ESG']
 
 export default function Research() {
-  const headerOffset = useHeaderOffset()
   const { reports, loading } = useResearch()
-  const [area, setArea] = useState('Todos')
-  const filtered = area === 'Todos' ? reports : reports.filter(r => r.area === area)
+  const [params, setParams] = useSearchParams()
+  const area = params.get('area') || 'Todos'
+  const list = area === 'Todos' ? reports : reports.filter((r) => r.area === area)
 
   return (
-    <main className={s.page}>
-      <div className={s.header}>
-        <div className={s.eyebrow}>Research</div>
-        <h1 className={s.title}>Informes de Análisis</h1>
-        <p className={s.subtitle}>Publicaciones elaboradas por los analistas del club. Acceso libre para miembros registrados.</p>
-      </div>
-      <div className={s.filters} style={{ top: headerOffset }}>
-        {AREAS.map(a => <button key={a} className={`${s.tab} ${area===a?s.tabActive:''}`} onClick={()=>setArea(a)}>{a}</button>)}
-      </div>
-      <div className="container">
-        <div className={s.list}>
-          {loading ? Array(4).fill(null).map((_,i) => (
-            <div key={i} className={s.reportCard}>
-              <div className="skeleton" style={{height:12,width:'20%',marginBottom:12}} />
-              <div className="skeleton" style={{height:22,width:'70%',marginBottom:10}} />
-              <div className="skeleton" style={{height:14,width:'100%',marginBottom:6}} />
-              <div className="skeleton" style={{height:14,width:'80%'}} />
-            </div>
-          )) : filtered.map(r => (
-            <div key={r.id} className={s.reportCard}>
-              <div className={`${s.areaBadge} ${s[`area${r.area.replace(/\s/g,'')}`]}`}>{r.area}</div>
-              <h2 className={s.reportTitle}>{r.title}</h2>
-              <p className={s.abstract}>{r.abstract}</p>
-              <div className={s.reportMeta}>
-                <span className={s.metaAuthor}>{r.author}</span>
-                <span className={s.metaDot}>·</span>
-                <span>{r.date}</span>
-                <span className={s.metaDot}>·</span>
-                <span>{r.pages} páginas</span>
-              </div>
-              <button className={s.downloadBtn}>Descargar PDF →</button>
-            </div>
+    <>
+      <PlainHero eyebrow="Research" title="Informes de análisis">
+        Publicaciones elaboradas por los analistas del club. Acceso libre para miembros registrados.
+      </PlainHero>
+
+      <section className="wrap" style={{ paddingBottom: 112 }}>
+        <div className="filters">
+          <div className="tabs" role="group" aria-label="Filtrar por área">
+            {RESEARCH_AREAS.map((a) => (
+              <button key={a} className="tab" aria-pressed={area === a}
+                onClick={() => setParams(a === 'Todos' ? {} : { area: a }, { preventScrollReset: true })}>
+                {a}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="reports" data-stagger="120">
+          {list.map((r, i) => (
+            <article className="report reveal" data-from={i % 2 ? 'right' : 'left'} key={r.id}>
+              <span className="tag tag--blue" style={{ justifySelf: 'start' }}>{r.area}</span>
+              <h2>{r.title}</h2>
+              <p>{r.abstract}</p>
+              <div className="event-meta"><span>{r.author}</span><span> · </span><span>{r.date}</span><span> · </span><span>{r.pages} páginas</span></div>
+              <Link to={`/contacto?informe=${encodeURIComponent(r.title)}`} className="btn btn--blue">Solicitar informe →</Link>
+            </article>
           ))}
         </div>
-      </div>
-    </main>
+        {!loading && list.length === 0 && <p className="empty">Aún no hay informes en esta área.</p>}
+      </section>
+    </>
   )
 }
