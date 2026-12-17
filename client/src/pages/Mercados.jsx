@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useRef, useState, useEffect } from 'react'
+import React, { Suspense, lazy } from 'react'
 import { useMarket } from '../hooks/useData'
 import { useScrollReveal } from '../hooks/useEffects'
 import s from './Mercados.module.css'
@@ -16,9 +16,9 @@ const FALLBACK = [
 ]
 
 const HOW = [
-  { n: '01', t: 'Un mercado con estructura', b: 'Factor de mercado con betas, volatilidad estocástica, regímenes de tendencia y rango, saltos y pares cointegrados. Suficiente estructura para que una estrategia tenga algo que encontrar.' },
-  { n: '02', t: 'Señales con probabilidad', b: 'Cada estrategia propone operaciones con probabilidad calibrada contra su historial, retorno esperado en múltiplos de R y tamaño Kelly. Las que no superan el umbral se filtran.' },
-  { n: '03', t: 'Gestión hasta el cierre', b: 'Stop, objetivo, break-even tras +1R, salida por tiempo o por reversión. Un cortacircuitos pausa cualquier estrategia que entre en una mala racha.' },
+  { n: '01', t: 'Datos reales', b: 'Barras de 5 minutos de 18 instrumentos —índices, divisas, materias primas, cripto y acciones— leídas desde Yahoo Finance y actualizadas cada minuto.' },
+  { n: '02', t: 'Señales con probabilidad', b: 'Cuatro estrategias cuantitativas evalúan cada barra: tendencia, reversión, ruptura y arbitraje estadístico de pares. Cada señal trae probabilidad, retorno esperado en R y tamaño Kelly.' },
+  { n: '03', t: 'Operaciones de práctica', b: 'El motor lleva cada posición hasta el cierre —stop, objetivo, break-even o tiempo— sin dinero real. Así se mide qué funciona antes de llevarlo a un mercado de verdad.' },
 ]
 
 function fmt(price, sym) {
@@ -42,18 +42,6 @@ export default function Mercados() {
   const live    = quotes.length >= 4
   const display = live ? quotes : FALLBACK
 
-  const frame = useRef(null)
-  const [full, setFull] = useState(false)
-  useEffect(() => {
-    const onChange = () => setFull(document.fullscreenElement === frame.current)
-    document.addEventListener('fullscreenchange', onChange)
-    return () => document.removeEventListener('fullscreenchange', onChange)
-  }, [])
-  const toggleFull = () => {
-    if (document.fullscreenElement) document.exitFullscreen?.()
-    else frame.current?.requestFullscreen?.()
-  }
-
   return (
     <main className={s.page}>
 
@@ -62,29 +50,15 @@ export default function Mercados() {
         <div className={s.noticeInner}>
           <span className={s.noticeTag}><span className={s.noticeDot} />FC Lab</span>
           <span className={s.noticeText}>
-            Plataforma de mercado simulado con fines educativos. Los precios, señales y resultados son sintéticos
-            y no constituyen recomendaciones de inversión.
+            Plataforma educativa. Precios reales de Yahoo Finance (pueden venir con retraso); las señales y operaciones
+            son de práctica, generadas por el motor del Club, y no constituyen recomendaciones de inversión.
           </span>
         </div>
       </div>
 
       {/* ── Terminal en vivo ── */}
       <section className={s.termSection}>
-        <div className={s.termChrome}>
-          <div className={s.termChromeLeft}>
-            <span className={s.termMark}>FC</span>
-            <span className={s.termName}>Terminal FC Lab</span>
-            <span className={s.termSep} />
-            <span className={s.termTag}>Datos sintéticos · tiempo acelerado ×60</span>
-          </div>
-          <div className={s.termChromeRight}>
-            <span className={s.termHint}>Pasa el cursor sobre la terminal para usar ↑ ↓ y F</span>
-            <button type="button" className={s.termFullBtn} onClick={toggleFull}>
-              {full ? 'Salir de pantalla completa' : 'Pantalla completa ⤢'}
-            </button>
-          </div>
-        </div>
-        <div ref={frame} className={`q-root ${s.termFrame}`}>
+        <div className={`q-root ${s.termFrame}`}>
           <Suspense fallback={<TerminalLoading />}>
             <QuantTerminal />
           </Suspense>
@@ -96,7 +70,7 @@ export default function Mercados() {
         <div className={s.howInner}>
           <div className={s.howHead}>
             <div className={s.sectionLabel}>Cómo funciona</div>
-            <h2 className={s.sectionTitle}>Un mercado riguroso,<br /><em>sin riesgo real</em></h2>
+            <h2 className={s.sectionTitle}>Datos reales,<br /><em>operaciones de práctica</em></h2>
           </div>
           <div className={s.howGrid}>
             {HOW.map(h => (
@@ -107,10 +81,6 @@ export default function Mercados() {
               </div>
             ))}
           </div>
-          <p className={s.howNote}>
-            Los precios, señales y resultados del simulador son <strong>sintéticos</strong>: no son precios reales
-            ni recomendaciones de inversión. El motor arranca desde cotizaciones reales del día y desde ahí simula.
-          </p>
         </div>
       </section>
 

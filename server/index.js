@@ -63,31 +63,63 @@ app.get('/api/market',  (req, res) => {
   res.json({ quotes: marketCache.data, updatedAt: marketCache.updatedAt });
 });
 
-// ─── FC LAB · precios reales para anclar el simulador ───────────────────────
-// El motor corre en el navegador; solo arranca desde estos precios (si fallan, usa los de respaldo).
+// ─── FC LAB · barras reales de Yahoo Finance para la terminal ────────────────
+// La terminal (motor de estrategias) corre en el navegador; este endpoint le entrega barras de 5 minutos
+// de los 18 instrumentos. Se consulta Yahoo como máximo una vez por minuto, sin importar cuántos usuarios haya.
 const LAB_QUOTES = ['^GSPC','^NDX','EURUSD=X','GBPUSD=X','JPY=X','CLP=X','GC=F','CL=F','HG=F',
                     'BTC-USD','ETH-USD','NVDA','AAPL','MSFT','JPM','KO','PEP','SQM'];
-let labAnchors = { anchors: {}, updatedAt: 0 };
+const LAB_TTL_MS = 60_000;
+const LAB_KEEP_BARS = 320;
+let labFeed = { updatedAt: 0, symbols: {} };
+let labRefreshing = null;
 
-async function refreshLabAnchors() {
-  const results = await Promise.allSettled(LAB_QUOTES.map(async (q) => {
-    const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(q)}?range=1d&interval=1d`;
-    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 6000 });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const j = await r.json();
-    const p = j?.chart?.result?.[0]?.meta?.regularMarketPrice;
-    if (!(typeof p === 'number' && p > 0)) throw new Error('sin precio');
-    return [q, p];
-  }));
-  const anchors = Object.fromEntries(results.filter(r => r.status === 'fulfilled').map(r => r.value));
-  if (Object.keys(anchors).length) labAnchors = { anchors, updatedAt: Date.now() };
+async function fetchLabChart(q) {
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(q)}?range=5d&interval=5m&includePrePost=false`;
+  const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0' }, timeout: 8000 });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  const j = await r.json();
+  const res = j?.chart?.result?.[0];
+  const ts = res?.timestamp || [];
+  const qd = res?.indicators?.quote?.[0] || {};
+  const bars = [];
+  for (let i = 0; i < ts.length; i++) {
+    const o = qd.open?.[i], h = qd.high?.[i], l = qd.low?.[i], c = qd.close?.[i];
+    if ([o, h, l, c].some(x => typeof x !== 'number' || !isFinite(x))) continue;
+    const r7 = (x) => Number(x.toPrecision(7));
+    bars.push([ts[i], r7(o), r7(h), r7(l), r7(c), Math.round(qd.volume?.[i] || 0)]);
+  }
+  const meta = res?.meta || {};
+  // Cierre anterior = último cierre antes del inicio de la sesión actual
+  const sessionStart = meta.currentTradingPeriod?.regular?.start;
+  let prevClose = null;
+  if (sessionStart) for (let i = bars.length - 1; i >= 0; i--) if (bars[i][0] < sessionStart) { prevClose = bars[i][4]; break; }
+  return {
+    price: typeof meta.regularMarketPrice === 'number' ? meta.regularMarketPrice : (bars.length ? bars[bars.length - 1][4] : null),
+    prevClose: prevClose ?? meta.chartPreviousClose ?? null,
+    bars: bars.slice(-LAB_KEEP_BARS),
+  };
 }
 
-app.get('/api/lab/anchors', async (req, res) => {
-  if (Date.now() - labAnchors.updatedAt > 10 * 60_000) {
-    try { await refreshLabAnchors(); } catch {}
+async function refreshLabFeed() {
+  const results = await Promise.allSettled(LAB_QUOTES.map(fetchLabChart));
+  const symbols = { ...labFeed.symbols };
+  results.forEach((r, i) => { if (r.status === 'fulfilled' && r.value.bars.length) symbols[LAB_QUOTES[i]] = r.value; });
+  if (Object.keys(symbols).length) labFeed = { updatedAt: Date.now(), symbols };
+}
+
+app.get('/api/lab/feed', async (req, res) => {
+  if (Date.now() - labFeed.updatedAt > LAB_TTL_MS) {
+    if (!labRefreshing) labRefreshing = refreshLabFeed().catch(() => {}).finally(() => { labRefreshing = null; });
+    await labRefreshing;
   }
-  res.json(labAnchors);
+  if (!labFeed.updatedAt) return res.status(503).json({ error: 'Sin datos de mercado por ahora' });
+  const since = Number(req.query.since) || 0;
+  const symbols = {};
+  for (const [q, d] of Object.entries(labFeed.symbols)) {
+    symbols[q] = { price: d.price, prevClose: d.prevClose, bars: since ? d.bars.filter(b => b[0] >= since) : d.bars };
+  }
+  res.set('Cache-Control', 'no-store');
+  res.json({ updatedAt: labFeed.updatedAt, symbols });
 });
 
 app.get('/api/members',  (req, res) => res.json(MEMBERS));
@@ -138,6 +170,7 @@ const EVENTS = [
   { id:7, day:'12', month:'AGO', name:'Get to Know Santiago',             time:'19:30', location:'Santiago',          format:'Presencial', category:'Conferencia', desc:'Evento organizado por Bain & Company. Instancia de networking y acercamiento a la industria de consultoría estratégica.', image:'', type:'club' },
   { id:8, day:'19', month:'AGO', name:'Inicio Certificación Bloomberg Market Concepts', time:'12:15', location:'Lab. Finanzas · FACEA', format:'Presencial', category:'Inscripción', desc:'Comienzo del proceso de certificación oficial Bloomberg Market Concepts (BMC). Sesiones el 19 y 20 de agosto en el Laboratorio de Finanzas.', image:'', type:'club' },
   { id:9, day:'31', month:'AGO', name:'Vinculación con estudiantes de primer y segundo año', time:'12:15', location:'Universidad de Concepción', format:'Presencial', category:'Conferencia', desc:'Actividad de vinculación abierta a estudiantes de primer y segundo año de la Universidad de Concepción. Instancia para conocer el club, sus áreas de trabajo y las oportunidades de formación en finanzas.', image:'', type:'club' },
+  { id:10, day:'12', month:'OCT', name:'Inicio Torneo Interuniversitario de Trading', time:'00:00', location:'Online · Plataforma XTB', format:'Online', category:'Competición', desc:'Comienzo oficial del Torneo Interuniversitario de Trading organizado por FEN Investment Group y XTB. Participan equipos de las principales universidades del país.', image:'', type:'club' },
 ];
 
 // Eventos externos recomendados — organizados por terceros (no por el club)

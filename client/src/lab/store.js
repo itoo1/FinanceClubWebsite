@@ -30,23 +30,11 @@ const set = (patch) => {
     state = { ...state, ...patch };
     emit();
 };
-/** Precios reales para anclar el simulador: los pide al backend del Club (Railway) con un tope de 3,5 s. */
-async function loadAnchors() {
-    const API = import.meta.env.VITE_API_URL || "https://financeclubwebsite-production.up.railway.app";
-    try {
-        const ctrl = new AbortController();
-        const to = setTimeout(() => ctrl.abort(), 3500);
-        const r = await fetch(`${API}/api/lab/anchors`, { signal: ctrl.signal });
-        clearTimeout(to);
-        if (!r.ok)
-            return {};
-        return (await r.json()).anchors || {};
-    }
-    catch {
-        return {};
-    }
-}
+const API = import.meta.env.VITE_API_URL || "https://financeclubwebsite-production.up.railway.app";
 const handlers = {
+    status(m) {
+        set({ status: m.status === "live" ? "live" : m.status, statusMsg: m.message ?? null, ...(m.feedAt ? { feedAt: m.feedAt } : {}) });
+    },
     snapshot(s) {
         const px = {};
         for (const m of s.meta)
@@ -65,6 +53,7 @@ const handlers = {
             risk: s.risk,
             counters: s.counters,
             lastTick: s.t,
+            feedAt: s.config?.feedAt ?? null,
         });
     },
     tick(m) {
@@ -77,7 +66,7 @@ const handlers = {
             px[sym] = { ...prev, p, tick: moved ? (p > prev.p ? "up" : "down") : prev.tick, seq: moved ? prev.seq + 1 : prev.seq };
         }
         tickListeners.forEach((l) => l(m));
-        set({ px, lastTick: m.t, lag: Math.max(0, Date.now() - m.t), status: "live" });
+        set({ px, lastTick: m.t, lag: 0, status: "live" });
     },
     bar(m) {
         const spark = { ...state.spark };
@@ -120,8 +109,7 @@ function connect() {
         handlers[event]?.(data);
     };
     worker.onerror = () => set({ status: "error" });
-    const w = worker;
-    loadAnchors().then((anchors) => w === worker && w.postMessage({ type: "start", anchors }));
+    worker.postMessage({ type: "start", api: API });
 }
 /** Detiene el motor unos segundos después de que nadie lo esté mirando (ahorra batería al salir de la página). */
 function scheduleStop() {

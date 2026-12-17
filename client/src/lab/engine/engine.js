@@ -1,35 +1,15 @@
 import { INSTRUMENTS, SPREADS } from "./instruments";
-/** Prefijo de los símbolos sintéticos cuando se exponen como cotizaciones (ej. SIM.ES). */
-export const SIM_PREFIX = "SIM.";
 import { corr, mean, sd, Series } from "./series";
 import { evaluate } from "./strategies";
 import { STRATEGIES, } from "./types";
-// ── Reloj: 1 segundo real = 1 minuto simulado (×60). Tick 500 ms, barra = 30 ticks = 15 s. ──
-const TICK_MS = 500;
-const BAR_TICKS = 30;
-const ACCEL = 60;
-const MIN_PER_YEAR = 252 * 390;
-const SIG_TICK = (vol) => vol * Math.sqrt(TICK_MS / 1000 / MIN_PER_YEAR);
-const WARM_BARS = 420;
+// ── Datos reales: barras de 5 minutos de Yahoo Finance, leídas cada ~60 s desde el backend del Club. ──
+export const BAR_MIN = 5;
+export const POLL_MS = 30000;
 const MAX_HOLD = 40;
 const COOLDOWN = 10;
 const MIN_EV = 0.1;
-// PRNG mulberry32 + normal por Box-Muller
-function rng(seed) {
-    let a = seed >>> 0;
-    const u = () => {
-        a = (a + 0x6d2b79f5) >>> 0;
-        let t = a;
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-    const g = () => Math.sqrt(-2 * Math.log(u() || 1e-12)) * Math.cos(2 * Math.PI * u());
-    return { u, g };
-}
 export class Engine {
     startedAt = Date.now();
-    R = rng(this.startedAt % 2147483647);
     insts = new Map();
     spreads = new Map();
     all = [];
@@ -42,40 +22,170 @@ export class Engine {
     lastSig = new Map();
     /** Cortacircuitos: barra hasta la que cada estrategia queda en pausa. */
     pausedUntil = new Map();
-    /** Parámetros del spread congelados al abrir cada operación de pares (evita que el reajuste rodante "cierre" el trade). */
+    /** Parámetros del spread congelados al abrir cada operación de pares. */
     frozen = new Map();
     counters = { candidates: 0, emitted: 0, filtered: 0, ticks: 0, bars: 0 };
     listeners = new Set();
     risk = { syms: [], corr: [], openRisk: 0, var95: 0, avgCorr: 0, byClass: [] };
-    timer = null;
     live = false;
-    /** Crea el motor. `anchors` = precios reales opcionales por símbolo de Yahoo ({ "^GSPC": 6800, ... }). */
-    static create(anchors = {}) {
+    feedAt = 0;
+    /**
+     * Crea el motor desde el primer paquete de datos reales:
+     * feed = { updatedAt, symbols: { "^GSPC": { price, prevClose, bars: [[tSeg, o, h, l, c, v], ...] }, ... } }
+     * Las barras históricas se procesan como precalentamiento (las estrategias corren sobre ellas sin emitir eventos).
+     */
+    static fromFeed(feed) {
         const e = new Engine();
         for (const def of INSTRUMENTS) {
-            const p = Number(anchors[def.quote]) > 0 ? Number(anchors[def.quote]) : def.fallback;
-            e.insts.set(def.sym, { def, lnP: Math.log(p), lnP0: Math.log(p), lv: 0, regime: 0, anchor: Math.log(p), u: 0, S: new Series(), cur: null, lastVol: 0, open: p });
-            e.all.push({ sym: def.sym, name: def.name, cls: def.cls, digits: def.digits });
+            const f = feed.symbols?.[def.quote];
+            const p = Number(f?.price) > 0 ? Number(f.price) : null;
+            e.insts.set(def.sym, { def, lnP: p ? Math.log(p) : 0, S: new Series(), cur: null, lastVol: 0, open: Number(f?.prevClose) || p || 0, lastT: 0, hasData: !!p });
+            e.all.push({ sym: def.sym, name: def.name, cls: def.cls, digits: def.digits, quote: def.quote });
         }
         for (const s of SPREADS) {
             e.spreads.set(s.sym, { ...s, beta: 1, mu: 0, sigma: 1, halfLife: 99, raw: [], z: 0, S: new Series(true), cur: null, open: 0 });
             e.all.push({ sym: s.sym, name: s.name, cls: "Spreads", digits: 2, legs: s.legs });
         }
-        // Precalentamiento: 420 barras de historia (~1 h 45 min) con las estrategias corriendo
-        const t0 = Date.now() - WARM_BARS * BAR_TICKS * TICK_MS;
-        for (let i = 0; i < WARM_BARS * BAR_TICKS; i++)
-            e.step(t0 + i * TICK_MS);
+        e.ingest(feed);
         for (const s of e.spreads.values())
-            s.open = s.z;
+            s.open = s.S.n > 26 ? s.S.c[s.S.n - 27] : s.z;
         e.live = true;
-        // Aquí se puede enganchar persistencia o notificaciones: e.subscribe((ev, data) => { ... })
-        e.timer = setInterval(() => e.step(Date.now()), TICK_MS);
         return e;
     }
-    stop() {
-        if (this.timer)
-            clearInterval(this.timer);
+    /** Incorpora un paquete de datos: cierra las barras nuevas (en orden de tiempo) y actualiza el último precio. */
+    ingest(feed) {
+        this.feedAt = feed.updatedAt || Date.now();
+        const byT = new Map();
+        for (const it of this.insts.values()) {
+            const f = feed.symbols?.[it.def.quote];
+            if (!f || !Array.isArray(f.bars) || !f.bars.length)
+                continue;
+            if (Number(f.prevClose) > 0)
+                it.open = Number(f.prevClose);
+            // La última barra de Yahoo es la que está en formación; las anteriores ya cerraron.
+            const closed = f.bars.slice(0, -1);
+            for (const b of closed) {
+                const t = b[0] * 1000;
+                if (t <= it.lastT)
+                    continue;
+                if (!byT.has(t))
+                    byT.set(t, []);
+                byT.get(t).push({ it, b });
+            }
+            const fb = f.bars[f.bars.length - 1];
+            const p = Number(f.price) > 0 ? Number(f.price) : fb[4];
+            it.forming = { t: fb[0] * 1000, o: fb[1], h: Math.max(fb[2], p), l: Math.min(fb[3], p), c: p, v: fb[5] || 0 };
+            it.livePrice = p;
+            it.hasData = true;
+        }
+        for (const t of [...byT.keys()].sort((a, b) => a - b))
+            this.processBar(t, byT.get(t));
+        // Precio vigente + barra en formación
+        const ticks = { t: Date.now(), p: {}, v: {} };
+        for (const it of this.insts.values()) {
+            if (!it.livePrice)
+                continue;
+            it.lnP = Math.log(it.livePrice);
+            it.cur = it.forming;
+            it.lastVol = it.forming?.v ?? 0;
+            ticks.p[it.def.sym] = Number(it.livePrice.toFixed(it.def.digits));
+            ticks.v[it.def.sym] = it.lastVol;
+        }
+        for (const s of this.spreads.values()) {
+            const A = this.insts.get(s.legs[0]);
+            const B = this.insts.get(s.legs[1]);
+            if (!A.hasData || !B.hasData)
+                continue;
+            s.z = s.sigma ? (A.lnP - s.beta * B.lnP - s.mu) / s.sigma : 0;
+            const prev = s.S.n ? s.S.c[s.S.n - 1] : s.z;
+            s.cur = { t: Date.now(), o: prev, h: Math.max(prev, s.z), l: Math.min(prev, s.z), c: s.z, v: 0 };
+            ticks.p[s.sym] = Number(s.z.toFixed(3));
+        }
+        this.manage(ticks.t);
+        this.counters.ticks++;
+        this.emit("tick", ticks);
     }
+    /** Cierre de una barra real: posiciones, indicadores, estrategias y riesgo, solo para los instrumentos que cotizaron. */
+    processBar(t, list) {
+        this.counters.bars++;
+        const msg = { t, bars: {}, analytics: {}, risk: this.risk, counters: this.counters };
+        const updated = new Set();
+        for (const { it, b } of list) {
+            const [, o, h, l, c, v] = b;
+            it.lnP = Math.log(c);
+            it.lastT = t;
+            this.manageBar(it.def.sym, h, l, t);
+            it.S.push(t, o, h, l, c, v || 0);
+            updated.add(it.def.sym);
+        }
+        for (const s of this.spreads.values()) {
+            if (!updated.has(s.legs[0]) || !updated.has(s.legs[1]))
+                continue;
+            const A = this.insts.get(s.legs[0]);
+            const B = this.insts.get(s.legs[1]);
+            const prev = s.S.n ? s.S.c[s.S.n - 1] : 0;
+            s.z = s.sigma ? (A.lnP - s.beta * B.lnP - s.mu) / s.sigma : 0;
+            s.S.push(t, prev, Math.max(prev, s.z), Math.min(prev, s.z), s.z, 1);
+            this.refitSpread(s);
+            updated.add(s.sym);
+        }
+        this.manage(t, updated);
+        for (const sym of updated) {
+            const m = this.all.find((x) => x.sym === sym);
+            const x = this.insts.get(sym) ?? this.spreads.get(sym);
+            const a = x.S.analytics();
+            const sp = this.spreads.get(sym);
+            if (sp) {
+                a.halfLife = sp.halfLife;
+                a.beta = sp.beta;
+            }
+            this.lastAnalytics[sym] = a;
+            msg.analytics[sym] = a;
+            msg.bars[sym] = x.S.row(x.S.n - 1, m.digits);
+            if (x.S.n >= 60)
+                for (const c of evaluate(x.S, a, sp ? { halfLife: sp.halfLife, beta: sp.beta } : undefined))
+                    this.consider(sym, c, t);
+        }
+        // Salidas por tiempo y por regreso a la media (cuentan solo las barras del propio instrumento)
+        for (const s of [...this.open]) {
+            if (!updated.has(s.sym))
+                continue;
+            s.bars++;
+            const x = this.insts.get(s.sym) ?? this.spreads.get(s.sym);
+            const p = this.price(s.sym, s.id);
+            if (s.bars >= MAX_HOLD)
+                this.exit(s, t, p, "time");
+            else if (s.strat === "MREV" && Math.sign(x.S.z[x.S.n - 1]) === s.side)
+                this.exit(s, t, p, "mean");
+        }
+        if (this.counters.bars % 2 === 0)
+            this.risk = this.computeRisk();
+        msg.analytics = { ...this.lastAnalytics };
+        msg.risk = this.risk;
+        this.emit("bar", msg);
+    }
+    /** Stop y objetivo contra el máximo y mínimo reales de la barra (si tocó ambos, cuenta el stop). */
+    manageBar(sym, h, l, t) {
+        for (const s of [...this.open]) {
+            if (s.sym !== sym)
+                continue;
+            const risk = Math.abs(s.entry - s.initStop) || 1e-9;
+            const fav = s.side > 0 ? h : l;
+            const adv = s.side > 0 ? l : h;
+            const rFav = ((fav - s.entry) * s.side) / risk;
+            s.mfe = Math.max(s.mfe, rFav);
+            s.mae = Math.min(s.mae, ((adv - s.entry) * s.side) / risk);
+            if ((adv - s.stop) * s.side <= 0)
+                this.exit(s, t, s.stop, s.stop === s.entry ? "be" : "sl");
+            else if ((fav - s.target) * s.side >= 0)
+                this.exit(s, t, s.target, "tp");
+            else if (rFav >= 1 && s.stop === s.initStop) {
+                s.stop = s.entry;
+                this.emit("trade", { signal: s, stats: this.stats(), equity: [] });
+            }
+        }
+    }
+    stop() { }
     subscribe(l) {
         this.listeners.add(l);
         return () => this.listeners.delete(l);
@@ -103,74 +213,11 @@ export class Engine {
     digits(sym) {
         return this.insts.get(sym)?.def.digits ?? 3;
     }
-    // ── Un paso del simulador ────────────────────────────────────────────────
-    step(t) {
-        const { u, g } = this.R;
-        const eM = g();
-        const sigM = SIG_TICK(0.16);
-        const ticks = { t, p: {}, v: {} };
-        for (const it of this.insts.values()) {
-            const d = it.def;
-            const base = SIG_TICK(d.vol);
-            // Volatilidad estocástica (log-OU) → agrupamiento de volatilidad
-            it.lv += -0.004 * it.lv + 0.022 * g();
-            const m = Math.exp(it.lv);
-            let r;
-            if (d.follows) {
-                const A = this.insts.get(d.follows.sym);
-                it.u = it.u * (1 - 0.0022) + 0.32 * base * m * g();
-                const target = it.lnP0 + d.follows.beta * (A.lnP - A.lnP0) + it.u;
-                r = target - it.lnP;
-            }
-            else {
-                // Régimen de Markov: tendencia alcista / bajista / rango con reversión OU
-                if (u() < 0.0016) {
-                    const x = u();
-                    it.regime = x < 0.3 ? 1 : x < 0.6 ? -1 : 0;
-                    it.anchor = it.lnP;
-                }
-                const drift = it.regime ? it.regime * 0.05 * base * m : -0.014 * (it.lnP - it.anchor);
-                const mk = d.beta * sigM * eM * m;
-                const idio = Math.sqrt(Math.max(base * base - (d.beta * sigM) ** 2, (0.35 * base) ** 2)) * m;
-                const jump = u() < 0.0006 ? g() * 5 * base : 0;
-                r = drift + mk + idio * g() + jump;
-            }
-            it.lnP += r;
-            const p = Math.exp(it.lnP);
-            const vol = Math.max(1, Math.round(120 * Math.exp(0.5 * g()) * (1 + (2.2 * Math.abs(r)) / base)));
-            it.lastVol = vol;
-            this.feed(it, t, p, vol);
-            ticks.p[d.sym] = Number(p.toFixed(d.digits));
-            ticks.v[d.sym] = vol;
-        }
-        for (const s of this.spreads.values()) {
-            const A = this.insts.get(s.legs[0]);
-            const B = this.insts.get(s.legs[1]);
-            s.z = s.sigma ? (A.lnP - s.beta * B.lnP - s.mu) / s.sigma : 0;
-            this.feed(s, t, s.z, 0);
-            ticks.p[s.sym] = Number(s.z.toFixed(3));
-        }
-        this.manage(t);
-        this.counters.ticks++;
-        if (this.counters.ticks % BAR_TICKS === 0)
-            this.closeBars(t);
-        this.emit("tick", ticks);
-    }
-    feed(x, t, p, v) {
-        if (!x.cur) {
-            const o = x.S.n ? x.S.c[x.S.n - 1] : p;
-            x.cur = { t, o, h: Math.max(o, p), l: Math.min(o, p), c: p, v };
-        }
-        else {
-            x.cur.h = Math.max(x.cur.h, p);
-            x.cur.l = Math.min(x.cur.l, p);
-            x.cur.c = p;
-            x.cur.v += v;
-        }
-    }
     // ── Gestión de operaciones abiertas en cada tick ────────────────────────
-    manage(t) {
+    manage(t, only) {
         for (const s of [...this.open]) {
+            if (only && (!only.has(s.sym) || this.insts.has(s.sym)))
+                continue;
             const p = this.price(s.sym, s.id);
             const risk = Math.abs(s.entry - s.initStop) || 1e-9;
             const r = ((p - s.entry) * s.side) / risk;
@@ -206,50 +253,6 @@ export class Engine {
         if (this.equity.length > 1500)
             this.equity.splice(0, 300);
         this.emit("trade", { signal: s, stats: this.stats(), equity: this.equity.slice(-1) });
-    }
-    // ── Cierre de barra: indicadores, estrategias, riesgo ──────────────────
-    closeBars(t) {
-        this.counters.bars++;
-        const msg = { t, bars: {}, analytics: {}, risk: this.risk, counters: this.counters };
-        for (const it of this.insts.values()) {
-            const b = it.cur;
-            it.S.push(b.t, b.o, b.h, b.l, b.c, b.v);
-            it.cur = null;
-        }
-        for (const s of this.spreads.values()) {
-            const b = s.cur;
-            s.S.push(b.t, b.o, b.h, b.l, b.c, 1);
-            s.cur = null;
-            this.refitSpread(s);
-        }
-        for (const m of this.all) {
-            const x = this.insts.get(m.sym) ?? this.spreads.get(m.sym);
-            const a = x.S.analytics();
-            const sp = this.spreads.get(m.sym);
-            if (sp) {
-                a.halfLife = sp.halfLife;
-                a.beta = sp.beta;
-            }
-            msg.analytics[m.sym] = a;
-            msg.bars[m.sym] = x.S.row(x.S.n - 1, m.digits);
-            for (const c of evaluate(x.S, a, sp ? { halfLife: sp.halfLife, beta: sp.beta } : undefined))
-                this.consider(m.sym, c, t);
-        }
-        this.lastAnalytics = msg.analytics;
-        // Salidas por tiempo y por regreso a la media
-        for (const s of [...this.open]) {
-            s.bars++;
-            const x = this.insts.get(s.sym) ?? this.spreads.get(s.sym);
-            const p = this.price(s.sym, s.id);
-            if (s.bars >= MAX_HOLD)
-                this.exit(s, t, p, "time");
-            else if (s.strat === "MREV" && Math.sign(x.S.z[x.S.n - 1]) === s.side)
-                this.exit(s, t, p, "mean");
-        }
-        if (this.counters.bars % 2 === 0)
-            this.risk = this.computeRisk();
-        msg.risk = this.risk;
-        this.emit("bar", msg);
     }
     lastAnalytics = {};
     refitSpread(s) {
@@ -365,7 +368,7 @@ export class Engine {
         });
     }
     computeRisk() {
-        const base = [...this.insts.values()];
+        const base = [...this.insts.values()].filter((i) => i.S.n > 5);
         const rets = base.map((i) => i.S.returns(60));
         const corrM = rets.map((a) => rets.map((b) => Math.round(corr(a, b) * 100) / 100));
         const idx = new Map(base.map((b, i) => [b.def.sym, i]));
@@ -416,7 +419,7 @@ export class Engine {
         return {
             t: Date.now(),
             startedAt: this.startedAt,
-            config: { tickMs: TICK_MS, barMs: TICK_MS * BAR_TICKS, accel: ACCEL },
+            config: { source: "Yahoo Finance", barMin: BAR_MIN, pollMs: POLL_MS, feedAt: this.feedAt },
             meta: this.all,
             prices,
             open,
@@ -428,40 +431,6 @@ export class Engine {
             risk: this.risk,
             counters: this.counters,
         };
-    }
-    /** Cotización con la forma de `Quote` para los símbolos SIM.* (Monitor, fichas). */
-    quote(sym) {
-        const it = this.insts.get(sym);
-        if (!it)
-            return null;
-        const price = Math.exp(it.lnP);
-        const c = it.S.c;
-        const prev = c.length > 26 ? c[c.length - 27] : it.open; // ≈ 1 día bursátil simulado
-        return {
-            symbol: SIM_PREFIX + sym,
-            price: Number(price.toFixed(it.def.digits)),
-            prevClose: prev,
-            change: price - prev,
-            changePct: ((price - prev) / prev) * 100,
-            dayHigh: null,
-            dayLow: null,
-            currency: null,
-            marketTime: Date.now(),
-            marketState: "open",
-        };
-    }
-    /** Serie de cierres para los gráficos de las fichas (n barras + el precio actual). */
-    closes(sym, n) {
-        const it = this.insts.get(sym);
-        if (!it)
-            return null;
-        const S = it.S;
-        const from = Math.max(0, S.n - n);
-        const points = [];
-        for (let i = from; i < S.n; i++)
-            points.push([S.t[i], S.c[i]]);
-        points.push([Date.now(), Math.exp(it.lnP)]);
-        return { symbol: SIM_PREFIX + sym, points, prevClose: S.c[from] ?? null };
     }
     /** Barras cerradas de un instrumento + la barra en formación. */
     bars(sym, n = 360) {

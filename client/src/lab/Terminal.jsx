@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { SESSIONS, sessionState } from "./sessions";
 import { clock, fx, fxs, useQuant } from "./store";
 import { CandleChart } from "./CandleChart";
-import { BlotterBody, CorrBody, DepthBody, EventsBody, MonitorBody, QuoteBody, RiskBody, StrategiesBody, TicketBody, tone } from "./panels";
+import { BarsBody, BlotterBody, CorrBody, EventsBody, MonitorBody, QuoteBody, RiskBody, StrategiesBody, TicketBody, tone } from "./panels";
 import { Panel } from "./ui";
 /** Terminal quant: espacio de trabajo con paneles que reaccionan en vivo al motor. */
 export function QuantTerminal() {
@@ -67,7 +67,7 @@ export function QuantTerminal() {
     const pm = { max, onMax: setMax };
     if (!q.meta.length)
         return (<div className="flex h-full items-center justify-center">
-        <span className="animate-pulse text-[12px] q-muted">Iniciando motor · precalentando 420 barras y calibrando estrategias…</span>
+        <span className={`text-[12px] ${q.status === "error" ? "q-down" : "animate-pulse q-muted"}`}>{q.status === "error" ? "No se pudo conectar con los datos de mercado. Reintentando en unos segundos…" : "Cargando barras de 5 minutos desde Yahoo Finance y calibrando estrategias…"}</span>
       </div>);
     return (<div ref={root} className="flex h-full flex-col">
       <EngineBar q={q} follow={follow} onFollow={() => setFollow((f) => !f)}/>
@@ -80,9 +80,9 @@ export function QuantTerminal() {
 
           <Panel id="tr" {...pm} tabs={[
             { id: "chart", label: "Gráfico" },
-            { id: "depth", label: "Libro y operaciones" },
+            { id: "depth", label: "Barras" },
         ]} active={tr} onTab={setTr} className="h-[560px] xl:h-auto">
-            {tr === "chart" ? meta && <CandleChart key={sym} sym={sym} digits={meta.digits} spread={meta.cls === "Spreads"} signals={q.signals.filter((s) => s.sym === sym)}/> : <DepthBody q={q} sym={sym}/>}
+            {tr === "chart" ? meta && <CandleChart key={sym} sym={sym} digits={meta.digits} spread={meta.cls === "Spreads"} signals={q.signals.filter((s) => s.sym === sym)}/> : <BarsBody q={q} sym={sym}/>}
           </Panel>
 
           <Panel id="bl" {...pm} tabs={[
@@ -107,14 +107,14 @@ export function QuantTerminal() {
       <StatusLine q={q}/>
 
       {/* Alertas de nuevas señales */}
-      <div className="pointer-events-none fixed bottom-10 right-4 z-50 flex w-[320px] flex-col gap-2">
+      <div className="pointer-events-none absolute bottom-10 right-4 z-50 flex w-[320px] flex-col gap-2">
         {alerts.map((s) => {
             const m = q.meta.find((x) => x.sym === s.sym);
             const d = m?.cls === "Spreads" ? 2 : (m?.digits ?? 2);
             return (<button key={s.id} onClick={() => {
                     setSym(s.sym);
                     setBl("ticket");
-                }} className="animate-slide-in pointer-events-auto overflow-hidden rounded-[4px] border border-[var(--q-line2)] bg-[#101a2e]/95 text-left shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur">
+                }} className="animate-slide-in pointer-events-auto overflow-hidden rounded-[4px] border border-[var(--q-line2)] bg-[#17181c]/95 text-left shadow-[0_16px_40px_rgba(0,0,0,0.55)] backdrop-blur">
               <div className="flex items-center justify-between border-b border-[var(--q-line)] px-3 py-1.5 text-[10.5px]">
                 <span className="flex items-center gap-1.5 font-semibold uppercase tracking-[0.08em] q-sig">
                   <span className="h-1.5 w-1.5 rounded-full bg-[var(--q-sig)]"/> Nueva señal · {s.strat}
@@ -150,9 +150,9 @@ function EngineBar({ q, follow, onFollow }) {
     const up = q.startedAt ? Math.floor((now - q.startedAt) / 1000) : 0;
     const live = q.status === "live";
     const items = [
-        ["Datos", <span key="d" className="q-sig">Sintéticos ×{q.config?.accel ?? 60} · barra {(q.config?.barMs ?? 15000) / 1000} s</span>],
+        ["Datos", <span key="d" className="q-sig">Yahoo Finance · barras de {q.config?.barMin ?? 5} min</span>],
         ["Activo", `${Math.floor(up / 3600)}h ${String(Math.floor((up % 3600) / 60)).padStart(2, "0")}m`],
-        ["Ticks", c ? c.ticks.toLocaleString("es-CL") : "—"],
+        ["Barras procesadas", c ? c.bars.toLocaleString("es-CL") : "—"],
         ["Candidatas · emitidas · filtradas", c ? `${c.candidates} · ${c.emitted} · ${c.filtered}` : "—"],
         ["Σ R motor", fxs(cum, 1, " R"), tone(cum)],
         ["Acierto", closed.length ? `${Math.round((wins / closed.length) * 100)}%` : "—"],
@@ -160,11 +160,11 @@ function EngineBar({ q, follow, onFollow }) {
         ["Abiertas", String(q.signals.filter((s) => s.status === "open").length)],
         ["VaR 95 %", q.risk && q.risk.var95 > 0 ? `−${fx(q.risk.var95, 2)} R` : "0,00 R", q.risk?.var95 ? "q-down" : ""],
     ];
-    return (<div className="q-scroll flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-[var(--q-line)] bg-[#0a1120]">
+    return (<div className="q-scroll flex h-9 shrink-0 items-stretch overflow-x-auto border-b border-[var(--q-line)] bg-[#0d0e11]">
       <div className="flex items-center gap-2 border-r border-[var(--q-line)] px-3">
         <span className={`h-2 w-2 rounded-full ${live ? "live-dot bg-[var(--q-up)]" : "bg-[var(--q-down)]"}`}/>
         <span className="whitespace-nowrap text-[11.5px] font-semibold tracking-[0.04em] text-white">Motor quant</span>
-        <span className={`whitespace-nowrap text-[11px] ${live ? "q-up" : "q-down"}`}>{live ? "En vivo" : q.status === "connecting" ? "Conectando" : "Sin conexión"}</span>
+        <span className={`whitespace-nowrap text-[11px] ${live ? "q-up" : "q-down"}`}>{live ? "En vivo" : q.status === "connecting" ? "Conectando" : q.status === "stale" ? "Reconectando" : "Sin conexión"}</span>
       </div>
       {items.map(([k, v, cl]) => (<div key={k} className="flex items-center gap-2 whitespace-nowrap border-r border-[var(--q-line)] px-2.5 text-[11.5px]">
           <span className="q-muted">{k}</span>
@@ -177,7 +177,7 @@ function EngineBar({ q, follow, onFollow }) {
       </div>
     </div>);
 }
-/** Barra de estado inferior: sesiones, latencia, atajos y aviso de datos sintéticos. */
+/** Barra de estado inferior: sesiones, última actualización de datos, atajos y aviso. */
 function StatusLine({ q }) {
     const [now, setNow] = useState(null);
     useEffect(() => {
@@ -185,18 +185,18 @@ function StatusLine({ q }) {
         const id = setInterval(() => setNow(new Date()), 1000);
         return () => clearInterval(id);
     }, []);
-    return (<div className="q-scroll flex h-7 shrink-0 items-center gap-4 overflow-x-auto whitespace-nowrap border-t border-[var(--q-line)] bg-[#0e1628] px-3 text-[11px] q-muted">
+    return (<div className="q-scroll flex h-7 shrink-0 items-center gap-4 overflow-x-auto whitespace-nowrap border-t border-[var(--q-line)] bg-[#141518] px-3 text-[11px] q-muted">
       {SESSIONS.map((s) => {
             const st = now ? sessionState(now, s) : { open: false, label: "" };
             return (<span key={s.code} className="flex items-center gap-1.5" title={`${s.name}: ${st.label} (no considera feriados)`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${st.open ? "bg-[var(--q-up)]" : "bg-[#2f3e60]"}`}/>
-            <span className={st.open ? "text-[#c9d1df]" : ""}>{s.code}</span>
+            <span className={`h-1.5 w-1.5 rounded-full ${st.open ? "bg-[var(--q-up)]" : "bg-[#3a3d44]"}`}/>
+            <span className={st.open ? "text-[#c9ccd2]" : ""}>{s.code}</span>
           </span>);
         })}
       <span className="h-3 w-px bg-[var(--q-line2)]"/>
-      <span>Latencia {q.lag !== null ? `${Math.max(0, Math.round(q.lag))} ms` : "—"}</span>
+      <span>Datos al {q.feedAt ? new Date(q.feedAt).toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23" }) : "—"}</span>
       <span className="hidden q-faint lg:inline">↑↓ instrumento · F seguir · ⤢ maximizar · Esc restaurar</span>
-      <span className="ml-auto q-faint">Datos sintéticos del simulador: no son precios reales ni recomendaciones.</span>
-      <span className="text-[#c9d1df]">SCL {now?.toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23" }) ?? "--:--:--"}</span>
+      <span className="ml-auto q-faint">Precios de Yahoo Finance (pueden venir con retraso) · señales educativas, no son recomendaciones.</span>
+      <span className="text-[#c9ccd2]">SCL {now?.toLocaleTimeString("es-CL", { timeZone: "America/Santiago", hourCycle: "h23" }) ?? "--:--:--"}</span>
     </div>);
 }

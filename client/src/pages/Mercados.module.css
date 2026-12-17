@@ -24,8 +24,8 @@
   flex-shrink: 0;
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--white);
   padding-right: 16px;
@@ -52,77 +52,14 @@
   max-width: 1880px;
   margin: 0 auto;
 }
-.termChrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  height: 40px;
-  padding: 0 14px;
-  background: #0a1120;
-  border: 1px solid var(--border);
-  border-bottom: 0;
-}
-.termChromeLeft, .termChromeRight {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.termMark {
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--border2);
-  font-family: var(--serif);
-  font-style: italic;
-  font-size: 10px;
-  color: var(--white);
-}
-.termName {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--white);
-  white-space: nowrap;
-}
-.termSep { width: 1px; height: 14px; background: var(--border2); }
-.termTag {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  color: var(--gold);
-  white-space: nowrap;
-}
-.termHint {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  color: var(--muted);
-  white-space: nowrap;
-}
-.termFullBtn {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-sec);
-  background: transparent;
-  border: 1px solid var(--border2);
-  padding: 5px 10px;
-  white-space: nowrap;
-}
-.termFullBtn:hover { color: var(--white); border-color: var(--accent); }
 
 .termFrame {
   position: relative;
-  height: clamp(680px, calc(100vh - 110px), 1000px);
-  border: 1px solid var(--border);
-  background: #070c18;
+  height: clamp(680px, calc(100vh - 96px), 1000px);
+  border: 1px solid #24262c;
+  background: #0a0b0d;
   overflow: hidden;
-  box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.7);
 }
-.termFrame:fullscreen { height: 100vh; border: 0; }
 
 .termLoading {
   height: 100%;
@@ -152,15 +89,15 @@
 .sectionLabel {
   font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-soft);
   margin-bottom: 14px;
 }
 .sectionTitle {
   font-family: var(--serif);
   font-size: clamp(34px, 3.6vw, 52px);
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--white);
@@ -189,8 +126,8 @@
   transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .howCard:hover::before { width: 100%; }
-.howNum { font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; color: var(--accent); margin-bottom: 18px; }
-.howTitle { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--white); margin-bottom: 12px; }
+.howNum { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 18px; }
+.howTitle { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 12px; }
 .howBody { font-size: 14px; line-height: 1.7; color: var(--text-sec); }
 .howNote {
   margin-top: 28px;
@@ -219,9 +156,9 @@
   align-items: center;
   gap: 7px;
   font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   padding: 5px 11px;
   border: 1px solid;
@@ -232,10 +169,10 @@
 .updated { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .refreshBtn {
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
   color: var(--accent);
   background: none;
   border: 1px solid var(--accent);
@@ -284,8 +221,6 @@
 /* Bajo 1024 px la terminal apila sus paneles: el marco crece y la página hace el scroll */
 @media (max-width: 1023px) {
   .termFrame { height: auto; overflow: visible; }
-  .termFrame:fullscreen { overflow: auto; }
-  .termHint { display: none; }
 }
 @media (max-width: 1100px) {
   .howInner, .realInner { padding: 0 40px; }
@@ -295,7 +230,6 @@
   .termSection { padding: 16px 8px 0; }
   .noticeInner { flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px; }
   .noticeTag { border-right: 0; padding-right: 0; }
-  .termTag, .termSep { display: none; }
   .how { padding: 80px 0 24px; }
   .real { padding: 56px 0 72px; }
   .howInner, .realInner { padding: 0 18px; }

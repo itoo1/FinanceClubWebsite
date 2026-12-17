@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { fetchBars, fx, fxs, clock, useBars, useTicks } from "./store";
 import { Seg, Sep } from "./ui";
-const C = { up: "#34d17a", down: "#f06060", gold: "#f0b44c", blue: "#4f8cff", violet: "#b48cff", line: "#7b8fff", grid: "#141f35", axis: "#7a88a3", text: "#e6ebf4", panel: "#0b1222", ink: "#070c18" };
+const C = { up: "#2fc26e", down: "#f2504b", gold: "#ff9a1f", blue: "#4f8cff", violet: "#b48cff", line: "#7b8fff", grid: "#1b1d22", axis: "#7a7f88", text: "#e4e6ea", panel: "#111215", ink: "#0a0b0d" };
 const MONO = "var(--font-sans)";
 const SPANS = [60, 120, 240];
 export function CandleChart({ sym, digits, spread, signals }) {
@@ -138,7 +138,7 @@ export function CandleChart({ sym, digits, spread, signals }) {
     return (<div className="flex h-full flex-col">
       <div className="q-tool">
         <span className="font-semibold text-white">{sym}</span>
-        <span className="hidden q-muted sm:inline">{spread ? "Z-score del spread" : "Barras de 15 s"}</span>
+        <span className="hidden q-muted sm:inline">{spread ? "Z-score del spread" : "Barras de 5 min"}</span>
         <Sep />
         <Seg value={mode} onChange={setMode} options={[["candle", "Velas"], ["line", "Línea"]]}/>
         {!spread && (<>
@@ -181,12 +181,12 @@ export function CandleChart({ sym, digits, spread, signals }) {
                   {fx(v, d)}
                 </text>
               </g>))}
-            <line x1={plotW} x2={plotW} y1={0} y2={H1 + H2} stroke="#22304d"/>
+            <line x1={plotW} x2={plotW} y1={0} y2={H1 + H2} stroke="#2a2d33"/>
             {/* eje de tiempo */}
             <g transform={`translate(0, ${H1 + H2})`}>
-              <line x1={0} x2={plotW} y1={0} y2={0} stroke="#22304d"/>
+              <line x1={0} x2={plotW} y1={0} y2={0} stroke="#2a2d33"/>
               {rows.map((r, i) => i % Math.max(1, Math.round(span / 6)) === 0 && X(i) > 24 && X(i) < plotW - 24 ? (<g key={`t${i}`}>
-                    <line x1={X(i)} x2={X(i)} y1={0} y2={4} stroke="#2f3e60"/>
+                    <line x1={X(i)} x2={X(i)} y1={0} y2={4} stroke="#3a3d44"/>
                     <text x={X(i)} y={14} fontSize="10" fill={C.axis} textAnchor="middle" fontFamily={MONO}>
                       {clock(r[0]).slice(0, 5)}
                     </text>
@@ -294,9 +294,9 @@ export function CandleChart({ sym, digits, spread, signals }) {
 
             {/* cruceta */}
             {hover && (<g pointerEvents="none">
-                <line x1={X(hover.i)} x2={X(hover.i)} y1={0} y2={H1 + H2} stroke="#c9d1df" strokeOpacity="0.35"/>
+                <line x1={X(hover.i)} x2={X(hover.i)} y1={0} y2={H1 + H2} stroke="#c9ccd2" strokeOpacity="0.35"/>
                 {hover.y < H1 && (<>
-                    <line x1={0} x2={plotW} y1={hover.y} y2={hover.y} stroke="#c9d1df" strokeOpacity="0.35"/>
+                    <line x1={0} x2={plotW} y1={hover.y} y2={hover.y} stroke="#c9ccd2" strokeOpacity="0.35"/>
                     <rect x={plotW + 1} y={hover.y - 8} width={padR - 2} height="16" fill="#2a3550"/>
                     <text x={plotW + 5} y={hover.y + 3.5} fontSize="10" fill="#fff" fontFamily={MONO}>
                       {fx(invY(hover.y, g), d)}

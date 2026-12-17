@@ -1,5 +1,5 @@
-import { useCallback, useMemo, useState } from "react";
-import { clock, fx, fxs, liveR, useTicks } from "./store";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { clock, fetchBars, fx, fxs, liveR, useBars, useTicks } from "./store";
 import { STRATEGIES } from "./engine/types";
 import { IconChevron, IconSearch, Seg } from "./ui";
 export const STATUS_LABEL = { open: "Abierta", tp: "Objetivo", sl: "Stop", be: "Break-even", time: "Tiempo", mean: "Media" };
@@ -12,8 +12,10 @@ const REGIME = {
 export const CLASS_LABEL = { Índices: "Índices", FX: "Divisas", "Materias primas": "Materias primas", Cripto: "Cripto", Acciones: "Acciones", Spreads: "Spreads de pares" };
 export const isSpread = (q, sym) => q.meta.find((m) => m.sym === sym)?.cls === "Spreads";
 export const digitsOf = (q, sym) => (isSpread(q, sym) ? 2 : (q.meta.find((m) => m.sym === sym)?.digits ?? 2));
-/** Referencia para la variación: cierre de hace 26 barras (≈ 1 día bursátil simulado). */
+/** Referencia para la variación: cierre de la sesión anterior (Yahoo). Para los spreads, z de hace 26 barras. */
 export function dayRef(q, sym) {
+    if (!isSpread(q, sym) && q.px[sym]?.open)
+        return q.px[sym].open;
     const sp = q.spark[sym] ?? [];
     return sp.length > 26 ? sp[sp.length - 27] : (q.px[sym]?.open ?? 0);
 }
@@ -32,7 +34,7 @@ function Spark({ data, w = 56, h = 16, up }) {
     const hi = Math.max(...data);
     const d = data.map((v, i) => `${i ? "L" : "M"}${((i / (data.length - 1)) * w).toFixed(1)},${(h - 1 - ((v - lo) / (hi - lo || 1)) * (h - 2)).toFixed(1)}`).join("");
     return (<svg width={w} height={h} aria-hidden="true" className="block">
-      <path d={d} fill="none" stroke={up ? "#34d17a" : "#f06060"} strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d={d} fill="none" stroke={up ? "#2fc26e" : "#f2504b"} strokeWidth="1.2" strokeLinejoin="round"/>
     </svg>);
 }
 // ── Monitor de mercado ────────────────────────────────────────────────
@@ -58,7 +60,7 @@ export function MonitorBody({ q, selected, onSelect }) {
         </span>
         <input value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="Filtrar instrumentos" className="q-input w-40" aria-label="Filtrar instrumentos"/>
         <span className="ml-auto text-[11px] q-muted">
-          <span className="q-up">▲ {adv}</span> <span className="q-down">▼ {q.meta.length - adv}</span> · Var. 1 día sim.
+          <span className="q-up">▲ {adv}</span> <span className="q-down">▼ {q.meta.length - adv}</span> · Var. vs cierre anterior
         </span>
       </div>
       <div className="q-scroll min-h-0 flex-1 overflow-auto">
@@ -95,7 +97,7 @@ export function MonitorBody({ q, selected, onSelect }) {
                         const sp = m.cls === "Spreads";
                         return (<tr key={m.sym} aria-selected={selected === m.sym} onClick={() => onSelect(m.sym)} className="cursor-pointer">
                           <td className={`pl-5 font-medium ${tone(chg)}`}>{m.sym}</td>
-                          <td className="max-w-[120px] truncate text-[#c3cbd9]">{m.name}</td>
+                          <td className="max-w-[120px] truncate text-[#c3c7ce]">{m.name}</td>
                           <td className="text-right">
                             <span key={px?.seq} className={`rounded-[2px] px-1 ${px?.tick === "up" ? "q-fu" : px?.tick === "down" ? "q-fd" : ""}`}>
                               {px ? fx(px.p, sp ? 3 : m.digits) : "···"}
@@ -166,7 +168,7 @@ export function QuoteBody({ q, sym }) {
         </span>
       </div>
       <dl className="grid grid-cols-2 gap-x-6 px-3 py-2 sm:grid-cols-3">
-        {pairs.map(([k, v, c]) => (<div key={k} className="flex items-center justify-between border-b border-[#121c30] py-[3px]">
+        {pairs.map(([k, v, c]) => (<div key={k} className="flex items-center justify-between border-b border-[#191a1f] py-[3px]">
             <dt className="text-[11px] q-muted">{k}</dt>
             <dd className={`text-[12px] ${c ?? ""}`}>{v}</dd>
           </div>))}
@@ -184,7 +186,7 @@ export function TicketBody({ q, sym }) {
     const r = open ? liveR(s, q.px[sym]?.p) : (s.r ?? 0);
     return (<div className="q-scroll min-h-0 flex-1 overflow-auto p-3">
       <div className="flex items-center gap-3">
-        <span className={`rounded-[3px] px-2 py-0.5 text-[11px] font-semibold ${s.side > 0 ? "bg-[#34d17a]/15 q-up" : "bg-[#f06060]/15 q-down"}`}>{s.side > 0 ? "▲ COMPRA" : "▼ VENTA"}</span>
+        <span className={`rounded-[3px] px-2 py-0.5 text-[11px] font-semibold ${s.side > 0 ? "bg-[#2fc26e]/15 q-up" : "bg-[#f2504b]/15 q-down"}`}>{s.side > 0 ? "▲ COMPRA" : "▼ VENTA"}</span>
         <span className="font-medium q-sig">{STRATEGIES[s.strat].name}</span>
         <span className="ml-auto text-[11px] q-faint">
           {s.id} · {clock(s.t)}
@@ -206,7 +208,7 @@ export function TicketBody({ q, sym }) {
           <span className="q-muted">Probabilidad calibrada</span>
           <span>{fx(s.prob * 100, 1)}%</span>
         </div>
-        <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#1a2742]">
+        <div className="mt-1 h-1 overflow-hidden rounded-full bg-[#22252b]">
           <div className="h-full rounded-full bg-[var(--q-sig)]" style={{ width: `${s.prob * 100}%` }}/>
         </div>
         <div className="mt-2 grid grid-cols-4 text-[11.5px]">
@@ -228,7 +230,7 @@ export function TicketBody({ q, sym }) {
           </span>
         </div>
       </div>
-      <p className="mt-3 border-l-2 border-[var(--q-sig)] pl-3 text-[12px] leading-relaxed text-[#c9d1df]">{s.rationale}</p>
+      <p className="mt-3 border-l-2 border-[var(--q-sig)] pl-3 text-[12px] leading-relaxed text-[#c9ccd2]">{s.rationale}</p>
       {list.length > 1 && (<table className="q-table mt-3">
           <thead>
             <tr>
@@ -279,7 +281,7 @@ export function EventsBody({ q, onSelect }) {
             const s = e.s;
             const d = digitsOf(q, s.sym);
             const fresh = now - e.t < 9000;
-            return (<button key={`${s.id}-${e.k}`} onClick={() => onSelect(s.sym)} className={`grid w-full grid-cols-[60px_56px_minmax(0,1fr)] gap-2 border-b border-[#131d32] px-2.5 py-[7px] text-left hover:bg-[var(--q-hover)] ${fresh ? "q-new" : ""}`}>
+            return (<button key={`${s.id}-${e.k}`} onClick={() => onSelect(s.sym)} className={`grid w-full grid-cols-[60px_56px_minmax(0,1fr)] gap-2 border-b border-[#1a1b20] px-2.5 py-[7px] text-left hover:bg-[var(--q-hover)] ${fresh ? "q-new" : ""}`}>
               <span className="text-[11px] q-muted">{clock(e.t)}</span>
               <span className="text-[11px] q-accent">{s.id}</span>
               <span className="min-w-0">
@@ -301,73 +303,52 @@ export function EventsBody({ q, onSelect }) {
       </div>
     </>);
 }
-// ── Libro (sintético) + operaciones ────────────────────────────────────
-export function DepthBody({ q, sym }) {
-    const px = q.px[sym];
-    const a = q.analytics[sym];
+// ── Barras reales recientes (Yahoo Finance) ─────────────────────────────
+export function BarsBody({ q, sym }) {
     const sp = isSpread(q, sym);
     const d = sp ? 3 : (q.meta.find((m) => m.sym === sym)?.digits ?? 2);
-    const [prints, setPrints] = useState([]);
-    const last = useMemo(() => ({ p: 0 }), []);
-    useTicks(useCallback((msg) => {
-        const p = msg.p[sym];
-        if (p === undefined)
-            return;
-        const side = p >= last.p ? 1 : -1;
-        last.p = p;
-        setPrints((x) => [{ sym, t: msg.t, p, s: msg.v[sym] ?? 0, side }, ...x.filter((y) => y.sym === sym)].slice(0, 60));
-    }, [sym, last]));
-    if (!px)
-        return null;
-    const tick = sp ? 0.005 : 10 ** -d;
-    const spread = Math.max(tick, sp ? 0.01 : px.p * ((a?.atrPct ?? 0.2) / 100) * 0.05);
-    const hash = (k) => {
-        const x = Math.sin(k * 12.9898 + px.seq * 78.233 + sym.length) * 43758.5453;
-        return x - Math.floor(x);
-    };
-    const L = Array.from({ length: 10 }, (_, k) => k);
-    const asks = L.map((k) => ({ p: px.p + spread / 2 + k * spread * 0.6, s: Math.round(40 + 260 * hash(k + 1) * (1 + k * 0.25)) }));
-    const bids = L.map((k) => ({ p: px.p - spread / 2 - k * spread * 0.6, s: Math.round(40 + 260 * hash(k + 50) * (1 + k * 0.25)) }));
-    const maxS = Math.max(...asks.map((x) => x.s), ...bids.map((x) => x.s));
-    const bv = bids.slice(0, 5).reduce((s, x) => s + x.s, 0);
-    const av = asks.slice(0, 5).reduce((s, x) => s + x.s, 0);
-    const imb = (bv - av) / (bv + av);
-    const shown = prints.filter((x) => x.sym === sym);
-    return (<div className="grid min-h-0 flex-1 grid-cols-2">
-      <div className="flex min-h-0 flex-col border-r border-[var(--q-line)]">
-        <div className="q-tool justify-between text-[11px]">
-          <span className="q-muted">Profundidad</span>
-          <span>
-            <span className="q-muted">Desbalance </span>
-            <span className={tone(imb)}>{fxs(imb * 100, 0, "%")}</span>
-          </span>
-        </div>
-        <div className="q-scroll min-h-0 flex-1 overflow-auto text-[11.5px]">
-          {[...asks].reverse().map((x, i) => (<Level key={`a${i}`} p={fx(x.p, d)} s={x.s} w={x.s / maxS} side="ask"/>))}
-          <div className="flex justify-between border-y border-[var(--q-line)] bg-[var(--q-head)] px-2.5 py-1 text-[11px]">
-            <span className="q-muted">Spread</span>
-            <span>{fx(spread, d)}</span>
-          </div>
-          {bids.map((x, i) => (<Level key={`b${i}`} p={fx(x.p, d)} s={x.s} w={x.s / maxS} side="bid"/>))}
-        </div>
+    const [rows, setRows] = useState([]);
+    const load = useCallback(() => {
+        fetchBars(sym).then((r) => setRows((r?.bars ?? []).slice(-80).reverse())).catch(() => { });
+    }, [sym]);
+    useEffect(() => { load(); }, [load]);
+    useBars(useCallback((msg) => { if (msg.bars[sym]) load(); }, [sym, load]));
+    return (<div className="flex min-h-0 flex-1 flex-col">
+      <div className="q-tool justify-between text-[11px]">
+        <span className="q-muted">Barras de 5 minutos · {sym}</span>
+        <span className="q-faint">{sp ? "Spread en desviaciones (z)" : "Fuente: Yahoo Finance"}</span>
       </div>
-      <div className="flex min-h-0 flex-col">
-        <div className="q-tool text-[11px] q-muted">Operaciones</div>
-        <div className="q-scroll min-h-0 flex-1 overflow-auto text-[11.5px]">
-          {shown.map((x, i) => (<div key={`${x.t}-${i}`} className={`flex justify-between px-2.5 py-[2px] ${i === 0 ? (x.side > 0 ? "q-fu" : "q-fd") : ""}`}>
-              <span className="q-faint">{clock(x.t)}</span>
-              <span className={x.side > 0 ? "q-up" : "q-down"}>{fx(x.p, d)}</span>
-              <span className="q-muted">{x.s}</span>
-            </div>))}
-        </div>
+      <div className="q-scroll min-h-0 flex-1 overflow-auto">
+        <table className="q-table text-[11.5px]">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th className="text-right">Apertura</th>
+              <th className="text-right">Máximo</th>
+              <th className="text-right">Mínimo</th>
+              <th className="text-right">Cierre</th>
+              <th className="text-right">Var.</th>
+              {!sp && <th className="text-right">Volumen</th>}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((b, i) => {
+                const prev = rows[i + 1]?.[4];
+                const ch = prev ? (sp ? b[4] - prev : ((b[4] - prev) / prev) * 100) : 0;
+                return (<tr key={b[0]}>
+                  <td className="q-muted">{clock(b[0])}</td>
+                  <td className="text-right">{fx(b[1], d)}</td>
+                  <td className="text-right">{fx(b[2], d)}</td>
+                  <td className="text-right">{fx(b[3], d)}</td>
+                  <td className="text-right font-medium">{fx(b[4], d)}</td>
+                  <td className={`text-right ${tone(ch)}`}>{prev ? fxs(ch, 2, sp ? "" : "%") : "—"}</td>
+                  {!sp && <td className="text-right q-muted">{b[5] ? b[5].toLocaleString("es-CL") : "—"}</td>}
+                </tr>);
+            })}
+          </tbody>
+        </table>
+        {!rows.length && <div className="p-4 text-[11.5px] q-muted">Sin barras todavía para este instrumento.</div>}
       </div>
-    </div>);
-}
-function Level({ p, s, w, side }) {
-    return (<div className="relative flex justify-between px-2.5 py-[2px]">
-      <span className={`absolute inset-y-[1px] right-0 ${side === "bid" ? "bg-[#34d17a]/12" : "bg-[#f06060]/12"}`} style={{ width: `${w * 100}%` }}/>
-      <span className={`relative ${side === "bid" ? "q-up" : "q-down"}`}>{p}</span>
-      <span className="relative q-muted">{s}</span>
     </div>);
 }
 // ── Blotter ───────────────────────────────────────────────────────────
@@ -493,7 +474,7 @@ export function StrategiesBody({ q }) {
               <stop offset="1" stopColor="#6f86ff" stopOpacity="0"/>
             </linearGradient>
           </defs>
-          <line x1={0} x2={W} y1={Y(0)} y2={Y(0)} stroke="#273657" vectorEffect="non-scaling-stroke"/>
+          <line x1={0} x2={W} y1={Y(0)} y2={Y(0)} stroke="#30333a" vectorEffect="non-scaling-stroke"/>
           {eq.length > 1 && (<>
               <path d={`${path}L${W},${H}L0,${H}Z`} fill="url(#eqg)"/>
               <path d={path} fill="none" stroke="#7b8fff" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
@@ -584,7 +565,7 @@ export function CorrBody({ q, onSelect }) {
           {hover ? (<>
               {r.syms[hover[0]]} × {r.syms[hover[1]]} <b className={hover[0] === hover[1] ? "" : r.corr[hover[0]][hover[1]] >= 0 ? "text-[#f0a07f]" : "text-[#8bb4ff]"}>ρ {fxs(r.corr[hover[0]][hover[1]], 2)}</b>
             </>) : (<span className="flex items-center gap-1.5 q-muted">
-              −1 <span className="inline-block h-2 w-16 rounded-full" style={{ background: "linear-gradient(90deg, rgba(77,141,255,.9), #0b1222, rgba(226,121,84,.9))" }}/> +1
+              −1 <span className="inline-block h-2 w-16 rounded-full" style={{ background: "linear-gradient(90deg, rgba(77,141,255,.9), #111215, rgba(226,121,84,.9))" }}/> +1
             </span>)}
         </span>
       </div>
@@ -593,7 +574,7 @@ export function CorrBody({ q, onSelect }) {
           <tbody>
             {r.syms.map((a, i) => (<tr key={a}>
                 <td className={`pr-2 text-right ${hover?.[0] === i ? "text-white" : "q-muted"}`}>{a}</td>
-                {r.syms.map((b, j) => (<td key={b} onPointerEnter={() => setHover([i, j])} onClick={() => onSelect(a)} className="h-[18px] w-[22px] cursor-pointer border border-[var(--q-panel)]" style={{ background: i === j ? "#1d2a46" : col(r.corr[i][j]), boxShadow: hover && hover[0] === i && hover[1] === j ? "inset 0 0 0 1px #fff" : undefined }}/>))}
+                {r.syms.map((b, j) => (<td key={b} onPointerEnter={() => setHover([i, j])} onClick={() => onSelect(a)} className="h-[18px] w-[22px] cursor-pointer border border-[var(--q-panel)]" style={{ background: i === j ? "#25282e" : col(r.corr[i][j]), boxShadow: hover && hover[0] === i && hover[1] === j ? "inset 0 0 0 1px #fff" : undefined }}/>))}
               </tr>))}
             <tr>
               <td />

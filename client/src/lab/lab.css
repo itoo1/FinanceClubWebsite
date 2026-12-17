@@ -2,7 +2,7 @@
    FC LAB · Terminal del simulador de mercados
    Todo vive dentro de .q-root: nada de este archivo toca el resto del sitio.
 
-   1. Tema (paleta Ribière + navy del Club)
+   1. Tema (paleta original de Ribière)
    2. Base acotada a la terminal
    3. Utilidades compiladas (clases tipo flex / gap-2 / text-[11px] que usan los .jsx)
    4. Componentes q-* (paneles, pestañas, tablas, flashes)
@@ -13,30 +13,30 @@
 
 /* ── 1. Tema ─────────────────────────────────────────────────────────── */
 .q-root {
-  --q-bg: #070c18;
-  --q-panel: #0b1222;
-  --q-head: #101a2e;
-  --q-hover: #15213a;
-  --q-sel: #1a3260;
-  --q-line: #1a2540;
-  --q-line2: #273657;
-  --q-text: #e6ebf4;
-  --q-muted: #8b9ab5;
-  --q-faint: #56647f;
-  --q-up: #34d17a;
-  --q-down: #f06060;
-  --q-accent: #3d6fcc;
-  --q-sig: #f0b44c;
+  --q-bg: #0a0b0d;
+  --q-panel: #111215;
+  --q-head: #17181c;
+  --q-hover: #1c1e23;
+  --q-sel: #1d2f52;
+  --q-line: #24262c;
+  --q-line2: #30333a;
+  --q-text: #e4e6ea;
+  --q-muted: #8b9099;
+  --q-faint: #5b6069;
+  --q-up: #2fc26e;
+  --q-down: #f2504b;
+  --q-accent: #3d7eff;
+  --q-sig: #ff9a1f;
   background: var(--q-bg);
   color: var(--q-text);
-  font-family: var(--sans);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 12px;
   line-height: 1.5;
   font-feature-settings: "tnum" 1, "cv11" 1, "ss01" 1;
   -webkit-font-smoothing: antialiased;
   text-align: left;
 }
-.q-root ::selection { background: rgba(61, 111, 204, 0.45); }
+.q-root ::selection { background: rgba(61, 126, 255, 0.4); }
 
 /* ── 2. Base acotada ─────────────────────────────────────────────────── */
 .q-root, .q-root *, .q-root ::before, .q-root ::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
@@ -74,9 +74,6 @@
 .q-root .absolute {
     position: absolute;
   }
-.q-root .fixed {
-    position: fixed;
-  }
 .q-root .relative {
     position: relative;
   }
@@ -89,14 +86,8 @@
 .q-root .inset-1 {
     inset: var(--spacing);
   }
-.q-root .inset-y-\[1px\] {
-    inset-block: 1px;
-  }
 .q-root .top-1\.5 {
     top: calc(var(--spacing) * 1.5);
-  }
-.q-root .right-0 {
-    right: 0px;
   }
 .q-root .right-4 {
     right: calc(var(--spacing) * 4);
@@ -387,10 +378,6 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
-.q-root .border-y {
-    border-block-style: var(--tw-border-style);
-    border-block-width: 1px;
-  }
 .q-root .border-t {
     border-top-style: var(--tw-border-style);
     border-top-width: 1px;
@@ -407,11 +394,11 @@
     border-left-style: var(--tw-border-style);
     border-left-width: 2px;
   }
-.q-root .border-\[\#121c30\] {
-    border-color: #121c30;
+.q-root .border-\[\#1a1b20\] {
+    border-color: #1a1b20;
   }
-.q-root .border-\[\#131d32\] {
-    border-color: #131d32;
+.q-root .border-\[\#191a1f\] {
+    border-color: #191a1f;
   }
 .q-root .border-\[var\(--q-line\)\] {
     border-color: var(--q-line);
@@ -425,32 +412,26 @@
 .q-root .border-\[var\(--q-sig\)\] {
     border-color: var(--q-sig);
   }
-.q-root .bg-\[\#0a1120\] {
-    background-color: #0a1120;
+.q-root .bg-\[\#0d0e11\] {
+    background-color: #0d0e11;
   }
-.q-root .bg-\[\#0e1628\] {
-    background-color: #0e1628;
+.q-root .bg-\[\#2fc26e\]\/15 {
+    background-color: color-mix(in oklab, #2fc26e 15%, transparent);
   }
-.q-root .bg-\[\#1a2742\] {
-    background-color: #1a2742;
+.q-root .bg-\[\#3a3d44\] {
+    background-color: #3a3d44;
   }
-.q-root .bg-\[\#2f3e60\] {
-    background-color: #2f3e60;
+.q-root .bg-\[\#17181c\]\/95 {
+    background-color: color-mix(in oklab, #17181c 95%, transparent);
   }
-.q-root .bg-\[\#34d17a\]\/12 {
-    background-color: color-mix(in oklab, #34d17a 12%, transparent);
+.q-root .bg-\[\#22252b\] {
+    background-color: #22252b;
   }
-.q-root .bg-\[\#34d17a\]\/15 {
-    background-color: color-mix(in oklab, #34d17a 15%, transparent);
+.q-root .bg-\[\#141518\] {
+    background-color: #141518;
   }
-.q-root .bg-\[\#101a2e\]\/95 {
-    background-color: color-mix(in oklab, #101a2e 95%, transparent);
-  }
-.q-root .bg-\[\#f06060\]\/12 {
-    background-color: color-mix(in oklab, #f06060 12%, transparent);
-  }
-.q-root .bg-\[\#f06060\]\/15 {
-    background-color: color-mix(in oklab, #f06060 15%, transparent);
+.q-root .bg-\[\#f2504b\]\/15 {
+    background-color: color-mix(in oklab, #f2504b 15%, transparent);
   }
 .q-root .bg-\[var\(--q-down\)\] {
     background-color: var(--q-down);
@@ -460,9 +441,6 @@
     @supports (color: color-mix(in lab, red, red)) {
       background-color: color-mix(in oklab, var(--q-down) 75%, transparent);
     }
-  }
-.q-root .bg-\[var\(--q-head\)\] {
-    background-color: var(--q-head);
   }
 .q-root .bg-\[var\(--q-line\)\] {
     background-color: var(--q-line);
@@ -512,9 +490,6 @@
 .q-root .py-0\.5 {
     padding-block: calc(var(--spacing) * 0.5);
   }
-.q-root .py-1 {
-    padding-block: var(--spacing);
-  }
 .q-root .py-1\.5 {
     padding-block: calc(var(--spacing) * 1.5);
   }
@@ -523,9 +498,6 @@
   }
 .q-root .py-2\.5 {
     padding-block: calc(var(--spacing) * 2.5);
-  }
-.q-root .py-\[2px\] {
-    padding-block: 2px;
   }
 .q-root .py-\[3px\] {
     padding-block: 3px;
@@ -634,11 +606,11 @@
 .q-root .text-\[\#8bb4ff\] {
     color: #8bb4ff;
   }
-.q-root .text-\[\#c3cbd9\] {
-    color: #c3cbd9;
+.q-root .text-\[\#c3c7ce\] {
+    color: #c3c7ce;
   }
-.q-root .text-\[\#c9d1df\] {
-    color: #c9d1df;
+.q-root .text-\[\#c9ccd2\] {
+    color: #c9ccd2;
   }
 .q-root .text-\[\#f0a07f\] {
     color: #f0a07f;
@@ -1057,12 +1029,12 @@
   transition: all 0.12s;
 }
 .q-root .q-btn:hover { color: #fff; background: var(--q-hover); }
-.q-root .q-btn[aria-pressed="true"] { color: #fff; background: #1b2f58; border-color: #2c4a85; }
+.q-root .q-btn[aria-pressed="true"] { color: #fff; background: #1f2d4d; border-color: #2c4277; }
 .q-root .q-input {
   height: 22px;
   padding: 0 8px;
   border-radius: 3px;
-  background: #080e1b;
+  background: #0c0d10;
   border: 1px solid var(--q-line2);
   color: var(--q-text);
   font-size: 11.5px;
@@ -1084,18 +1056,18 @@
   text-align: left;
   white-space: nowrap;
 }
-.q-root .q-table td { height: 21px; padding: 0 8px; white-space: nowrap; border-bottom: 1px solid #121c30; }
+.q-root .q-table td { height: 21px; padding: 0 8px; white-space: nowrap; border-bottom: 1px solid #191a1f; }
 .q-root .q-table tbody tr { transition: background 0.1s; }
 .q-root .q-table tbody tr:hover { background: var(--q-hover); }
 .q-root .q-table tr[aria-selected="true"] { background: var(--q-sel); }
 .q-root .q-group td {
   height: 22px;
-  background: #0a1120;
+  background: #0d0e11;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #cbd3e1;
+  color: #cfd3da;
 }
 .q-root .q-up { color: var(--q-up); }
 .q-root .q-down { color: var(--q-down); }
@@ -1104,13 +1076,13 @@
 .q-root .q-accent { color: #6b9bff; }
 .q-root .q-muted { color: var(--q-muted); }
 .q-root .q-faint { color: var(--q-faint); }
-.q-root .q-scroll { scrollbar-width: thin; scrollbar-color: #24324f transparent; }
+.q-root .q-scroll { scrollbar-width: thin; scrollbar-color: #2b2e35 transparent; }
 .q-root .q-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-.q-root .q-scroll::-webkit-scrollbar-thumb { background: #24324f; border: 2px solid var(--q-panel); border-radius: 8px; }
-@keyframes q-new { 0% { background: rgba(240, 180, 76, 0.22); } 100% { background: transparent; } }
+.q-root .q-scroll::-webkit-scrollbar-thumb { background: #2b2e35; border: 2px solid var(--q-panel); border-radius: 8px; }
+@keyframes q-new { 0% { background: rgba(255, 154, 31, 0.22); } 100% { background: transparent; } }
 .q-root .q-new { animation: q-new 3s ease-out; }
-@keyframes q-flash-up { 0% { background: rgba(52, 209, 122, 0.42); color: #fff; } 100% { background: transparent; } }
-@keyframes q-flash-down { 0% { background: rgba(240, 96, 96, 0.42); color: #fff; } 100% { background: transparent; } }
+@keyframes q-flash-up { 0% { background: rgba(47, 194, 110, 0.42); color: #fff; } 100% { background: transparent; } }
+@keyframes q-flash-down { 0% { background: rgba(242, 80, 75, 0.42); color: #fff; } 100% { background: transparent; } }
 .q-root .q-fu { animation: q-flash-up 0.9s ease-out; }
 .q-root .q-fd { animation: q-flash-down 0.9s ease-out; }
 @keyframes q-max { from { opacity: 0.6; transform: scale(0.985); } to { opacity: 1; transform: none; } }

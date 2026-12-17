@@ -1,8 +1,8 @@
 const K12 = 2 / 13;
 const K48 = 2 / 49;
 const MAX = 720;
-/** Barras por año con el reloj acelerado (barra = 15 minutos simulados). */
-export const BARS_PER_YEAR = (252 * 390) / 15;
+/** Barras de 5 minutos por año bursátil (252 días × 390 minutos / 5), para anualizar la volatilidad. */
+export const BARS_PER_YEAR = (252 * 390) / 5; // barras de 5 minutos
 export const mean = (a) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0);
 export const sd = (a) => {
     if (a.length < 2)

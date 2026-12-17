@@ -27,18 +27,25 @@ html { font-size: 16px; scroll-behavior: smooth; }
   --red:       #f06060;
   --gold:      #e6b85c;
 
-  /* Typography */
-  --serif:  'Playfair Display', Georgia, serif;
-  --sans:   'IBM Plex Sans', sans-serif;
-  --display: 'Manrope', 'IBM Plex Sans', sans-serif;
-  --mono:   'IBM Plex Mono', monospace;
+  /* Typography — sistema Meridian: Newsreader (títulos) + Inter (texto, interfaz y cifras) */
+  --serif:  'Newsreader Variable', 'Newsreader', Georgia, serif;
+  --sans:   'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --display: var(--serif);
+  --mono:   var(--sans);
+
+  /* Itálicas de títulos: azul grisáceo suave en vez del azul saturado */
+  --accent-soft: #9db1d8;
 }
 
 body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
-  line-height: 1.5;
+  font-feature-settings: "cv11" 1, "ss01" 1;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -170,4 +177,8 @@ button:not(.q-root *):hover::after, a[class*="Btn"]:hover::after, a[class*="btn"
 @media (max-width: 480px) {
   html { font-size: 14px; }
   .container { padding: 0 14px; }
+}
+/* Cifras alineadas en tablas, cotizaciones y contadores */
+td, th, time, [class*="price"], [class*="Price"], [class*="ticker"], [class*="Ticker"], [class*="stat"], [class*="Stat"] {
+  font-variant-numeric: tabular-nums;
 }
