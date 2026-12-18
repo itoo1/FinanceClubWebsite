@@ -34,7 +34,7 @@ function Spark({ data, w = 56, h = 16, up }) {
     const hi = Math.max(...data);
     const d = data.map((v, i) => `${i ? "L" : "M"}${((i / (data.length - 1)) * w).toFixed(1)},${(h - 1 - ((v - lo) / (hi - lo || 1)) * (h - 2)).toFixed(1)}`).join("");
     return (<svg width={w} height={h} aria-hidden="true" className="block">
-      <path d={d} fill="none" stroke={up ? "#0c8a52" : "#d23b3b"} strokeWidth="1.2" strokeLinejoin="round"/>
+      <path d={d} fill="none" stroke={up ? "#2fc26e" : "#f2504b"} strokeWidth="1.2" strokeLinejoin="round"/>
     </svg>);
 }
 // ── Monitor de mercado ────────────────────────────────────────────────
@@ -470,16 +470,16 @@ export function StrategiesBody({ q }) {
         }} onPointerLeave={() => setHover(null)}>
           <defs>
             <linearGradient id="eqg" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#3557c9" stopOpacity="0.28"/>
-              <stop offset="1" stopColor="#3557c9" stopOpacity="0"/>
+              <stop offset="0" stopColor="#5b92f0" stopOpacity="0.28"/>
+              <stop offset="1" stopColor="#5b92f0" stopOpacity="0"/>
             </linearGradient>
           </defs>
-          <line x1={0} x2={W} y1={Y(0)} y2={Y(0)} stroke="#cdd3db" vectorEffect="non-scaling-stroke"/>
+          <line x1={0} x2={W} y1={Y(0)} y2={Y(0)} stroke="#2a4a82" vectorEffect="non-scaling-stroke"/>
           {eq.length > 1 && (<>
               <path d={`${path}L${W},${H}L0,${H}Z`} fill="url(#eqg)"/>
-              <path d={path} fill="none" stroke="#144aa5" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
+              <path d={path} fill="none" stroke="#7fa6f5" strokeWidth="2" vectorEffect="non-scaling-stroke"/>
             </>)}
-          {he && hover !== null && <line x1={X(hover)} x2={X(hover)} y1={0} y2={H} stroke="#08225a" strokeOpacity="0.3" vectorEffect="non-scaling-stroke"/>}
+          {he && hover !== null && <line x1={X(hover)} x2={X(hover)} y1={0} y2={H} stroke="#ffffff" strokeOpacity="0.35" vectorEffect="non-scaling-stroke"/>}
         </svg>
       </div>
     </div>);
@@ -556,7 +556,7 @@ export function CorrBody({ q, onSelect }) {
         return <p className="p-4 text-[12px] q-muted">Calculando correlaciones…</p>;
     const col = (v) => {
         const a = Math.min(1, Math.abs(v));
-        return v >= 0 ? `rgba(196,84,40,${0.06 + a * 0.85})` : `rgba(20,74,165,${0.06 + a * 0.85})`;
+        return v >= 0 ? `rgba(196,84,40,${0.06 + a * 0.85})` : `rgba(91,146,240,${0.06 + a * 0.85})`;
     };
     return (<>
       <div className="q-tool text-[11px]">
@@ -565,7 +565,7 @@ export function CorrBody({ q, onSelect }) {
           {hover ? (<>
               {r.syms[hover[0]]} × {r.syms[hover[1]]} <b className={hover[0] === hover[1] ? "" : r.corr[hover[0]][hover[1]] >= 0 ? "text-[#f0a07f]" : "text-[#8bb4ff]"}>ρ {fxs(r.corr[hover[0]][hover[1]], 2)}</b>
             </>) : (<span className="flex items-center gap-1.5 q-muted">
-              −1 <span className="inline-block h-2 w-16 rounded-full" style={{ background: "linear-gradient(90deg, rgba(20,74,165,.9), #ffffff, rgba(196,84,40,.9))" }}/> +1
+              −1 <span className="inline-block h-2 w-16 rounded-full" style={{ background: "linear-gradient(90deg, rgba(91,146,240,.9), #0c2150, rgba(196,84,40,.9))" }}/> +1
             </span>)}
         </span>
       </div>
@@ -574,7 +574,7 @@ export function CorrBody({ q, onSelect }) {
           <tbody>
             {r.syms.map((a, i) => (<tr key={a}>
                 <td className={`pr-2 text-right ${hover?.[0] === i ? "text-white" : "q-muted"}`}>{a}</td>
-                {r.syms.map((b, j) => (<td key={b} onPointerEnter={() => setHover([i, j])} onClick={() => onSelect(a)} className="h-[18px] w-[22px] cursor-pointer border border-[var(--q-panel)]" style={{ background: i === j ? "#e9ecf0" : col(r.corr[i][j]), boxShadow: hover && hover[0] === i && hover[1] === j ? "inset 0 0 0 1.5px #08225a" : undefined }}/>))}
+                {r.syms.map((b, j) => (<td key={b} onPointerEnter={() => setHover([i, j])} onClick={() => onSelect(a)} className="h-[18px] w-[22px] cursor-pointer border border-[var(--q-panel)]" style={{ background: i === j ? "#1a3d80" : col(r.corr[i][j]), boxShadow: hover && hover[0] === i && hover[1] === j ? "inset 0 0 0 1.5px #ffffff" : undefined }}/>))}
               </tr>))}
             <tr>
               <td />

@@ -91,7 +91,7 @@ export default function Header() {
       }${drawer ? ' menu-open' : ''}`}
     >
       <div className="wrap nav" onMouseLeave={scheduleClose}>
-        <Logo />
+        <Logo light />
 
         <ul className="nav-links">
           {NAV.map((item, i) => (

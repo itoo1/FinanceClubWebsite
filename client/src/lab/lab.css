@@ -13,20 +13,20 @@
 
 /* ── 1. Tema ─────────────────────────────────────────────────────────── */
 .q-root {
-  --q-bg: #f4f6f9;
-  --q-panel: #ffffff;
-  --q-head: #f6f7f9;
-  --q-hover: #eef2f9;
-  --q-sel: #e2eafa;
-  --q-line: #e3e6ea;
-  --q-line2: #cdd3db;
-  --q-text: #0f1c33;
-  --q-muted: #5e6670;
-  --q-faint: #98a0aa;
-  --q-up: #0c8a52;
-  --q-down: #d23b3b;
-  --q-accent: #144aa5;
-  --q-sig: #b86a00;
+  --q-bg: #08193d;
+  --q-panel: #0c2150;
+  --q-head: #0a1c45;
+  --q-hover: #13306a;
+  --q-sel: #1a3d80;
+  --q-line: #1c3666;
+  --q-line2: #2a4a82;
+  --q-text: #e6edf9;
+  --q-muted: #93a4c4;
+  --q-faint: #5f739a;
+  --q-up: #2fc26e;
+  --q-down: #f2504b;
+  --q-accent: #5b92f0;
+  --q-sig: #e0a43a;
   --q-title: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   background: var(--q-bg);
   color: var(--q-text);
@@ -54,7 +54,7 @@
 .q-root {
     --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-white: #08225a;
+    --color-white: #ffffff;
     --spacing: 0.25rem;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
@@ -417,13 +417,13 @@
     background-color: var(--q-head);
   }
 .q-root .bg-\[\#2fc26e\]\/15 {
-    background-color: color-mix(in oklab, #0c8a52 12%, transparent);
+    background-color: color-mix(in oklab, #2fc26e 15%, transparent);
   }
 .q-root .bg-\[\#3a3d44\] {
     background-color: var(--q-line2);
   }
 .q-root .bg-\[\#17181c\]\/95 {
-    background-color: color-mix(in oklab, #ffffff 96%, transparent);
+    background-color: color-mix(in oklab, #0c2150 96%, transparent);
   }
 .q-root .bg-\[\#22252b\] {
     background-color: var(--q-line);
@@ -432,7 +432,7 @@
     background-color: var(--q-head);
   }
 .q-root .bg-\[\#f2504b\]\/15 {
-    background-color: color-mix(in oklab, #d23b3b 12%, transparent);
+    background-color: color-mix(in oklab, #f2504b 15%, transparent);
   }
 .q-root .bg-\[var\(--q-down\)\] {
     background-color: var(--q-down);
@@ -605,16 +605,16 @@
     white-space: nowrap;
   }
 .q-root .text-\[\#8bb4ff\] {
-    color: #144aa5;
+    color: #8bb4ff;
   }
 .q-root .text-\[\#c3c7ce\] {
-    color: #3c4654;
+    color: #c3cde0;
   }
 .q-root .text-\[\#c9ccd2\] {
-    color: #2d3746;
+    color: #d3dbea;
   }
 .q-root .text-\[\#f0a07f\] {
-    color: #b8461f;
+    color: #f0a07f;
   }
 .q-root .text-white {
     color: var(--color-white);
@@ -1030,12 +1030,12 @@
   transition: all 0.12s;
 }
 .q-root .q-btn:hover { color: var(--q-text); background: var(--q-hover); }
-.q-root .q-btn[aria-pressed="true"] { color: var(--q-accent); background: var(--q-sel); border-color: #b9c9ea; }
+.q-root .q-btn[aria-pressed="true"] { color: var(--q-accent); background: var(--q-sel); border-color: #2f5aa8; }
 .q-root .q-input {
   height: 22px;
   padding: 0 8px;
   border-radius: 3px;
-  background: #fff;
+  background: var(--q-head);
   border: 1px solid var(--q-line2);
   color: var(--q-text);
   font-size: 11.5px;
@@ -1077,9 +1077,9 @@
 .q-root .q-accent { color: var(--q-accent); }
 .q-root .q-muted { color: var(--q-muted); }
 .q-root .q-faint { color: var(--q-faint); }
-.q-root .q-scroll { scrollbar-width: thin; scrollbar-color: #c9ced6 transparent; }
+.q-root .q-scroll { scrollbar-width: thin; scrollbar-color: #2a4a82 transparent; }
 .q-root .q-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-.q-root .q-scroll::-webkit-scrollbar-thumb { background: #c9ced6; border: 2px solid var(--q-panel); border-radius: 8px; }
+.q-root .q-scroll::-webkit-scrollbar-thumb { background: #2a4a82; border: 2px solid var(--q-panel); border-radius: 8px; }
 @keyframes q-new { 0% { background: rgba(184, 106, 0, 0.14); } 100% { background: transparent; } }
 .q-root .q-new { animation: q-new 3s ease-out; }
 @keyframes q-flash-up { 0% { background: rgba(12, 138, 82, 0.18); } 100% { background: transparent; } }
