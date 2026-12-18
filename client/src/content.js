@@ -134,7 +134,8 @@ export const PARTNERS = [
   { name: 'BTG Pactual', cat: 'Banca de Inversión', tag: 'Socio institucional', desc: 'Banco de inversión líder en Latinoamérica. Aporta experiencia en mercados de capitales y formación profesional para los miembros del club.' },
   { name: 'Bain & Company', cat: 'Consultoría Estratégica', tag: 'Socio en eventos', desc: 'Una de las consultoras estratégicas más reconocidas del mundo. Colabora con el club en eventos, formación profesional y acercamiento al mundo corporativo.' },
   { name: 'BlackRock', cat: 'Gestión de Activos', tag: 'Socio en eventos', desc: 'Mayor gestora de activos del mundo. Apoya al club con actividades y experiencias de formación profesional en finanzas globales.' },
-  { name: 'J.P. Morgan', cat: 'Banca de Inversión', tag: 'Socio en eventos', logo: '/images/partners/jpmorgan-logo.png', desc: 'Colabora con el club a través de charlas sobre mercados globales, banca de inversión y desarrollo profesional en finanzas.' },
+  { name: 'J.P. Morgan', cat: 'Banca de Inversión', tag: 'Socio en eventos', logo: '/images/partners/jpmorgan-logo.png', logoClass: 'invert', desc: 'Colabora con el club a través de charlas sobre mercados globales, banca de inversión y desarrollo profesional en finanzas.' },
+  { name: 'Macabacus', cat: 'Software de Modelación Financiera', tag: 'Socio en herramientas', logo: '/images/partners/macabacus-logo.svg', logoClass: 'wordmark', desc: 'Herramientas para Excel y PowerPoint usadas en banca de inversión y private equity. Apoya al club en modelación financiera y presentaciones de análisis.' },
   { name: 'London School of Economics', cat: 'Formación Académica Internacional', tag: 'Socio académico', logo: '/images/partners/lse-logo.png', desc: 'Colabora con el club organizando charlas sobre el proceso de admisión y postulación a sus programas de MSc.' },
 ]
 

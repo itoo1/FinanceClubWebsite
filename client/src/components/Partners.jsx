@@ -6,7 +6,7 @@ export default function Partners() {
     <div className="partners" data-stagger="90">
       {PARTNERS.map((p, i) => (
         <div className="partner reveal" data-from={['left', 'tilt', 'right'][i % 3]} key={p.name}>
-          <div className="partner-mark">{p.logo ? <img src={p.logo} alt={p.name} /> : p.name}</div>
+          <div className="partner-mark">{p.logo ? <img src={p.logo} alt={p.name} className={p.logoClass} /> : p.name}</div>
           <small>{p.cat}</small>
           {p.logo && <h3 className="navy" style={{ fontSize: 22 }}>{p.name}</h3>}
           <p>{p.desc}</p>

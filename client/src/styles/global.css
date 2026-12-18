@@ -769,3 +769,8 @@ html { color-scheme: dark; background: var(--bg); }
 .cta { background: linear-gradient(135deg, #1a4fb0, #123d8f); }
 .tab[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); }
 @media (min-width: 701px) { .reports .report:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+.partner-mark img { filter: none; opacity: .95; }
+.partner-mark img.invert { filter: brightness(0) invert(1); }
+.partner-mark img.wordmark { max-height: 28px; }
+.partners { background: transparent; gap: 0; border: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.partners > .partner { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
