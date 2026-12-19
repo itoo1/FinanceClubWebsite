@@ -10,7 +10,7 @@ import Partners from '../components/Partners'
 import Pillars from '../components/Pillars'
 import SplitText from '../components/SplitText'
 import Teams from '../components/Teams'
-import { IMAGES, VIDEOS, isBoard } from '../content'
+import { VIDEOS, isBoard } from '../content'
 import { useMembers } from '../hooks/useData'
 
 export default function Club() {
@@ -19,7 +19,7 @@ export default function Club() {
     <>
       <PageHero
         title="El Club"
-        image={IMAGES.quant}
+        image="/images/club-hero.jpg"
         video={VIDEOS.club}
         panel="El club de finanzas de la Facultad de Ciencias Económicas y Administrativas (FACEA) de la Universidad de Concepción."
       />
