@@ -907,3 +907,6 @@ html { color-scheme: dark; background: var(--bg); }
 .inquiries a:hover .inq-title { color: var(--accent-2); }
 .inquiries a:hover .inq-arrow { transform: translateX(4px); }
 @media (max-width: 560px) { .inquiries a { grid-template-columns: 1fr 24px; } .inq-mail { grid-column: 1; grid-row: 2; } .inq-arrow { grid-row: 1 / span 2; grid-column: 2; } }
+
+/* Footer: logo completo en blanco */
+.site-footer .logo em { color: var(--white); }
