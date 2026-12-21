@@ -999,3 +999,10 @@ html { color-scheme: dark; background: var(--bg); }
 .pg-card .pg-logo.tall { max-height: 64px; }
 .pg-card .pg-tag { margin-top: 20px; }
 .pg { row-gap: clamp(40px, 4vw, 56px); }
+/* Reports: fila como botón y panel de solicitud */
+button.rep-row { width: 100%; background: none; border: 0; font: inherit; text-align: left; cursor: pointer; }
+button.rep-row:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 6px; }
+.rep-modal .rep-area { font-size: 14px; }
+.rep-modal h2 { margin-top: 12px; }
+.rep-modal-mail { display: inline-block; margin: 4px 0 28px; font-family: var(--serif); font-size: 28px; color: var(--navy); border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 4px; }
+.rep-modal-mail:hover { color: var(--accent-2); border-color: var(--accent-2); }
