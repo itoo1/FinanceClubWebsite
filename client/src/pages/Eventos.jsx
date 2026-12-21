@@ -18,12 +18,12 @@ export default function Eventos() {
       />
 
       <section className="section wrap">
-        <EventsBrowser events={events} sidebar title="Próximos eventos" />
+        <EventsBrowser events={events} sidebar title="Eventos realizados" />
       </section>
 
       <section className="section wrap" id="actividades" style={{ paddingTop: 0 }}>
         <div className="split" style={{ marginBottom: 56 }}>
-          <SplitText className="h-lg" text={'Actividades\nrealizadas'} />
+          <SplitText className="h-lg" text={'Actividades\ndestacadas'} />
           <p className="lead reveal" data-from="right">
             Competencias, charlas y visitas que el club ya realizó con la industria y la academia.
           </p>

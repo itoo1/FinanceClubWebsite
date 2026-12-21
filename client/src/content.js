@@ -76,7 +76,7 @@ export const NAV = [
   {
     label: 'Eventos', href: '/eventos',
     children: [
-      { label: 'Calendario del club', href: '/eventos' },
+      { label: 'Eventos del club', href: '/eventos' },
       { label: 'Eventos de la industria', href: '/eventos#industria' },
     ],
   },
@@ -139,12 +139,17 @@ export const BENEFITS = [
 
 // Actividades ya realizadas (página Eventos)
 export const ACTIVITIES = [
-  { img: '/images/actividades/cfa-research-challenge.jpg', date: 'Oct 2026', tag: 'Competencia', title: 'CFA Institute Research Challenge', body: 'El equipo del club en el lanzamiento del Research Challenge 2026–2027 del CFA Institute.', pos: 'center 30%' },
-  { img: '/images/actividades/fintech-session-2-avalanche.jpg', date: 'Dic 2026', tag: 'Fintech Session 2', title: 'Charla con team1 de Avalanche', body: 'Segunda sesión del ciclo Fintech Session, sobre blockchain e infraestructura financiera.' },
-  { img: '/images/actividades/fintech-session-1-self-capital.jpg', date: 'Nov 2026', tag: 'Fintech Session 1', title: 'Charla con Andrés Alarcón, Self Capital', body: 'Primera sesión del ciclo Fintech Session, en la Facultad de Ciencias Económicas y Administrativas.' },
-  { img: '/images/actividades/lse-charla.jpg', date: '2026', tag: 'Charla', title: 'London School of Economics', body: 'Charla sobre los programas de postgrado y el proceso de admisión a LSE.' },
-  { img: '/images/actividades/btg-day.jpg', date: '2026', tag: 'Visita', title: 'BTG Day', body: 'Panel con ejecutivos de BTG Pactual sobre el mundo de las inversiones.' },
+  { id: 'act-cfa', img: '/images/actividades/cfa-research-challenge.jpg', day: '', month: 'OCT', date: 'Oct 2026', tag: 'Competencia', category: 'Competición', title: 'CFA Institute Research Challenge', body: 'El equipo del club en el lanzamiento del Research Challenge 2026–2027 del CFA Institute.', pos: 'center 30%' },
+  { id: 'act-fs2', img: '/images/actividades/fintech-session-2-avalanche.jpg', day: '', month: 'DIC', date: 'Dic 2026', tag: 'Fintech Session 2', category: 'Conferencia', title: 'Charla con team1 de Avalanche', body: 'Segunda sesión del ciclo Fintech Session, sobre blockchain e infraestructura financiera.' },
+  { id: 'act-fs1', img: '/images/actividades/fintech-session-1-self-capital.jpg', day: '18', month: 'NOV', date: '18 Nov 2026', tag: 'Fintech Session 1', category: 'Conferencia', title: 'Charla con Andrés Alarcón, Self Capital', body: 'Primera sesión del ciclo Fintech Session, en la Facultad de Ciencias Económicas y Administrativas.', location: 'FACEA · UdeC' },
+  { id: 'act-btg', img: '/images/actividades/btg-day.jpg', day: '29', month: 'OCT', date: '29 Oct 2026', tag: 'Visita', category: 'Conferencia', title: 'BTG Day', body: 'Panel con ejecutivos de BTG Pactual sobre el mundo de las inversiones.', location: 'Santiago' },
+  { id: 'act-lse', img: '/images/actividades/lse-charla.jpg', day: '7', month: 'OCT', date: '7 Oct 2026', tag: 'Charla', category: 'Conferencia', title: 'London School of Economics', body: 'Charla sobre los programas de postgrado y el proceso de admisión a LSE.' },
 ]
+// Las mismas actividades en formato de evento, para sumarlas a la lista de eventos realizados
+export const ACTIVITY_EVENTS = ACTIVITIES.map((a) => ({
+  id: a.id, day: a.day, month: a.month, name: a.title, time: '', location: a.location || '', format: 'Presencial',
+  category: a.category, desc: a.body, image: a.img,
+}))
 
 // Hitos del club
 export const MILESTONES = [
@@ -195,7 +200,7 @@ export const eventImage = (ev) =>
   ev.image || (EVENT_PHOTOS.find(([re]) => re.test(ev.name)) || [])[1] || CATEGORY_PHOTOS[ev.category] || '/images/galeria/santiago-viaje.webp'
 
 export const byDate = (a, b) =>
-  (MONTH_ORDER[a.month] ?? 99) - (MONTH_ORDER[b.month] ?? 99) || parseInt(a.day) - parseInt(b.day)
+  (MONTH_ORDER[a.month] ?? 99) - (MONTH_ORDER[b.month] ?? 99) || (parseInt(a.day) || 0) - (parseInt(b.day) || 0)
 
 export const REPORT_AREAS = ['Todos', 'Research', 'Valuation', 'Quant', 'Trading']
 // Áreas antiguas de la API → las cuatro áreas de Reports

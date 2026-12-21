@@ -3,13 +3,13 @@ import { Link } from 'react-router-dom'
 import { CloseIcon } from './Icons'
 import { byDate, EVENT_CATEGORIES, eventImage, monthName } from '../content'
 
-const isToday = (ev) => {
-  const now = new Date()
-  const months = ['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC']
-  return months[now.getMonth()] === ev.month && now.getDate() === parseInt(ev.day)
+// Fecha: "18 de noviembre" o, si no hay día, solo el mes
+const eventDate = (ev) => {
+  const m = monthName(ev.month)
+  return parseInt(ev.day) ? `${parseInt(ev.day)} de ${m}` : m.charAt(0).toUpperCase() + m.slice(1)
 }
 
-// Lista editorial de eventos: fecha grande, título en serif, datos y foto a la derecha.
+// Lista editorial de eventos realizados: fecha grande, título en serif, datos y foto a la derecha.
 // Con `sidebar`, las categorías van en una columna lateral tipo acordeón.
 export default function EventsBrowser({ events = [], sidebar = false, limit, title }) {
   const [cat, setCat] = useState('Todos')
@@ -22,7 +22,8 @@ export default function EventsBrowser({ events = [], sidebar = false, limit, tit
     return () => window.removeEventListener('keydown', onKey)
   }, [selected])
 
-  const sorted = [...events].sort(byDate)
+  // Eventos ya realizados: del más reciente al más antiguo
+  const sorted = [...events].sort(byDate).reverse()
   const count = (c) => (c === 'Todos' ? sorted.length : sorted.filter((e) => e.category === c).length)
   const list = (cat === 'Todos' ? sorted : sorted.filter((e) => e.category === cat)).slice(0, limit)
 
@@ -32,11 +33,11 @@ export default function EventsBrowser({ events = [], sidebar = false, limit, tit
         <div className="reveal" data-from="up" key={ev.id}>
           <button className="ev-row" onClick={() => setSelected(ev)}>
             <span className="ev-text">
-              <span className="ev-date">{isToday(ev) ? 'Hoy' : `${parseInt(ev.day)} de ${monthName(ev.month)}`}</span>
+              <span className="ev-date">{eventDate(ev)}</span>
               <span className="ev-title">{ev.name}</span>
               <span className="ev-meta">
-                <span>{ev.time === '00:00' ? 'Todo el día' : `${ev.time} h`}</span>
-                <span>{ev.location}</span>
+                {ev.time && <span>{ev.time === '00:00' ? 'Todo el día' : `${ev.time} h`}</span>}
+                {ev.location && <span>{ev.location}</span>}
                 <span>{ev.category}</span>
               </span>
             </span>
@@ -81,12 +82,11 @@ export default function EventsBrowser({ events = [], sidebar = false, limit, tit
             <h2>{selected.name}</h2>
             <p>{selected.desc}</p>
             <dl className="meta-table">
-              <dt>Fecha</dt><dd>{parseInt(selected.day)} de {monthName(selected.month)}</dd>
-              <dt>Hora</dt><dd>{selected.time === '00:00' ? 'Todo el día' : selected.time}</dd>
-              <dt>Lugar</dt><dd>{selected.location}</dd>
+              <dt>Fecha</dt><dd>{eventDate(selected)}</dd>
+              {selected.time && <><dt>Hora</dt><dd>{selected.time === '00:00' ? 'Todo el día' : selected.time}</dd></>}
+              {selected.location && <><dt>Lugar</dt><dd>{selected.location}</dd></>}
               <dt>Formato</dt><dd>{selected.format}</dd>
             </dl>
-            <Link to={`/contacto?evento=${encodeURIComponent(selected.name)}`} className="btn btn--blue">Quiero participar →</Link>
           </div>
         </div>
       )}

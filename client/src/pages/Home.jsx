@@ -103,10 +103,10 @@ export default function Home() {
 
       <section className="section wrap">
         <div className="split" style={{ marginBottom: 48 }}>
-          <SplitText className="h-lg" text={'Próximos\neventos'} />
+          <SplitText className="h-lg" text={'Eventos\nrealizados'} />
           <div className="reveal" data-from="right">
-            <p className="lead">Talleres, certificaciones, competencias y charlas con la industria.</p>
-            <Link to="/eventos" className="btn btn--blue split-cta">Ver calendario</Link>
+            <p className="lead">Talleres, certificaciones, competencias y charlas con la industria que el club ya realizó.</p>
+            <Link to="/eventos" className="btn btn--blue split-cta">Ver todos los eventos</Link>
           </div>
         </div>
         <EventsBrowser events={events} limit={3} />
