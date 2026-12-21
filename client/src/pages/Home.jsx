@@ -44,8 +44,8 @@ export default function Home() {
         <div className="about-body">
           <p className="about-statement reveal" data-from="up" style={{ '--d': '300ms' }}>
             Potenciamos el desarrollo profesional de los estudiantes de la Universidad de Concepción en la industria
-            financiera. Analizamos los mercados con datos, método y revisión cruzada, como lo haría una firma de inversión
-            profesional, y llevamos ese trabajo a charlas, visitas y proyectos con la industria.
+            financiera. Analizamos los mercados con datos, método y rigurosidad. Además, coordinamos charlas, visitas a firmas y
+            proyectos con la industria.
           </p>
           <div className="reveal" data-from="up" style={{ '--d': '600ms' }}>
             <Link to="/club" className="btn btn--blue about-btn">Conoce el club</Link>
