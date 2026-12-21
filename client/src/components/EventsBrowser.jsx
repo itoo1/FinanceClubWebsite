@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom'
 import { CloseIcon } from './Icons'
 import { byDate, EVENT_CATEGORIES, eventImage, monthName } from '../content'
 
-// Fecha: "18 de noviembre" o, si no hay día, solo el mes
+// Fecha: solo el mes ("Noviembre")
 const eventDate = (ev) => {
   const m = monthName(ev.month)
-  return parseInt(ev.day) ? `${parseInt(ev.day)} de ${m}` : m.charAt(0).toUpperCase() + m.slice(1)
+  return m.charAt(0).toUpperCase() + m.slice(1)
 }
 
 // Lista editorial de eventos realizados: fecha grande, título en serif, datos y foto a la derecha.
