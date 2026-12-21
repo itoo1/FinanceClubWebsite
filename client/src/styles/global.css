@@ -774,3 +774,5 @@ html { color-scheme: dark; background: var(--bg); }
 .partner-mark img.wordmark { max-height: 28px; }
 .partners { background: transparent; gap: 0; border: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .partners > .partner { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.partner-mark img.square { max-height: 44px; border-radius: 6px; }
+.partner-mark img.tall { max-height: 56px; }
