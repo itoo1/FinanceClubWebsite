@@ -37,7 +37,9 @@ function useSimple(path) {
 }
 
 export function useMembers()  { const { items, loading } = useSimple('/api/members');  return { members: items, loading } }
-export function useEvents()   { const { items, loading } = useSimple('/api/events');   return { events: items, loading } }
+// Eventos que el club ya no quiere mostrar, aunque sigan en la API de producción
+const HIDDEN_EVENTS = ['Vinculación con estudiantes de primer y segundo año']
+export function useEvents()   { const { items, loading } = useSimple('/api/events');   return { events: (items || []).filter((e) => !HIDDEN_EVENTS.includes(e.name)), loading } }
 export function useIndustryEvents() { const { items, loading } = useSimple('/api/industry-events'); return { industryEvents: items, loading } }
 export function useResearch() { const { items, loading } = useSimple('/api/research'); return { reports: items, loading } }
 
