@@ -13,6 +13,7 @@ export default function Reports() {
   const count = (a) => (a === 'Todos' ? all.length : all.filter((r) => r.area === a).length)
   const list = area === 'Todos' ? all : all.filter((r) => r.area === area)
   const [selected, setSelected] = useState(null)
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     if (!selected) return
@@ -50,7 +51,7 @@ export default function Reports() {
             <div className="rep-list" data-stagger="110">
               {list.map((r) => (
                 <div className="reveal" data-from="up" key={r.id}>
-                  <button type="button" className="rep-row" onClick={() => setSelected(r)}>
+                  <button type="button" className="rep-row" onClick={() => { setCopied(false); setSelected(r) }}>
                     <span className="rep-meta">
                       <span className="rep-area">{r.area}</span>
                       <span>{r.date}</span>
@@ -77,7 +78,13 @@ export default function Reports() {
             <span className="rep-area">{selected.area} · {selected.date}</span>
             <h2>{selected.title}</h2>
             <p>Los reports del club se comparten a pedido. Para solicitar este documento, contáctanos por correo indicando tu nombre y para qué lo necesitas.</p>
-            <a className="rep-modal-mail" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Solicitud de report: ' + selected.title)}`}>{EMAIL}</a>
+            <div className="rep-mailbox">
+              <span className="rep-mailbox-label">Correo</span>
+              <span className="rep-mailbox-addr">{EMAIL}</span>
+              <button type="button" className="rep-copy" onClick={() => { navigator.clipboard?.writeText(EMAIL); setCopied(true) }}>
+                {copied ? 'Copiado' : 'Copiar'}
+              </button>
+            </div>
             <div>
               <a className="btn btn--blue" href={`mailto:${EMAIL}?subject=${encodeURIComponent('Solicitud de report: ' + selected.title)}`}>Escribir correo →</a>
             </div>

@@ -1006,3 +1006,10 @@ button.rep-row:focus-visible { outline: 2px solid var(--blue-2); outline-offset:
 .rep-modal h2 { margin-top: 12px; }
 .rep-modal-mail { display: inline-block; margin: 4px 0 28px; font-family: var(--serif); font-size: 28px; color: var(--navy); border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 4px; }
 .rep-modal-mail:hover { color: var(--accent-2); border-color: var(--accent-2); }
+/* Panel de reports: correo en caja sobria */
+.rep-mailbox { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; margin: 8px 0 28px; padding: 16px 18px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.03); }
+.rep-mailbox-label { font-size: 12px; color: var(--muted); }
+.rep-mailbox-addr { font-family: var(--sans); font-size: 16px; font-weight: 500; letter-spacing: .01em; color: var(--navy); }
+.rep-copy { background: none; border: 1px solid rgba(255,255,255,.3); color: var(--navy); font: inherit; font-size: 12px; padding: 6px 12px; cursor: pointer; transition: border-color .2s, color .2s; }
+.rep-copy:hover { border-color: var(--accent-2); color: var(--accent-2); }
+@media (max-width: 480px) { .rep-mailbox { grid-template-columns: 1fr auto; } .rep-mailbox-label { grid-column: 1 / -1; } }
