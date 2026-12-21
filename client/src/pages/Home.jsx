@@ -12,7 +12,6 @@ import Pillars from '../components/Pillars'
 import SplitText from '../components/SplitText'
 import Stats from '../components/Stats'
 import Teams from '../components/Teams'
-import Testimonials from '../components/Testimonials'
 import Ticker from '../components/Ticker'
 import { GALLERY, IMAGES, PARTNERS, VIDEOS } from '../content'
 import { useEvents, useMembers } from '../hooks/useData'
@@ -25,7 +24,7 @@ export default function Home() {
     <>
       <HeroAnimated
         eyebrow="Finance Club · Universidad de Concepción"
-        title="Formando el talento financiero de Chile"
+        title="Juntos, convertimos ideas en impacto"
         intro="Somos el Finance Club de la Universidad de Concepción: estudiantes que investigan los mercados con datos, modelos cuantitativos y programación, y convierten esas ideas en estrategias de inversión."
         video={VIDEOS.hero}
         poster={IMAGES.towers}
@@ -43,11 +42,10 @@ export default function Home() {
       <section className="about reveal" data-from="zoom" style={{ marginTop: 24 }}>
         <div className="about-side">
           <div className="eyebrow reveal" data-from="left" style={{ '--d': '200ms' }}>Sobre el club</div>
-          <ul className="about-facts" data-stagger="120">
-            <li className="reveal" data-from="left"><strong>UdeC</strong><span>Universidad de Concepción · FACEA</span></li>
-            <li className="reveal" data-from="left"><strong>4</strong><span>Equipos de análisis</span></li>
-            <li className="reveal" data-from="left"><strong>Quant</strong><span>Datos, modelos y programación</span></li>
-          </ul>
+          <figure className="about-photo mask" data-from="up">
+            <img src="/images/galeria/bloomberg-oficinas.webp" alt="Miembros del Finance Club en las oficinas de Bloomberg en Santiago" loading="lazy" />
+            <figcaption>Visita a Bloomberg · Santiago</figcaption>
+          </figure>
         </div>
         <div>
           <SplitText
@@ -79,7 +77,7 @@ export default function Home() {
       <section className="dark">
         <div className="glow" aria-hidden="true" />
         <div className="wrap split" style={{ paddingBottom: 0 }}>
-          <SplitText className="h-lg" text={'Analistas con\ncriterio propio'} />
+          <SplitText className="h-lg" text={'Formando analistas\ncon criterio propio'} />
           <div className="reveal" data-from="right" style={{ '--d': '300ms' }}>
             <p className="lead">
               Desde 2026 cultivamos el pensamiento crítico y las habilidades técnicas necesarias para navegar la
@@ -167,11 +165,6 @@ export default function Home() {
           </p>
         </div>
         <Gallery />
-      </section>
-
-      <section className="section wrap" style={{ paddingTop: 24 }}>
-        <div className="label reveal" data-from="left" style={{ marginBottom: 32 }}>Lo que dicen nuestros miembros</div>
-        <Testimonials />
       </section>
 
       <section className="section section--gray">

@@ -147,13 +147,6 @@ export const MILESTONES = [
   { year: 'Dic 2026', title: 'Primeras estrategias internas', body: 'El equipo Quantitative presenta sus primeras estrategias de inversión, validadas con backtesting.' },
 ]
 
-// EJEMPLO: testimonios de relleno. Reemplázalos por citas reales de miembros.
-export const TESTIMONIALS = [
-  { quote: 'En un semestre pasé de leer sobre valoración a defender una tesis frente a profesionales de la industria.', name: 'Nombre Apellido', role: 'Equipo Valuation · Ingeniería Comercial' },
-  { quote: 'Desarrollar estrategias con datos reales me permitió entender por qué la gestión del riesgo importa más que la señal.', name: 'Nombre Apellido', role: 'Equipo Quantitative · Ing. Civil Industrial' },
-  { quote: 'Las visitas a Santiago y el networking con firmas como Bain y BTG me abrieron puertas que no habría encontrado solo.', name: 'Nombre Apellido', role: 'Equipo Research · Ingeniería Comercial' },
-]
-
 // EJEMPLO: preguntas frecuentes. Ajusta las respuestas.
 export const FAQ = [
   { q: '¿Quién puede postular al club?', a: 'Cualquier estudiante de la Universidad de Concepción interesado en mercados, finanzas o análisis cuantitativo. No es requisito estudiar en FACEA.' },
