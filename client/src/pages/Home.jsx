@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import CountUp from '../components/CountUp'
 import EventsBrowser from '../components/EventsBrowser'
 import Faq from '../components/Faq'
 import Gallery from '../components/Gallery'
@@ -10,14 +9,12 @@ import Parallax from '../components/Parallax'
 import Partners from '../components/Partners'
 import Pillars from '../components/Pillars'
 import SplitText from '../components/SplitText'
-import Stats from '../components/Stats'
 import Teams from '../components/Teams'
 import Ticker from '../components/Ticker'
-import { GALLERY, IMAGES, PARTNERS, VIDEOS } from '../content'
-import { useEvents, useMembers } from '../hooks/useData'
+import { IMAGES, VIDEOS } from '../content'
+import { useEvents } from '../hooks/useData'
 
 export default function Home() {
-  const { members } = useMembers()
   const { events } = useEvents()
 
   return (
@@ -52,17 +49,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      <div className="wrap">
-        <Stats
-          items={[
-            { value: <CountUp to={members.length || 30} />, text: 'Miembros activos este semestre', note: 'Directiva y cuatro equipos de análisis' },
-            { value: <CountUp to={PARTNERS.length} />, text: 'Instituciones y empresas que respaldan al club' },
-            { value: <CountUp to={GALLERY.length} suffix={<sup>+</sup>} />, text: 'Charlas, visitas y networking con la industria en 2026' },
-            { value: <CountUp to={4} />, text: 'Equipos de trabajo: Quantitative, Valuation, Trading y Research' },
-          ]}
-        />
-      </div>
 
       <section className="dark">
         <div className="glow" aria-hidden="true" />
