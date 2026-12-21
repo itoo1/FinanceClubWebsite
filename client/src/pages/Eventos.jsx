@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import EventsBrowser from '../components/EventsBrowser'
 import PageHero from '../components/PageHero'
 import SplitText from '../components/SplitText'
-import { byDate, IMAGES, VIDEOS } from '../content'
+import { ACTIVITIES, byDate, IMAGES, VIDEOS } from '../content'
 import { useEvents, useIndustryEvents } from '../hooks/useData'
 
 export default function Eventos() {
@@ -19,6 +19,33 @@ export default function Eventos() {
 
       <section className="section wrap">
         <EventsBrowser events={events} sidebar title="Próximos eventos" />
+      </section>
+
+      <section className="section wrap" id="actividades" style={{ paddingTop: 0 }}>
+        <div className="split" style={{ marginBottom: 56 }}>
+          <SplitText className="h-lg" text={'Actividades\nrealizadas'} />
+          <p className="lead reveal" data-from="right">
+            Competencias, charlas y visitas que el club ya realizó con la industria y la academia.
+          </p>
+        </div>
+        <div className="act-feature reveal" data-from="up">
+          <div className="act-img act-img--feature"><img src={ACTIVITIES[0].img} alt={ACTIVITIES[0].title} loading="lazy" style={{ objectPosition: ACTIVITIES[0].pos }} /></div>
+          <div className="act-text">
+            <span className="act-meta">{ACTIVITIES[0].date} · {ACTIVITIES[0].tag}</span>
+            <h3>{ACTIVITIES[0].title}</h3>
+            <p>{ACTIVITIES[0].body}</p>
+          </div>
+        </div>
+        <div className="act-grid" data-stagger="110">
+          {ACTIVITIES.slice(1).map((a) => (
+            <article className="act-card reveal" data-from="up" key={a.title}>
+              <div className="act-img"><img src={a.img} alt={a.title} loading="lazy" style={a.pos ? { objectPosition: a.pos } : undefined} /></div>
+              <span className="act-meta">{a.date} · {a.tag}</span>
+              <h3>{a.title}</h3>
+              <p>{a.body}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="section section--gray" id="industria">

@@ -137,6 +137,15 @@ export const BENEFITS = [
   'Talleres con profesionales',
 ]
 
+// Actividades ya realizadas (página Eventos)
+export const ACTIVITIES = [
+  { img: '/images/actividades/cfa-research-challenge.jpg', date: 'Oct 2026', tag: 'Competencia', title: 'CFA Institute Research Challenge', body: 'El equipo del club en el lanzamiento del Research Challenge 2026–2027 del CFA Institute.', pos: 'center 30%' },
+  { img: '/images/actividades/fintech-session-2-avalanche.jpg', date: 'Dic 2026', tag: 'Fintech Session 2', title: 'Charla con team1 de Avalanche', body: 'Segunda sesión del ciclo Fintech Session, sobre blockchain e infraestructura financiera.' },
+  { img: '/images/actividades/fintech-session-1-self-capital.jpg', date: 'Nov 2026', tag: 'Fintech Session 1', title: 'Charla con Andrés Alarcón, Self Capital', body: 'Primera sesión del ciclo Fintech Session, en la Facultad de Ciencias Económicas y Administrativas.' },
+  { img: '/images/actividades/lse-charla.jpg', date: '2026', tag: 'Charla', title: 'London School of Economics', body: 'Charla sobre los programas de postgrado y el proceso de admisión a LSE.' },
+  { img: '/images/actividades/btg-day.jpg', date: '2026', tag: 'Visita', title: 'BTG Day', body: 'Panel con ejecutivos de BTG Pactual sobre el mundo de las inversiones.' },
+]
+
 // Hitos del club
 export const MILESTONES = [
   { year: 'Jun 2026', title: 'Inicio del club', body: 'Comienza la organización de Finance Club en el Laboratorio de Finanzas de FACEA.' },
