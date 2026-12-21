@@ -142,7 +142,7 @@ export default function Home() {
           <div className="split" style={{ marginBottom: 56 }}>
             <SplitText className="h-lg" text={'Nuestros\ncolaboradores'} />
             <p className="lead reveal" data-from="right">
-              Instituciones y empresas que respaldan la formación financiera del club y la proyección profesional de sus miembros.
+              Instituciones y empresas que apoyaron la formación financiera del club y la proyección profesional de sus miembros.
             </p>
           </div>
           <Partners />
