@@ -9,7 +9,7 @@ const QuantTerminal = lazy(() => import('../lab/Terminal').then((m) => ({ defaul
 const HOW = [
   { num: '01', area: 'Datos', title: 'Datos reales', body: 'Barras de 5 minutos de 18 instrumentos —índices, divisas, materias primas, cripto y acciones— leídas desde Yahoo Finance y actualizadas cada minuto.' },
   { num: '02', area: 'Señales', title: 'Señales con probabilidad', body: 'Cuatro estrategias cuantitativas evalúan cada barra: tendencia, reversión, ruptura y arbitraje estadístico de pares. Cada señal trae probabilidad, retorno esperado en R y tamaño Kelly.' },
-  { num: '03', area: 'Práctica', title: 'Operaciones de práctica', body: 'El motor lleva cada posición hasta el cierre —stop, objetivo, break-even o tiempo— sin dinero real. Así se mide qué funciona antes de llevarlo a un mercado de verdad.' },
+  { num: '03', area: 'Práctica', title: 'Operaciones de práctica', body: 'El motor lleva cada posición hasta el cierre —stop, objetivo, break-even o tiempo— sin dinero real. Así se mide qué funciona antes de llevarlo a un mercado de verdad: nuestro portafolio en Bloomberg.' },
 ]
 
 export default function Mercados() {
