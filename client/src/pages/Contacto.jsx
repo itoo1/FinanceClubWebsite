@@ -8,7 +8,7 @@ import { BENEFITS, EMAIL, SOCIAL } from '../content'
 const STEPS = [
   { n: '01', t: 'Postula', b: 'Completa el formulario con tus datos y el equipo que te interesa.' },
   { n: '02', t: 'Conversación', b: 'Te contactamos para una breve entrevista con la directiva.' },
-  { n: '03', t: 'Bienvenida', b: 'Te integras a tu equipo y a las sesiones semanales del club.' },
+  { n: '03', t: 'Bienvenida', b: 'Si quedas seleccionado, te integras a tu equipo y a las sesiones semanales del club.' },
 ]
 
 const INQUIRIES = [
