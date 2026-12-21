@@ -13,7 +13,7 @@ export default function Partners() {
           <span className="tag">{p.tag}</span>
         </div>
       ))}
-      <Link to="/contacto" className="partner partner--cta reveal" data-from="zoom">
+      <Link to="/contacto#empresas" className="partner partner--cta reveal" data-from="zoom">
         <div className="partner-mark">¿Tu empresa?</div>
         <small>Alianzas</small>
         <p>Charlas, visitas, mentorías o desafíos de caso. Conversemos sobre cómo colaborar con el club.</p>

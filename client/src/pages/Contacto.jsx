@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
 import Faq from '../components/Faq'
 import PlainHero from '../components/PlainHero'
+import SplitText from '../components/SplitText'
 import { BENEFITS, EMAIL, SOCIAL } from '../content'
 
 const STEPS = [
@@ -15,16 +17,7 @@ export default function Contacto() {
       <PlainHero eyebrow="Contacto" title="Únete al club">
         Somos el club de finanzas de la Universidad de Concepción. Abiertos a todos los estudiantes interesados en mercados, análisis cuantitativo y tecnología financiera.
       </PlainHero>
-
-      <section className="wrap steps" data-stagger="140">
-        {STEPS.map((s) => (
-          <div className="step reveal" data-from="up" key={s.n}>
-            <small>{s.n}</small>
-            <h3>{s.t}</h3>
-            <p>{s.b}</p>
-          </div>
-        ))}
-      </section>
+      <p className="wrap empresas-hint reveal" data-from="up">¿Eres de una empresa? <Link to="/contacto#empresas">Colabora con el club →</Link></p>
 
       <section className="wrap contact" style={{ paddingBottom: 112 }}>
         <div className="reveal" data-from="left">
@@ -49,7 +42,36 @@ export default function Contacto() {
         <ContactForm />
       </section>
 
-      <section className="section section--gray">
+      <section className="wrap steps steps--after" data-stagger="140">
+        {STEPS.map((s) => (
+          <div className="step reveal" data-from="up" key={s.n}>
+            <small>{s.n}</small>
+            <h3>{s.t}</h3>
+            <p>{s.b}</p>
+          </div>
+        ))}
+      </section>
+
+      <section className="section section--gray empresas" id="empresas">
+        <div className="wrap empresas-grid">
+          <div>
+            <div className="eyebrow reveal" data-from="up">Empresas</div>
+            <SplitText className="h-lg" text={'¿Eres de una empresa?\nColaboremos'} />
+          </div>
+          <div className="reveal" data-from="right">
+            <p className="empresas-lead">
+              Charlas, visitas a oficinas, mentorías, desafíos de caso o procesos de reclutamiento. Si tu empresa quiere
+              acercarse a los estudiantes de finanzas de la Universidad de Concepción, escríbenos.
+            </p>
+            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Colaboración con Finance Club UdeC')}`} className="empresas-mail">{EMAIL}</a>
+            <div>
+              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Colaboración con Finance Club UdeC')}`} className="btn btn--blue empresas-btn">Escríbenos</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
         <div className="wrap split">
           <h2 className="h-lg navy">Preguntas frecuentes</h2>
           <Faq />

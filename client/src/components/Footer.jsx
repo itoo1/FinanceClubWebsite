@@ -27,6 +27,7 @@ export default function Footer() {
           <div className="legal">
             <Link to="/privacidad">Privacidad y términos</Link>
             <Link to="/contacto">Contacto</Link>
+            <Link to="/contacto#empresas">Empresas</Link>
           </div>
           <div className="copy">© {new Date().getFullYear()} Finance Club UdeC · FACEA · Universidad de Concepción</div>
           <div className="social">
