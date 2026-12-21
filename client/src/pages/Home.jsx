@@ -25,7 +25,7 @@ export default function Home() {
       <HeroAnimated
         eyebrow="Finance Club · Universidad de Concepción"
         title="Juntos, convertimos ideas en impacto"
-        intro="Somos el Finance Club de la Universidad de Concepción: estudiantes que investigan los mercados con datos, modelos cuantitativos y programación, y convierten esas ideas en estrategias de inversión."
+        intro="Somos el Finance Club de la Universidad de Concepción: una organización estudiantil que prepara a la próxima generación de analistas e inversionistas del sur de Chile."
         video={VIDEOS.hero}
         poster={IMAGES.towers}
       >
@@ -93,38 +93,37 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Investigación cuantitativa */}
+      {/* Trabajo de los equipos */}
       <section className="section wrap">
         <div className="media-split">
-          <Parallax className="img" image={IMAGES.quant} alt="Código y datos de mercado en pantalla" from="left" speed={0.08} />
+          <Parallax className="img" image="/images/galeria/bloomberg-terminal.jpg" alt="Miembros del club trabajando en terminales Bloomberg" from="left" speed={0.08} />
           <div>
-            <div className="eyebrow reveal" data-from="up">Investigación cuantitativa</div>
-            <SplitText className="h-lg" text={'Estrategias de\ninversión propias'} />
+            <div className="eyebrow reveal" data-from="up">Trabajo de los equipos</div>
+            <SplitText className="h-lg" text={'Del análisis\na la decisión'} />
             <p className="lead reveal" data-from="up" style={{ margin: '24px 0' }}>
-              Formulamos hipótesis sobre el mercado, las probamos con datos históricos y solo conservamos lo que
-              resiste el backtesting. Cada estrategia interna se documenta, se revisa entre equipos y se mide con disciplina.
+              Cada equipo entrega trabajo concreto durante el semestre. Todo se documenta, se revisa entre equipos
+              y se presenta al club antes de publicarse.
             </p>
-            <ul className="checks reveal" data-from="up">
-              <li>Modelos estadísticos y series de tiempo</li>
-              <li>Backtesting riguroso y gestión del riesgo</li>
-              <li>Programación aplicada a datos de mercado</li>
+            <ul className="team-work reveal" data-from="up">
+              <li><b>Quantitative</b><span>Estrategias de inversión internas probadas con backtesting</span></li>
+              <li><b>Valuation</b><span>Valorizaciones por DCF y múltiplos de empresas chilenas</span></li>
+              <li><b>Trading</b><span>Gestión de riesgo y torneos interuniversitarios</span></li>
+              <li><b>Research</b><span>Informes macro, sectoriales y de política monetaria</span></li>
             </ul>
-            <Link to="/club#equipos" className="btn btn--blue reveal" data-from="up">Conoce los equipos →</Link>
+            <Link to="/reports" className="btn btn--blue reveal" data-from="up">Ver los reports →</Link>
           </div>
         </div>
       </section>
 
-      <section className="section wrap news">
-        <div className="news-head">
+      <section className="section wrap">
+        <div className="split" style={{ marginBottom: 48 }}>
           <SplitText className="h-lg" text={'Próximos\neventos'} />
-          <p className="reveal" data-from="left" style={{ '--d': '300ms', margin: '28px 0' }}>
-            Talleres, certificaciones, competencias y charlas con la industria.
-          </p>
-          <Link to="/eventos" className="btn btn--blue reveal" data-from="left">Ver calendario</Link>
+          <div className="reveal" data-from="right">
+            <p className="lead">Talleres, certificaciones, competencias y charlas con la industria.</p>
+            <Link to="/eventos" className="btn btn--blue split-cta">Ver calendario</Link>
+          </div>
         </div>
-        <div>
-          <EventsBrowser events={events} limit={4} />
-        </div>
+        <EventsBrowser events={events} limit={3} />
       </section>
 
       <section className="dark">

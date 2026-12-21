@@ -163,6 +163,23 @@ export const isBoard = (m) => m.role !== 'Miembro' && m.role !== 'Miembro Honora
 
 export const EVENT_CATEGORIES = ['Todos', 'Inscripción', 'Análisis', 'Taller', 'Conferencia', 'Competición']
 const MONTH_ORDER = { ENE: 1, FEB: 2, MAR: 3, ABR: 4, MAY: 5, JUN: 6, JUL: 7, AGO: 8, SEP: 9, OCT: 10, NOV: 11, DIC: 12 }
+const MONTH_NAMES = { ENE: 'enero', FEB: 'febrero', MAR: 'marzo', ABR: 'abril', MAY: 'mayo', JUN: 'junio', JUL: 'julio', AGO: 'agosto', SEP: 'septiembre', OCT: 'octubre', NOV: 'noviembre', DIC: 'diciembre' }
+export const monthName = (m) => MONTH_NAMES[m] || m
+// Foto para cada evento: la suya si existe; si no, una del club según el tema o la categoría
+const EVENT_PHOTOS = [
+  [/bain|consultor/i, '/images/galeria/bain-networking.webp'],
+  [/bloomberg|bmc/i, '/images/galeria/bloomberg-terminal.jpg'],
+  [/torneo|trading|xtb/i, '/images/galeria/fen-xtb-kickoff.webp'],
+  [/btg/i, '/images/galeria/btg-day.webp'],
+  [/lse|london/i, '/images/galeria/lse-charla.webp'],
+  [/ita[uú]/i, '/images/galeria/itau-edificio.webp'],
+  [/inscrip|postula/i, '/images/galeria/club-grupo.jpg'],
+  [/vinculaci|estudiantes/i, '/images/galeria/directiva-lab-finanzas.webp'],
+]
+const CATEGORY_PHOTOS = { Conferencia: '/images/galeria/bain-santiago-charla.webp', Taller: '/images/galeria/directiva-lab-finanzas.webp', Competición: '/images/galeria/fen-xtb-kickoff.webp', Análisis: '/images/galeria/bloomberg-oficinas.webp', Inscripción: '/images/galeria/club-grupo.jpg' }
+export const eventImage = (ev) =>
+  ev.image || (EVENT_PHOTOS.find(([re]) => re.test(ev.name)) || [])[1] || CATEGORY_PHOTOS[ev.category] || '/images/galeria/santiago-viaje.webp'
+
 export const byDate = (a, b) =>
   (MONTH_ORDER[a.month] ?? 99) - (MONTH_ORDER[b.month] ?? 99) || parseInt(a.day) - parseInt(b.day)
 

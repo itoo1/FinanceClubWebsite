@@ -11,6 +11,12 @@ const STEPS = [
   { n: '03', t: 'Bienvenida', b: 'Te integras a tu equipo y a las sesiones semanales del club.' },
 ]
 
+const INQUIRIES = [
+  { t: 'Alianzas y patrocinios', subject: 'Alianza con Finance Club UdeC' },
+  { t: 'Charlas y visitas', subject: 'Charla o visita con Finance Club UdeC' },
+  { t: 'Reclutamiento y prácticas', subject: 'Reclutamiento: Finance Club UdeC' },
+]
+
 export default function Contacto() {
   return (
     <>
@@ -42,14 +48,20 @@ export default function Contacto() {
         <ContactForm />
       </section>
 
-      <section className="wrap steps steps--after" data-stagger="140">
-        {STEPS.map((s) => (
-          <div className="step reveal" data-from="up" key={s.n}>
-            <small>{s.n}</small>
-            <h3>{s.t}</h3>
-            <p>{s.b}</p>
-          </div>
-        ))}
+      <section className="wrap process">
+        <div className="process-head">
+          <div className="eyebrow reveal" data-from="up">Proceso</div>
+          <SplitText className="h-lg" text={'Cómo\npostular'} />
+        </div>
+        <ol className="process-steps" data-stagger="140">
+          {STEPS.map((s) => (
+            <li className="reveal" data-from="up" key={s.n}>
+              <span className="process-num">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p>{s.b}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="section section--gray empresas" id="empresas">
@@ -63,10 +75,17 @@ export default function Contacto() {
               Charlas, visitas a oficinas, mentorías, desafíos de caso o procesos de reclutamiento. Si tu empresa quiere
               acercarse a los estudiantes de finanzas de la Universidad de Concepción, escríbenos.
             </p>
-            <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Colaboración con Finance Club UdeC')}`} className="empresas-mail">{EMAIL}</a>
-            <div>
-              <a href={`mailto:${EMAIL}?subject=${encodeURIComponent('Colaboración con Finance Club UdeC')}`} className="btn btn--blue empresas-btn">Escríbenos</a>
-            </div>
+            <ul className="inquiries">
+              {INQUIRIES.map((q) => (
+                <li key={q.t}>
+                  <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(q.subject)}`}>
+                    <span className="inq-title">{q.t}</span>
+                    <span className="inq-mail">{EMAIL}</span>
+                    <span className="inq-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>

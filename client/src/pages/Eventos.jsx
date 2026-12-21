@@ -18,9 +18,7 @@ export default function Eventos() {
       />
 
       <section className="section wrap">
-        <SplitText className="h-lg navy" text="Calendario del club" />
-        <div style={{ height: 40 }} />
-        <EventsBrowser events={events} filters />
+        <EventsBrowser events={events} sidebar title="Próximos eventos" />
       </section>
 
       <section className="section section--gray" id="industria">
