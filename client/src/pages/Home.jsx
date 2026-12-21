@@ -39,26 +39,16 @@ export default function Home() {
         <Ticker />
       </div>
 
-      <section className="about reveal" data-from="zoom" style={{ marginTop: 24 }}>
-        <div className="about-side">
-          <div className="eyebrow reveal" data-from="left" style={{ '--d': '200ms' }}>Sobre el club</div>
-          <figure className="about-photo mask" data-from="up">
-            <img src="/images/galeria/bloomberg-oficinas.webp" alt="Miembros del Finance Club en las oficinas de Bloomberg en Santiago" loading="lazy" />
-            <figcaption>Visita a Bloomberg · Santiago</figcaption>
-          </figure>
-        </div>
-        <div>
-          <SplitText
-            className="h-md"
-            text="Potenciamos el desarrollo profesional en la industria financiera. Conectamos a la Universidad de Concepción con la industria."
-            delay={200}
-          />
-          <p className="lead reveal about-lead" data-from="up" style={{ '--d': '700ms' }}>
-            Investigamos los mercados con el mismo rigor que una mesa cuantitativa: hipótesis claras, datos limpios,
-            backtesting y revisión entre equipos. Y llevamos ese trabajo a charlas, visitas y proyectos con la industria.
+      <section className="about about--citadel reveal" data-from="zoom" style={{ marginTop: 24 }}>
+        <div className="about-label reveal" data-from="left" style={{ '--d': '200ms' }}>Sobre el club</div>
+        <div className="about-body">
+          <p className="about-statement reveal" data-from="up" style={{ '--d': '300ms' }}>
+            Potenciamos el desarrollo profesional de los estudiantes de la Universidad de Concepción en la industria
+            financiera. Investigamos los mercados con el rigor de una mesa cuantitativa y llevamos ese trabajo a
+            charlas, visitas y proyectos con la industria.
           </p>
-          <div className="reveal" data-from="up" style={{ '--d': '900ms', marginTop: 36 }}>
-            <Link to="/club" className="btn btn--blue">Conoce el club</Link>
+          <div className="reveal" data-from="up" style={{ '--d': '600ms' }}>
+            <Link to="/club" className="btn btn--blue about-btn">Conoce el club</Link>
           </div>
         </div>
       </section>
