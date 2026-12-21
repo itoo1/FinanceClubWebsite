@@ -14,6 +14,7 @@ const eventDate = (ev) => {
 export default function EventsBrowser({ events = [], sidebar = false, limit, title }) {
   const [cat, setCat] = useState('Todos')
   const [selected, setSelected] = useState(null)
+  const [expanded, setExpanded] = useState(false)
 
   useEffect(() => {
     if (!selected) return
@@ -25,7 +26,11 @@ export default function EventsBrowser({ events = [], sidebar = false, limit, tit
   // Eventos ya realizados: del más reciente al más antiguo
   const sorted = [...events].sort(byDate).reverse()
   const count = (c) => (c === 'Todos' ? sorted.length : sorted.filter((e) => e.category === c).length)
-  const list = (cat === 'Todos' ? sorted : sorted.filter((e) => e.category === cat)).slice(0, limit)
+  const filtered = (cat === 'Todos' ? sorted : sorted.filter((e) => e.category === cat)).slice(0, limit)
+  // En la página de eventos se muestran los 3 más recientes y el resto se despliega con un botón
+  const COLLAPSED = 3
+  const canCollapse = sidebar && filtered.length > COLLAPSED
+  const list = canCollapse && !expanded ? filtered.slice(0, COLLAPSED) : filtered
 
   const rows = (
     <div className="ev-list" data-stagger="110">
@@ -46,6 +51,12 @@ export default function EventsBrowser({ events = [], sidebar = false, limit, tit
         </div>
       ))}
       {list.length === 0 && <p className="empty">No hay eventos en esta categoría por ahora.</p>}
+      {canCollapse && (
+        <button type="button" className="ev-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Mostrar menos' : `Ver todos los eventos (${filtered.length})`}
+          <span className="team-toggle" aria-hidden="true" />
+        </button>
+      )}
     </div>
   )
 
@@ -58,7 +69,7 @@ export default function EventsBrowser({ events = [], sidebar = false, limit, tit
             <ul>
               {EVENT_CATEGORIES.map((c) => (
                 <li key={c}>
-                  <button type="button" className={`ev-cat${cat === c ? ' is-active' : ''}`} aria-pressed={cat === c} onClick={() => setCat(c)}>
+                  <button type="button" className={`ev-cat${cat === c ? ' is-active' : ''}`} aria-pressed={cat === c} onClick={() => { setCat(c); setExpanded(false) }}>
                     <span>{c}</span>
                     <small>{count(c)}</small>
                   </button>
