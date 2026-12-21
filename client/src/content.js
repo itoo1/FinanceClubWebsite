@@ -144,7 +144,7 @@ export const MILESTONES = [
   { year: 'Jul 2026', title: 'Primeros partners', body: 'Se establecen las primeras alianzas del club con la industria.' },
   { year: 'Ago 2026', title: 'Primer viaje a Santiago', body: 'Primeras visitas a Bain & Company, Itaú y Bloomberg.' },
   { year: 'Ago 2026', title: 'Certificación BMC', body: 'Los miembros del club rinden la certificación Bloomberg Market Concepts.' },
-  { year: '31 Ago 2026', title: 'Charla de vinculación', body: 'Encuentro con estudiantes de primer y segundo año para presentar el club.' },
+  { year: 'Ago 2026', title: 'Charla de vinculación', body: 'Encuentro con estudiantes de primer y segundo año para presentar el club.' },
   { year: 'Oct 2026', title: 'CFA Research Challenge', body: 'El club participa en el CFA Institute Research Challenge.' },
   { year: 'Oct 2026', title: 'Bloomberg Challenge', body: 'Miembros del club compiten en el Bloomberg Challenge.' },
   { year: 'Nov 2026', title: 'Fintech Session 1', body: 'Primera charla del ciclo Fintech Session.' },
