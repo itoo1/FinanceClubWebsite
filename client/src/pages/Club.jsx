@@ -50,7 +50,7 @@ export default function Club() {
         <div className="wrap" style={{ paddingBottom: 120 }}>
           <div className="split" style={{ marginBottom: 48 }}>
             <SplitText className="h-lg" text={'Equipos de\ntrabajo'} />
-            <p className="lead reveal" data-from="right">Cada miembro elige un equipo al ingresar. Los equipos trabajan con proyectos, entregables y mentores durante el semestre.</p>
+            <p className="lead reveal" data-from="right">Cada miembro elige un equipo al ingresar. Los equipos trabajan con proyectos y entregables durante el semestre.</p>
           </div>
           <Teams />
         </div>

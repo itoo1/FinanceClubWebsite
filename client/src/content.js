@@ -94,8 +94,8 @@ export const NAV = [
 export const PILLARS = [
   { num: '01', area: 'Análisis', title: 'Rigor cuantitativo', body: 'Modelos de valoración, macroeconomía aplicada y gestión del riesgo. Cada tesis de inversión requiere datos sólidos y argumentación rigurosa.' },
   { num: '02', area: 'Mercados', title: 'Práctica real', body: 'Carteras simuladas, análisis de empresas cotizadas e informes de research propios. El aprendizaje ocurre en contacto con los mercados reales.' },
-  { num: '03', area: 'Red', title: 'Network profesional', body: 'Alumni en fondos de inversión, banca de inversión y consultoría estratégica. Mentores activos que acompañan a cada miembro.' },
-  { num: '04', area: 'Ética', title: 'Finanzas responsables', body: 'Debatimos el impacto social del capital, criterios ESG y la responsabilidad del sector financiero en la economía sostenible.' },
+  { num: '03', area: 'Red', title: 'Network profesional', body: 'Alumni en fondos de inversión, banca de inversión y consultoría estratégica.' },
+  { num: '04', area: 'Ética', title: 'Finanzas responsables', body: 'El impacto social del capital, los criterios ESG y la responsabilidad del sector financiero en una economía sostenible son parte de nuestra formación.' },
 ]
 
 // Equipos de trabajo (coinciden con las áreas de los miembros en la API)
@@ -132,19 +132,23 @@ export const BENEFITS = [
   'Acceso a terminales Bloomberg',
   'Certificación Bloomberg Market Concepts',
   'Informes de research exclusivos',
-  'Red de alumni y mentores en la industria',
+  'Red de contactos en la industria',
   'Competición semestral de carteras',
   'Talleres con profesionales',
 ]
 
-// EJEMPLO: hitos del club. Ajusta fechas y textos.
+// Hitos del club
 export const MILESTONES = [
-  { year: 'Mar 2026', title: 'Fundación del club', body: 'Un grupo de estudiantes de FACEA funda Finance Club en el Laboratorio de Finanzas.' },
-  { year: 'Abr 2026', title: 'Primeros partners', body: 'Bloomberg e Itaú se suman como socios fundadores del club.' },
+  { year: 'Jun 2026', title: 'Inicio del club', body: 'Comienza la organización de Finance Club en el Laboratorio de Finanzas de FACEA.' },
   { year: 'Jun 2026', title: 'Primera convocatoria', body: 'Se abre el primer proceso de postulación para nuevos miembros.' },
-  { year: 'Ago 2026', title: 'Certificación BMC', body: 'Primera cohorte del club rinde Bloomberg Market Concepts.' },
-  { year: 'Oct 2026', title: 'Torneo de Trading', body: 'El club compite en el Torneo Interuniversitario FEN Investment Group · XTB.' },
-  { year: 'Dic 2026', title: 'Primeras estrategias internas', body: 'El equipo Quantitative presenta sus primeras estrategias de inversión, validadas con backtesting.' },
+  { year: 'Jul 2026', title: 'Primeros partners', body: 'Se establecen las primeras alianzas del club con la industria.' },
+  { year: 'Ago 2026', title: 'Primer viaje a Santiago', body: 'Primeras visitas a Bain & Company, Itaú y Bloomberg.' },
+  { year: 'Ago 2026', title: 'Certificación BMC', body: 'Los miembros del club rinden la certificación Bloomberg Market Concepts.' },
+  { year: '31 Ago 2026', title: 'Charla de vinculación', body: 'Encuentro con estudiantes de primer y segundo año para presentar el club.' },
+  { year: 'Oct 2026', title: 'CFA Research Challenge', body: 'El club participa en el CFA Institute Research Challenge.' },
+  { year: 'Oct 2026', title: 'Bloomberg Challenge', body: 'Miembros del club compiten en el Bloomberg Challenge.' },
+  { year: 'Nov 2026', title: 'Fintech Session 1', body: 'Primera charla del ciclo Fintech Session.' },
+  { year: 'Dic 2026', title: 'Fintech Session 2', body: 'Segunda charla del ciclo Fintech Session.' },
 ]
 
 // EJEMPLO: preguntas frecuentes. Ajusta las respuestas.
@@ -168,7 +172,8 @@ export const monthName = (m) => MONTH_NAMES[m] || m
 // Foto para cada evento: la suya si existe; si no, una del club según el tema o la categoría
 const EVENT_PHOTOS = [
   [/bain|consultor/i, '/images/galeria/bain-networking.webp'],
-  [/bloomberg|bmc/i, '/images/galeria/bloomberg-terminal.jpg'],
+  [/certificaci|bmc/i, '/images/galeria/lab-finanzas-itau.webp'],
+  [/bloomberg/i, '/images/galeria/bloomberg-terminal.jpg'],
   [/torneo|trading|xtb/i, '/images/galeria/fen-xtb-kickoff.webp'],
   [/btg/i, '/images/galeria/btg-day.webp'],
   [/lse|london/i, '/images/galeria/lse-charla.webp'],

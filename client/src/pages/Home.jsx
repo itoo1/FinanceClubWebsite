@@ -25,7 +25,7 @@ export default function Home() {
       <HeroAnimated
         eyebrow="Finance Club · Universidad de Concepción"
         title="Juntos, convertimos ideas en impacto"
-        intro="Somos el Finance Club de la Universidad de Concepción: una organización estudiantil que prepara a la próxima generación de analistas e inversionistas del sur de Chile."
+        intro="Somos el Finance Club de la Universidad de Concepción: una organización estudiantil que potencia a la próxima generación de profesionales en la industria financiera."
         video={VIDEOS.hero}
         poster={IMAGES.towers}
       >
@@ -44,8 +44,8 @@ export default function Home() {
         <div className="about-body">
           <p className="about-statement reveal" data-from="up" style={{ '--d': '300ms' }}>
             Potenciamos el desarrollo profesional de los estudiantes de la Universidad de Concepción en la industria
-            financiera. Investigamos los mercados con el rigor de una mesa cuantitativa y llevamos ese trabajo a
-            charlas, visitas y proyectos con la industria.
+            financiera. Analizamos los mercados con datos, método y revisión cruzada, como lo haría una firma de inversión
+            profesional, y llevamos ese trabajo a charlas, visitas y proyectos con la industria.
           </p>
           <div className="reveal" data-from="up" style={{ '--d': '600ms' }}>
             <Link to="/club" className="btn btn--blue about-btn">Conoce el club</Link>
@@ -84,7 +84,7 @@ export default function Home() {
             <SplitText className="h-lg" text={'Cuatro equipos,\nun mismo rigor'} />
             <div className="reveal" data-from="right">
               <p className="lead">
-                Cada miembro se integra a un equipo de trabajo con proyectos, entregables y mentores durante el semestre.
+                Cada miembro se integra a un equipo de trabajo con proyectos y entregables durante el semestre.
               </p>
               <Link to="/directorio" className="btn btn--blue split-cta">Ver el directorio</Link>
             </div>
