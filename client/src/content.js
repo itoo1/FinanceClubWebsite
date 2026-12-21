@@ -33,7 +33,7 @@ export const IMAGES = {
 // Videos gratuitos de Mixkit (licencia libre). hd = existe versión 1080p.
 export const VIDEOS = {
   hero: { id: 49845, hd: true },     // Edificios corporativos de vidrio, vista aérea
-  club: { id: 9607, hd: false },     // Pantalla de trading con gráfico y precios en rojo y verde
+  club: { id: 23282, hd: false },    // Pasillo de data center en azul
   markets: { id: 12748, hd: false }, // Mapa del mundo digital
   events: { id: 4547, hd: true },    // Reunión de trabajo alrededor de una mesa
   night: { id: 49878, hd: true },    // Gran ciudad de noche desde el aire
