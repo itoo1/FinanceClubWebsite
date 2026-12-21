@@ -82,9 +82,12 @@ export default function Home() {
         <div className="wrap" style={{ paddingBottom: 120 }}>
           <div className="split" style={{ marginBottom: 48 }}>
             <SplitText className="h-lg" text={'Cuatro equipos,\nun mismo rigor'} />
-            <p className="lead reveal" data-from="right">
-              Cada miembro se integra a un equipo de trabajo con proyectos, entregables y mentores durante el semestre.
-            </p>
+            <div className="reveal" data-from="right">
+              <p className="lead">
+                Cada miembro se integra a un equipo de trabajo con proyectos, entregables y mentores durante el semestre.
+              </p>
+              <Link to="/directorio" className="btn btn--blue split-cta">Ver el directorio</Link>
+            </div>
           </div>
           <Teams />
         </div>

@@ -804,3 +804,24 @@ html { color-scheme: dark; background: var(--bg); }
   .about--citadel { grid-template-columns: 1fr; gap: 20px; }
   .about-label { padding-top: 0; }
 }
+
+/* ---------- Equipos: acordeón estilo Citadel ---------- */
+.team-item { border-bottom: 1px solid rgba(255,255,255,.18); }
+.team-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; background: none; border: 0; padding: clamp(36px, 4.2vw, 60px) 0; color: inherit; cursor: pointer; text-align: left; font: inherit; }
+.team-head h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 54px); line-height: 1; color: var(--navy); transition: color .25s; }
+.team-head:hover h3, .team-item.is-open .team-head h3 { color: var(--accent-2); }
+.team-head:focus-visible { outline: 2px solid var(--blue-2); outline-offset: 4px; }
+.team-toggle { position: relative; flex: none; width: 46px; height: 46px; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; transition: background .25s, border-color .25s; }
+.team-toggle::before, .team-toggle::after { content: ''; position: absolute; left: 50%; top: 50%; width: 13px; height: 1.5px; background: var(--navy); transform: translate(-50%, -50%); transition: transform .3s; }
+.team-toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
+.team-item.is-open .team-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+.team-head:hover .team-toggle { border-color: var(--white); background: rgba(255,255,255,.06); }
+.team-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .4s ease; }
+.team-item.is-open .team-panel { grid-template-rows: 1fr; }
+.team-panel > div { overflow: hidden; }
+.team-panel-inner { padding: 0 0 clamp(36px, 4vw, 52px); max-width: 720px; }
+.team-panel-inner p { font-size: 17px; line-height: 1.6; color: #d3dcef; margin-bottom: 18px; }
+.team-link { display: inline-block; margin-top: 22px; font-size: 14px; color: var(--blue-2); }
+.team-link:hover { color: var(--white); }
+.split-cta { margin-top: 28px; padding: 16px 28px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .team-panel, .team-toggle::after { transition: none; } }
