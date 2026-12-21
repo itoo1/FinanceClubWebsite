@@ -1,5 +1,5 @@
 // Contenido estático del Finance Club UdeC.
-// Miembros, eventos, research y noticias vienen de la API (server/index.js).
+// Miembros, eventos y reports vienen de la API (server/index.js).
 // Todo lo marcado con "EJEMPLO" es contenido de relleno: reemplázalo por el real.
 
 export const BRAND_FULL = 'Finance Club UdeC'
@@ -64,23 +64,13 @@ export const NAV = [
     ],
   },
   {
-    label: 'Noticias', href: '/noticias',
+    label: 'Reports', href: '/reports',
     children: [
-      { label: 'Todas las noticias', href: '/noticias' },
-      { label: 'Mercados', href: '/noticias?seccion=Mercados' },
-      { label: 'Economía', href: '/noticias?seccion=Economía' },
-      { label: 'Club', href: '/noticias?seccion=Club' },
-    ],
-  },
-  {
-    label: 'Research', href: '/research',
-    children: [
-      { label: 'Todos los informes', href: '/research' },
-      { label: 'Macro', href: '/research?area=Macro' },
-      { label: 'Equities', href: '/research?area=Equities' },
-      { label: 'Renta Fija', href: '/research?area=Renta Fija' },
-      { label: 'Quant', href: '/research?area=Quant' },
-      { label: 'ESG', href: '/research?area=ESG' },
+      { label: 'Todos los reports', href: '/reports' },
+      { label: 'Research', href: '/reports?area=Research' },
+      { label: 'Valuation', href: '/reports?area=Valuation' },
+      { label: 'Quant', href: '/reports?area=Quant' },
+      { label: 'Trading', href: '/reports?area=Trading' },
     ],
   },
   {
@@ -183,30 +173,11 @@ const MONTH_ORDER = { ENE: 1, FEB: 2, MAR: 3, ABR: 4, MAY: 5, JUN: 6, JUL: 7, AG
 export const byDate = (a, b) =>
   (MONTH_ORDER[a.month] ?? 99) - (MONTH_ORDER[b.month] ?? 99) || parseInt(a.day) - parseInt(b.day)
 
-export const RESEARCH_AREAS = ['Todos', 'Macro', 'Equities', 'Renta Fija', 'Quant', 'ESG']
+export const REPORT_AREAS = ['Todos', 'Research', 'Valuation', 'Quant', 'Trading']
+// Áreas antiguas de la API → las cuatro áreas de Reports
+const LEGACY_AREAS = { Macro: 'Research', 'Renta Fija': 'Research', ESG: 'Research', Equities: 'Valuation' }
+export const reportArea = (a) => LEGACY_AREAS[a] || a
 
-// Imagen de portada de una noticia: usa n.image si viene de la API;
-// si no, una foto de relleno según la sección (EJEMPLO: cambia por fotos propias)
-const NEWS_IMAGES = {
-  Economía: [IMAGES.copper, IMAGES.books, IMAGES.city],
-  Mercados: [IMAGES.trading, IMAGES.chart, IMAGES.code],
-  Inversiones: [IMAGES.chart, IMAGES.quant],
-  ESG: [IMAGES.city],
-  Internacional: [IMAGES.towers, IMAGES.dashboard, IMAGES.city],
-  Club: [IMAGES.meeting],
-}
-export const newsImage = (n, w = 1200) => {
-  if (n.image) return img(n.image, w)
-  const pool = NEWS_IMAGES[n.section] || [IMAGES.dashboard, IMAGES.desk]
-  return img(pool[(parseInt(n.id, 10) || 0) % pool.length], w)
-}
-
-// EJEMPLO: noticias del propio club que se suman a las de la API
-export const CLUB_NEWS = [
-  { id: 'c1', tag: 'Club', section: 'Club', title: 'Finance Club participa en el BTG Day en Santiago', excerpt: 'Una delegación del club asistió al panel de expertos con ejecutivos de Tesorería, Asset Management y Macro Research de BTG Pactual.', author: 'Comunicaciones FC', time: 'Dic 2026', readTime: '3 min', image: '/images/galeria/btg-day.webp' },
-  { id: 'c2', tag: 'Club', section: 'Club', title: 'Quantitative presenta sus primeras estrategias de inversión internas', excerpt: 'Modelos de tendencia, reversión a la media y arbitraje estadístico, probados con datos históricos antes de cualquier decisión.', author: 'Equipo Quantitative', time: 'Dic 2026', readTime: '4 min', image: IMAGES.quant },
-  { id: 'c3', tag: 'Club', section: 'Club', title: 'Charla LSE: cómo postular a un MSc en Londres', excerpt: 'Nathan Brennan, de London School of Economics, presentó el proceso de admisión a sus programas de postgrado.', author: 'Comunicaciones FC', time: 'Nov 2026', readTime: '3 min', image: '/images/galeria/lse-charla.webp' },
-]
 
 /* ───────────────────────── Mercados ───────────────────────── */
 

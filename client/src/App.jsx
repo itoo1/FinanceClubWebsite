@@ -1,16 +1,15 @@
 import { useEffect } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import Motion from './components/Motion'
 import Home from './pages/Home'
 import Club from './pages/Club'
-import Noticias from './pages/Noticias'
 import Directorio from './pages/Directorio'
 import Mercados from './pages/Mercados'
 import Eventos from './pages/Eventos'
-import Research from './pages/Research'
+import Reports from './pages/Reports'
 import Contacto from './pages/Contacto'
 import Privacidad from './pages/Privacidad'
 import NotFound from './pages/NotFound'
@@ -18,9 +17,8 @@ import NotFound from './pages/NotFound'
 const TITLES = {
   '/': 'Finance Club | Club de Finanzas UdeC · Universidad de Concepción',
   '/club': 'El Club | Finance Club UdeC',
-  '/noticias': 'Noticias | Finance Club UdeC',
   '/mercados': 'Mercados · FC Lab | Finance Club UdeC',
-  '/research': 'Research | Finance Club UdeC',
+  '/reports': 'Reports | Finance Club UdeC',
   '/eventos': 'Eventos | Finance Club UdeC',
   '/directorio': 'Directorio | Finance Club UdeC',
   '/contacto': 'Únete al club | Finance Club UdeC',
@@ -53,9 +51,10 @@ export default function App() {
           <Routes location={location}>
             <Route path="/" element={<Home />} />
             <Route path="/club" element={<Club />} />
-            <Route path="/noticias" element={<Noticias />} />
+            <Route path="/noticias" element={<Navigate to="/" replace />} />
             <Route path="/mercados" element={<Mercados />} />
-            <Route path="/research" element={<Research />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/research" element={<Navigate to="/reports" replace />} />
             <Route path="/eventos" element={<Eventos />} />
             <Route path="/directorio" element={<Directorio />} />
             <Route path="/contacto" element={<Contacto />} />

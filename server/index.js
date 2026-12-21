@@ -214,11 +214,11 @@ const INDUSTRY_EVENTS = [
 ];
 
 const RESEARCH = [
-  { id:1, title:'Perspectivas Macro Chile H2 2026',        author:'Sebastián Morales', date:'Jun 2026', area:'Macro',      pages:18, abstract:'Análisis del ciclo económico chileno y proyecciones bajo distintos escenarios de política monetaria del Banco Central.' , linkedin:'' },
-  { id:2, title:'Tesis: Sector Retail Latinoamérica',      author:'Valentina Reyes',   date:'May 2026', area:'Equities',   pages:24, abstract:'Valoración bottom-up de los principales retailers de la región con foco en e-commerce y márgenes operativos.' , linkedin:'' },
-  { id:3, title:'Estrategia de Renta Fija en USD',         author:'Catalina Torres',   date:'Abr 2026', area:'Renta Fija', pages:14, abstract:'Construcción de cartera de bonos investment grade y high yield con gestión activa de duración.' , linkedin:'' },
+  { id:1, title:'Perspectivas Macro Chile H2 2026',        author:'Sebastián Morales', date:'Jun 2026', area:'Research',   pages:18, abstract:'Análisis del ciclo económico chileno y proyecciones bajo distintos escenarios de política monetaria del Banco Central.' , linkedin:'' },
+  { id:2, title:'Tesis: Sector Retail Latinoamérica',      author:'Valentina Reyes',   date:'May 2026', area:'Valuation',  pages:24, abstract:'Valoración bottom-up de los principales retailers de la región con foco en e-commerce y márgenes operativos.' , linkedin:'' },
+  { id:3, title:'Estrategia de Renta Fija en USD',         author:'Catalina Torres',   date:'Abr 2026', area:'Research',   pages:14, abstract:'Construcción de cartera de bonos investment grade y high yield con gestión activa de duración.' , linkedin:'' },
   { id:4, title:'Factor Investing en el Mercado Chileno',  author:'Diego Contreras',   date:'Mar 2026', area:'Quant',      pages:31, abstract:'Implementación de estrategias multifactor (value, momentum, quality) en acciones chilenas 2010-2025.' , linkedin:'' },
-  { id:5, title:'ESG & Performance: ¿Trade-off real?',    author:'Isadora Vega',      date:'Feb 2026', area:'ESG',        pages:20, abstract:'Revisión empírica de la relación entre ratings ESG y retorno ajustado al riesgo en carteras de largo plazo.' , linkedin:'' },
+  { id:5, title:'ESG & Performance: ¿Trade-off real?',    author:'Isadora Vega',      date:'Feb 2026', area:'Research',   pages:20, abstract:'Revisión empírica de la relación entre ratings ESG y retorno ajustado al riesgo en carteras de largo plazo.' , linkedin:'' },
 ];
 
 const NEWS = [

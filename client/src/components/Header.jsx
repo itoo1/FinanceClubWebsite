@@ -3,7 +3,8 @@ import { Link, useLocation } from 'react-router-dom'
 import Logo from './Logo'
 import { CloseIcon, MenuIcon, SearchIcon } from './Icons'
 import { NAV } from '../content'
-import { useEvents, useMembers, useNews, useResearch } from '../hooks/useData'
+import { useEvents, useMembers, useResearch } from '../hooks/useData'
+import { reportArea } from '../content'
 
 export default function Header() {
   const { pathname } = useLocation()
@@ -20,16 +21,14 @@ export default function Header() {
   const { members } = useMembers()
   const { events } = useEvents()
   const { reports } = useResearch()
-  const { news } = useNews()
 
   const searchIndex = useMemo(() => [
     ...NAV.flatMap((n) => [{ label: n.label, href: n.href }, ...n.children]),
     { label: 'Contacto · Únete al club', href: '/contacto' },
-    ...(reports || []).map((r) => ({ label: `Research: ${r.title}`, href: `/research?area=${encodeURIComponent(r.area)}` })),
-    ...(news || []).map((n) => ({ label: `Noticia: ${n.title}`, href: '/noticias' })),
+    ...(reports || []).map((r) => ({ label: `Report: ${r.title}`, href: `/reports?area=${encodeURIComponent(reportArea(r.area))}` })),
     ...(events || []).map((e) => ({ label: `Evento: ${e.name}`, href: '/eventos' })),
     ...(members || []).map((m) => ({ label: `${m.name} · ${m.role}`, href: '/directorio' })),
-  ], [members, events, reports, news])
+  ], [members, events, reports])
 
   useEffect(() => {
     // Se esconde al bajar y reaparece al subir

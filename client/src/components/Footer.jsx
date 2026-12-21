@@ -16,7 +16,7 @@ export default function Footer() {
             {NAV.map((item) => (
               <ul key={item.href}>
                 <li><Link to={item.href} className="link-underline">{item.label}</Link></li>
-                {item.children.slice(0, 4).map((c) => (
+                {item.children.slice(0, 5).map((c) => (
                   <li key={c.href}><Link to={c.href} className="link-underline">{c.label}</Link></li>
                 ))}
               </ul>

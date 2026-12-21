@@ -6,7 +6,6 @@ import Gallery from '../components/Gallery'
 import HeroAnimated from '../components/HeroAnimated'
 import JoinCta from '../components/JoinCta'
 import Milestones from '../components/Milestones'
-import NewsList from '../components/NewsList'
 import Parallax from '../components/Parallax'
 import Partners from '../components/Partners'
 import Pillars from '../components/Pillars'
@@ -15,21 +14,18 @@ import Stats from '../components/Stats'
 import Teams from '../components/Teams'
 import Testimonials from '../components/Testimonials'
 import Ticker from '../components/Ticker'
-import { CLUB_NEWS, GALLERY, IMAGES, PARTNERS, VIDEOS, newsImage } from '../content'
-import { useEvents, useMembers, useNews } from '../hooks/useData'
+import { GALLERY, IMAGES, PARTNERS, VIDEOS } from '../content'
+import { useEvents, useMembers } from '../hooks/useData'
 
 export default function Home() {
   const { members } = useMembers()
   const { events } = useEvents()
-  const { news } = useNews()
-  const allNews = [...CLUB_NEWS, ...(news || [])]
-  const featured = allNews[0]
 
   return (
     <>
       <HeroAnimated
         eyebrow="Finance Club · Universidad de Concepción"
-        title="Juntos, convertimos ideas en impacto"
+        title="Formando el talento financiero de Chile"
         intro="Somos el Finance Club de la Universidad de Concepción: estudiantes que investigan los mercados con datos, modelos cuantitativos y programación, y convierten esas ideas en estrategias de inversión."
         video={VIDEOS.hero}
         poster={IMAGES.towers}
@@ -83,7 +79,7 @@ export default function Home() {
       <section className="dark">
         <div className="glow" aria-hidden="true" />
         <div className="wrap split" style={{ paddingBottom: 0 }}>
-          <SplitText className="h-lg" text={'Formando analistas\ncon criterio propio'} />
+          <SplitText className="h-lg" text={'Analistas con\ncriterio propio'} />
           <div className="reveal" data-from="right" style={{ '--d': '300ms' }}>
             <p className="lead">
               Desde 2026 cultivamos el pensamiento crítico y las habilidades técnicas necesarias para navegar la
@@ -126,32 +122,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Noticias */}
-      {featured && (
-        <section className="section section--gray">
-          <div className="wrap">
-            <div className="split" style={{ marginBottom: 56 }}>
-              <SplitText className="h-lg" text={'Noticias\ny análisis'} />
-              <div className="reveal" data-from="right">
-                <p className="lead">Lo último del club y de los mercados, escrito por nuestros equipos de Research.</p>
-                <Link to="/noticias" className="btn btn--blue">Ver todas</Link>
-              </div>
-            </div>
-            <div className="news-feature">
-              <Link to={`/noticias#n-${featured.id}`} className="card card--feature reveal" data-from="left">
-                <div className="card-img mask" data-from="up">
-                  <img src={newsImage(featured)} alt="" className="fill" loading="lazy" />
-                </div>
-                <div className="meta"><span>{featured.tag}</span><span>{featured.time}</span></div>
-                <h3>{featured.title}</h3>
-                <p>{featured.excerpt}</p>
-              </Link>
-              <NewsList items={allNews.slice(1, 6)} />
-            </div>
-          </div>
-        </section>
-      )}
 
       <section className="section wrap news">
         <div className="news-head">

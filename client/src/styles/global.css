@@ -776,3 +776,15 @@ html { color-scheme: dark; background: var(--bg); }
 .partners > .partner { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .partner-mark img.square { max-height: 44px; border-radius: 6px; }
 .partner-mark img.tall { max-height: 56px; }
+
+/* ---------- Estilo Citadel ---------- */
+:root { --accent-2: #6b9cf2; }
+.split-text .l2 { color: var(--accent-2); }
+.cta .split-text .l2 { color: #cfe0ff; }
+.pillars, .section--light .pillars { background: transparent; gap: 0; margin-top: 88px; }
+.pillar, .section--light .pillar { background: transparent; border-left: 1px solid rgba(255,255,255,.22); padding: 4px clamp(24px, 2.6vw, 40px) 24px; overflow: visible; }
+.pillar::after { display: none; }
+.pillar h3, .section--light .pillar h3 { font-size: clamp(28px, 2.4vw, 38px); line-height: 1.15; color: var(--white); margin-bottom: 24px; }
+.pillar p { font-size: 16.5px; line-height: 1.6; color: #d3dcef; opacity: 1; }
+@media (max-width: 1100px) { .pillars { row-gap: 56px; } }
+@media (max-width: 640px) { .pillar h3 { font-size: 28px; } .pillars { margin-top: 56px; } }

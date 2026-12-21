@@ -7,7 +7,6 @@ export default function Pillars() {
     <div className="pillars" data-stagger="140">
       {PILLARS.map((p, i) => (
         <div className="pillar reveal" data-from={from[i]} key={p.num}>
-          <small>{p.num} / {p.area}</small>
           <h3>{p.title}</h3>
           <p>{p.body}</p>
         </div>

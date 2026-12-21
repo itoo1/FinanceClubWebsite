@@ -1,24 +1,25 @@
 import { Link, useSearchParams } from 'react-router-dom'
 import PlainHero from '../components/PlainHero'
-import { RESEARCH_AREAS } from '../content'
+import { REPORT_AREAS, reportArea } from '../content'
 import { useResearch } from '../hooks/useData'
 
-export default function Research() {
+export default function Reports() {
   const { reports, loading } = useResearch()
   const [params, setParams] = useSearchParams()
   const area = params.get('area') || 'Todos'
-  const list = area === 'Todos' ? reports : reports.filter((r) => r.area === area)
+  const all = (reports || []).map((r) => ({ ...r, area: reportArea(r.area) }))
+  const list = area === 'Todos' ? all : all.filter((r) => r.area === area)
 
   return (
     <>
-      <PlainHero eyebrow="Research" title="Informes de análisis">
-        Publicaciones elaboradas por los analistas del club. Acceso libre para miembros registrados.
+      <PlainHero eyebrow="Reports" title="Trabajos de los equipos">
+        Informes de Research, valorizaciones, estrategias cuantitativas y análisis de Trading elaborados por los miembros del club.
       </PlainHero>
 
       <section className="wrap" style={{ paddingBottom: 112 }}>
         <div className="filters">
           <div className="tabs" role="group" aria-label="Filtrar por área">
-            {RESEARCH_AREAS.map((a) => (
+            {REPORT_AREAS.map((a) => (
               <button key={a} className="tab" aria-pressed={area === a}
                 onClick={() => setParams(a === 'Todos' ? {} : { area: a }, { preventScrollReset: true })}>
                 {a}
@@ -33,11 +34,11 @@ export default function Research() {
               <h2>{r.title}</h2>
               <p>{r.abstract}</p>
               <div className="event-meta"><span>{r.author}</span><span> · </span><span>{r.date}</span><span> · </span><span>{r.pages} páginas</span></div>
-              <Link to={`/contacto?informe=${encodeURIComponent(r.title)}`} className="btn btn--blue">Solicitar informe →</Link>
+              <Link to={`/contacto?informe=${encodeURIComponent(r.title)}`} className="btn btn--blue">Solicitar report →</Link>
             </article>
           ))}
         </div>
-        {!loading && list.length === 0 && <p className="empty">Aún no hay informes en esta área.</p>}
+        {!loading && list.length === 0 && <p className="empty">Aún no hay reports en esta área.</p>}
       </section>
     </>
   )
