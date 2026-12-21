@@ -77,7 +77,7 @@ export default function Reports() {
             <button className="icon-btn" aria-label="Cerrar" onClick={() => setSelected(null)}><CloseIcon /></button>
             <span className="rep-area">{selected.area} · {selected.date}</span>
             <h2>{selected.title}</h2>
-            <p>Para acceder a este report, solicítalo por correo. Con gusto te lo enviamos.</p>
+            <p>Para acceder a este report, solicítalo por correo.</p>
             <div className="rep-mailbox">
               <span className="rep-mailbox-label">Correo</span>
               <span className="rep-mailbox-addr">{EMAIL}</span>
