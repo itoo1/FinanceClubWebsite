@@ -14,7 +14,7 @@ export default function Eventos() {
         title="Eventos y actividades"
         image={IMAGES.meeting}
         video={VIDEOS.events}
-        panel="Sesiones semanales, talleres y conferencias. Acceso libre para todos los miembros."
+        panel="Reuniones mensuales, talleres y conferencias. Acceso libre para todos los miembros."
       />
 
       <section className="section wrap">

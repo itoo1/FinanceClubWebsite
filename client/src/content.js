@@ -169,7 +169,7 @@ export const MILESTONES = [
 export const FAQ = [
   { q: '¿Quién puede postular al club?', a: 'Cualquier estudiante de la Universidad de Concepción interesado en mercados, finanzas o análisis cuantitativo. No es requisito estudiar en FACEA.' },
   { q: '¿Necesito experiencia previa en finanzas?', a: 'No. Valoramos el interés y las ganas de aprender. Durante el semestre hay talleres de formación para quienes recién comienzan.' },
-  { q: '¿Cuánto tiempo requiere participar?', a: 'Una sesión semanal del club más el trabajo de tu equipo, unas 3 a 5 horas a la semana en total.' },
+  { q: '¿Cuánto tiempo requiere participar?', a: 'Una reunión mensual del club más el trabajo de tu equipo, unas 3 a 5 horas a la semana en total.' },
   { q: '¿Cuándo abren las postulaciones?', a: 'Abrimos convocatoria al inicio de cada semestre. Síguenos en Instagram y LinkedIn para enterarte de las fechas.' },
   { q: '¿Tiene costo ser miembro?', a: 'No. El club es una organización estudiantil sin fines de lucro.' },
 ]
