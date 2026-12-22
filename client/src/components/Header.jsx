@@ -6,6 +6,12 @@ import { NAV } from '../content'
 import { useEvents, useMembers, useResearch } from '../hooks/useData'
 import { reportArea } from '../content'
 
+// Menú móvil: un toque lleva directo a cada página, sin submenús
+const DRAWER = [
+  [{ label: 'Inicio', href: '/' }, ...NAV.map(({ label, href }) => ({ label, href }))],
+  [{ label: 'Únete al club', href: '/contacto' }, { label: 'Empresas', href: '/contacto#empresas' }],
+]
+
 export default function Header() {
   const { pathname } = useLocation()
   const [active, setActive] = useState(null)
@@ -166,23 +172,15 @@ export default function Header() {
 
       {drawer && (
         <nav className="drawer" aria-label="Menú móvil">
-          {NAV.map((item) => (
-            <details key={item.href}>
-              <summary>
-                <span>{item.label}</span>
-                <span aria-hidden="true">+</span>
-              </summary>
-              <ul>
-                <li><Link to={item.href} onClick={() => setDrawer(false)}>Ver todo</Link></li>
-                {item.children.map((c) => (
-                  <li key={c.href}><Link to={c.href} onClick={() => setDrawer(false)}>{c.label}</Link></li>
-                ))}
-              </ul>
-            </details>
+          {DRAWER.map((group) => (
+            <ul key={group[0].href}>
+              {group.map((item) => (
+                <li key={item.href}>
+                  <Link to={item.href} aria-current={pathname === item.href ? 'page' : undefined} onClick={() => setDrawer(false)}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
           ))}
-          <p style={{ marginTop: 32 }}>
-            <Link to="/contacto" className="btn btn--blue" onClick={() => setDrawer(false)}>Únete al club →</Link>
-          </p>
         </nav>
       )}
     </header>

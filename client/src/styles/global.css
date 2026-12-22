@@ -79,12 +79,10 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; }
 
 /* Mobile drawer */
 .drawer { position: fixed; inset: 0; z-index: 1; height: 100vh; height: 100dvh; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding: calc(var(--header-h) + 24px) var(--gutter) 48px; }
-.drawer details { border-bottom: 1px solid var(--line); }
-.drawer summary { list-style: none; display: flex; justify-content: space-between; padding: 18px 0; font-family: var(--serif); font-size: 26px; color: var(--navy); cursor: pointer; }
-.drawer summary::-webkit-details-marker { display: none; }
-.drawer details[open] summary span:last-child { transform: rotate(45deg); }
-.drawer summary span:last-child { transition: transform .2s; }
-.drawer ul { list-style: none; display: grid; gap: 12px; padding: 0 0 20px; font-size: 14px; color: var(--navy); }
+.drawer ul { list-style: none; margin: 0; padding: 0; }
+.drawer ul + ul { margin-top: 28px; }
+.drawer a { display: block; padding: 10px 0; font-family: var(--serif); font-size: 32px; line-height: 1.2; color: var(--navy); }
+.drawer a[aria-current="page"], .drawer a:active { color: var(--accent-2); }
 
 /* Hero (home) */
 .hero { padding: 0 clamp(16px, 2.2vw, 32px); }
