@@ -13,23 +13,24 @@ import Reports from './pages/Reports'
 import Contacto from './pages/Contacto'
 import Privacidad from './pages/Privacidad'
 import NotFound from './pages/NotFound'
+import { SEO, SITE_URL } from './seo'
 
-const TITLES = {
-  '/': 'Finance Club | Club de Finanzas UdeC · Universidad de Concepción',
-  '/club': 'El Club | Finance Club UdeC',
-  '/mercados': 'Mercados · FC Lab | Finance Club UdeC',
-  '/reports': 'Reports | Finance Club UdeC',
-  '/eventos': 'Eventos | Finance Club UdeC',
-  '/directorio': 'Directorio | Finance Club UdeC',
-  '/contacto': 'Únete al club | Finance Club UdeC',
-  '/privacidad': 'Privacidad y términos | Finance Club UdeC',
+// Cambia título, descripción y canónica al navegar, igual que el HTML de cada ruta
+function setHead(pathname) {
+  const page = SEO[pathname]
+  document.title = page?.title || 'Página no encontrada | Finance Club UdeC'
+  if (!page) return
+  document.querySelector('meta[name="description"]')?.setAttribute('content', page.description)
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', `${SITE_URL}${pathname}`)
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', `${SITE_URL}${pathname}`)
 }
+
 
 // Sube al inicio al cambiar de página, o baja al ancla (#seccion) si la hay
 function ScrollManager() {
   const { pathname, hash } = useLocation()
   useEffect(() => {
-    document.title = TITLES[pathname] || 'Página no encontrada | Finance Club UdeC'
+    setHead(pathname)
     if (hash) {
       const t = setTimeout(() => document.querySelector(hash)?.scrollIntoView({ behavior: 'smooth' }), 120)
       return () => clearTimeout(t)
