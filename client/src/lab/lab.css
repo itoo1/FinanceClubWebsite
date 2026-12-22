@@ -13,30 +13,31 @@
 
 /* ── 1. Tema ─────────────────────────────────────────────────────────── */
 .q-root {
-  --q-bg: #0a0b0d;
-  --q-panel: #111215;
-  --q-head: #17181c;
-  --q-hover: #1c1e23;
-  --q-sel: #1d2f52;
-  --q-line: #24262c;
-  --q-line2: #30333a;
-  --q-text: #e4e6ea;
-  --q-muted: #8b9099;
-  --q-faint: #5b6069;
+  --q-bg: #08193d;
+  --q-panel: #0c2150;
+  --q-head: #0a1c45;
+  --q-hover: #13306a;
+  --q-sel: #1a3d80;
+  --q-line: #1c3666;
+  --q-line2: #2a4a82;
+  --q-text: #e6edf9;
+  --q-muted: #93a4c4;
+  --q-faint: #5f739a;
   --q-up: #2fc26e;
   --q-down: #f2504b;
-  --q-accent: #3d7eff;
-  --q-sig: #ff9a1f;
+  --q-accent: #5b92f0;
+  --q-sig: #e0a43a;
+  --q-title: 'Newsreader Variable', 'Newsreader', Georgia, serif;
   background: var(--q-bg);
   color: var(--q-text);
-  font-family: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 12px;
   line-height: 1.5;
   font-feature-settings: "tnum" 1, "cv11" 1, "ss01" 1;
   -webkit-font-smoothing: antialiased;
   text-align: left;
 }
-.q-root ::selection { background: rgba(61, 126, 255, 0.4); }
+.q-root ::selection { background: rgba(20, 74, 165, 0.18); }
 
 /* ── 2. Base acotada ─────────────────────────────────────────────────── */
 .q-root, .q-root *, .q-root ::before, .q-root ::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
@@ -51,9 +52,9 @@
 /* ── 3. Utilidades ───────────────────────────────────────────────────── */
 /* Utilidades compiladas desde Tailwind CSS v4 (MIT) — solo las clases que usa la terminal, acotadas a .q-root */
 .q-root {
-    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
+    --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', Arial,
     sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-white: #fff;
+    --color-white: #ffffff;
     --spacing: 0.25rem;
     --font-weight-normal: 400;
     --font-weight-medium: 500;
@@ -395,10 +396,10 @@
     border-left-width: 2px;
   }
 .q-root .border-\[\#1a1b20\] {
-    border-color: #1a1b20;
+    border-color: var(--q-line);
   }
 .q-root .border-\[\#191a1f\] {
-    border-color: #191a1f;
+    border-color: var(--q-line);
   }
 .q-root .border-\[var\(--q-line\)\] {
     border-color: var(--q-line);
@@ -413,22 +414,22 @@
     border-color: var(--q-sig);
   }
 .q-root .bg-\[\#0d0e11\] {
-    background-color: #0d0e11;
+    background-color: var(--q-head);
   }
 .q-root .bg-\[\#2fc26e\]\/15 {
     background-color: color-mix(in oklab, #2fc26e 15%, transparent);
   }
 .q-root .bg-\[\#3a3d44\] {
-    background-color: #3a3d44;
+    background-color: var(--q-line2);
   }
 .q-root .bg-\[\#17181c\]\/95 {
-    background-color: color-mix(in oklab, #17181c 95%, transparent);
+    background-color: color-mix(in oklab, #0c2150 96%, transparent);
   }
 .q-root .bg-\[\#22252b\] {
-    background-color: #22252b;
+    background-color: var(--q-line);
   }
 .q-root .bg-\[\#141518\] {
-    background-color: #141518;
+    background-color: var(--q-head);
   }
 .q-root .bg-\[\#f2504b\]\/15 {
     background-color: color-mix(in oklab, #f2504b 15%, transparent);
@@ -607,10 +608,10 @@
     color: #8bb4ff;
   }
 .q-root .text-\[\#c3c7ce\] {
-    color: #c3c7ce;
+    color: #c3cde0;
   }
 .q-root .text-\[\#c9ccd2\] {
-    color: #c9ccd2;
+    color: #d3dbea;
   }
 .q-root .text-\[\#f0a07f\] {
     color: #f0a07f;
@@ -625,11 +626,11 @@
     text-transform: uppercase;
   }
 .q-root .shadow-\[0_16px_40px_rgba\(0\,0\,0\,0\.55\)\] {
-    --tw-shadow: 0 16px 40px var(--tw-shadow-color, rgba(0,0,0,0.55));
+    --tw-shadow: 0 16px 40px var(--tw-shadow-color, rgba(8,34,90,0.14));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 .q-root .shadow-\[0_24px_64px_rgba\(0\,0\,0\,0\.6\)\] {
-    --tw-shadow: 0 24px 64px var(--tw-shadow-color, rgba(0,0,0,0.6));
+    --tw-shadow: 0 24px 64px var(--tw-shadow-color, rgba(8,34,90,0.18));
     box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
   }
 .q-root .filter {
@@ -991,7 +992,7 @@
 }
 .q-root .q-tab:hover { color: var(--q-text); }
 .q-root .q-tab[aria-selected="true"] {
-  color: #fff;
+  color: var(--q-text);
   background: var(--q-panel);
   box-shadow: inset 0 2px 0 var(--q-accent);
   margin-bottom: -1px;
@@ -1003,7 +1004,7 @@
   color: var(--q-muted);
   transition: color 0.12s, background 0.12s;
 }
-.q-root .q-icon:hover { color: #fff; background: var(--q-hover); }
+.q-root .q-icon:hover { color: var(--q-text); background: var(--q-hover); }
 .q-root .q-tool {
   display: flex;
   align-items: center;
@@ -1028,13 +1029,13 @@
   border: 1px solid transparent;
   transition: all 0.12s;
 }
-.q-root .q-btn:hover { color: #fff; background: var(--q-hover); }
-.q-root .q-btn[aria-pressed="true"] { color: #fff; background: #1f2d4d; border-color: #2c4277; }
+.q-root .q-btn:hover { color: var(--q-text); background: var(--q-hover); }
+.q-root .q-btn[aria-pressed="true"] { color: var(--q-accent); background: var(--q-sel); border-color: #2f5aa8; }
 .q-root .q-input {
   height: 22px;
   padding: 0 8px;
   border-radius: 3px;
-  background: #0c0d10;
+  background: var(--q-head);
   border: 1px solid var(--q-line2);
   color: var(--q-text);
   font-size: 11.5px;
@@ -1056,33 +1057,33 @@
   text-align: left;
   white-space: nowrap;
 }
-.q-root .q-table td { height: 21px; padding: 0 8px; white-space: nowrap; border-bottom: 1px solid #191a1f; }
+.q-root .q-table td { height: 21px; padding: 0 8px; white-space: nowrap; border-bottom: 1px solid var(--q-line); }
 .q-root .q-table tbody tr { transition: background 0.1s; }
 .q-root .q-table tbody tr:hover { background: var(--q-hover); }
 .q-root .q-table tr[aria-selected="true"] { background: var(--q-sel); }
 .q-root .q-group td {
   height: 22px;
-  background: #0d0e11;
+  background: var(--q-head);
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #cfd3da;
+  color: var(--q-accent);
 }
 .q-root .q-up { color: var(--q-up); }
 .q-root .q-down { color: var(--q-down); }
 .q-root .q-sig { color: var(--q-sig); }
 .q-root .q-gold { color: var(--q-sig); }
-.q-root .q-accent { color: #6b9bff; }
+.q-root .q-accent { color: var(--q-accent); }
 .q-root .q-muted { color: var(--q-muted); }
 .q-root .q-faint { color: var(--q-faint); }
-.q-root .q-scroll { scrollbar-width: thin; scrollbar-color: #2b2e35 transparent; }
+.q-root .q-scroll { scrollbar-width: thin; scrollbar-color: #2a4a82 transparent; }
 .q-root .q-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
-.q-root .q-scroll::-webkit-scrollbar-thumb { background: #2b2e35; border: 2px solid var(--q-panel); border-radius: 8px; }
-@keyframes q-new { 0% { background: rgba(255, 154, 31, 0.22); } 100% { background: transparent; } }
+.q-root .q-scroll::-webkit-scrollbar-thumb { background: #2a4a82; border: 2px solid var(--q-panel); border-radius: 8px; }
+@keyframes q-new { 0% { background: rgba(184, 106, 0, 0.14); } 100% { background: transparent; } }
 .q-root .q-new { animation: q-new 3s ease-out; }
-@keyframes q-flash-up { 0% { background: rgba(47, 194, 110, 0.42); color: #fff; } 100% { background: transparent; } }
-@keyframes q-flash-down { 0% { background: rgba(242, 80, 75, 0.42); color: #fff; } 100% { background: transparent; } }
+@keyframes q-flash-up { 0% { background: rgba(12, 138, 82, 0.18); } 100% { background: transparent; } }
+@keyframes q-flash-down { 0% { background: rgba(210, 59, 59, 0.18); } 100% { background: transparent; } }
 .q-root .q-fu { animation: q-flash-up 0.9s ease-out; }
 .q-root .q-fd { animation: q-flash-down 0.9s ease-out; }
 @keyframes q-max { from { opacity: 0.6; transform: scale(0.985); } to { opacity: 1; transform: none; } }
@@ -1090,3 +1091,8 @@
 @media (prefers-reduced-motion: reduce) {
   .q-root .q-new, .q-root .q-fu, .q-root .q-fd, .q-root .q-max, .q-root .live-dot, .q-root .animate-slide-in { animation: none; }
 }
+
+/* ── 5. Tema claro del sitio: títulos en Newsreader ─────────────────── */
+.q-root .q-tab { font-family: var(--q-title); font-size: 13.5px; letter-spacing: 0; }
+.q-root .q-tab[aria-selected="true"] { box-shadow: inset 0 -2px 0 var(--q-accent); }
+.q-root .q-title { font-family: var(--q-title); font-weight: 500; letter-spacing: 0; }

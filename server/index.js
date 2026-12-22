@@ -169,7 +169,6 @@ const EVENTS = [
   { id:0, day:'25', month:'JUN', name:'Inicio Período de Inscripciones',   time:'00:00', location:'Online',            format:'Online',     category:'Inscripción', desc:'Apertura de inscripciones para nuevos miembros del club. Plazo hasta el 6 de julio.', image:'', type:'club' },
   { id:7, day:'12', month:'AGO', name:'Get to Know Santiago',             time:'19:30', location:'Santiago',          format:'Presencial', category:'Conferencia', desc:'Evento organizado por Bain & Company. Instancia de networking y acercamiento a la industria de consultoría estratégica.', image:'', type:'club' },
   { id:8, day:'19', month:'AGO', name:'Inicio Certificación Bloomberg Market Concepts', time:'12:15', location:'Lab. Finanzas · FACEA', format:'Presencial', category:'Inscripción', desc:'Comienzo del proceso de certificación oficial Bloomberg Market Concepts (BMC). Sesiones el 19 y 20 de agosto en el Laboratorio de Finanzas.', image:'', type:'club' },
-  { id:9, day:'31', month:'AGO', name:'Vinculación con estudiantes de primer y segundo año', time:'12:15', location:'Universidad de Concepción', format:'Presencial', category:'Conferencia', desc:'Actividad de vinculación abierta a estudiantes de primer y segundo año de la Universidad de Concepción. Instancia para conocer el club, sus áreas de trabajo y las oportunidades de formación en finanzas.', image:'', type:'club' },
   { id:10, day:'12', month:'OCT', name:'Inicio Torneo Interuniversitario de Trading', time:'00:00', location:'Online · Plataforma XTB', format:'Online', category:'Competición', desc:'Comienzo oficial del Torneo Interuniversitario de Trading organizado por FEN Investment Group y XTB. Participan equipos de las principales universidades del país.', image:'', type:'club' },
 ];
 
@@ -214,11 +213,11 @@ const INDUSTRY_EVENTS = [
 ];
 
 const RESEARCH = [
-  { id:1, title:'Perspectivas Macro Chile H2 2026',        author:'Sebastián Morales', date:'Jun 2026', area:'Macro',      pages:18, abstract:'Análisis del ciclo económico chileno y proyecciones bajo distintos escenarios de política monetaria del Banco Central.' , linkedin:'' },
-  { id:2, title:'Tesis: Sector Retail Latinoamérica',      author:'Valentina Reyes',   date:'May 2026', area:'Equities',   pages:24, abstract:'Valoración bottom-up de los principales retailers de la región con foco en e-commerce y márgenes operativos.' , linkedin:'' },
-  { id:3, title:'Estrategia de Renta Fija en USD',         author:'Catalina Torres',   date:'Abr 2026', area:'Renta Fija', pages:14, abstract:'Construcción de cartera de bonos investment grade y high yield con gestión activa de duración.' , linkedin:'' },
+  { id:1, title:'Perspectivas Macro Chile H2 2026',        author:'Sebastián Morales', date:'Jun 2026', area:'Research',   pages:18, abstract:'Análisis del ciclo económico chileno y proyecciones bajo distintos escenarios de política monetaria del Banco Central.' , linkedin:'' },
+  { id:2, title:'Tesis: Sector Retail Latinoamérica',      author:'Valentina Reyes',   date:'May 2026', area:'Valuation',  pages:24, abstract:'Valoración bottom-up de los principales retailers de la región con foco en e-commerce y márgenes operativos.' , linkedin:'' },
+  { id:3, title:'Estrategia de Renta Fija en USD',         author:'Catalina Torres',   date:'Abr 2026', area:'Research',   pages:14, abstract:'Construcción de cartera de bonos investment grade y high yield con gestión activa de duración.' , linkedin:'' },
   { id:4, title:'Factor Investing en el Mercado Chileno',  author:'Diego Contreras',   date:'Mar 2026', area:'Quant',      pages:31, abstract:'Implementación de estrategias multifactor (value, momentum, quality) en acciones chilenas 2010-2025.' , linkedin:'' },
-  { id:5, title:'ESG & Performance: ¿Trade-off real?',    author:'Isadora Vega',      date:'Feb 2026', area:'ESG',        pages:20, abstract:'Revisión empírica de la relación entre ratings ESG y retorno ajustado al riesgo en carteras de largo plazo.' , linkedin:'' },
+  { id:5, title:'ESG & Performance: ¿Trade-off real?',    author:'Isadora Vega',      date:'Feb 2026', area:'Research',   pages:20, abstract:'Revisión empírica de la relación entre ratings ESG y retorno ajustado al riesgo en carteras de largo plazo.' , linkedin:'' },
 ];
 
 const NEWS = [

@@ -1,97 +1,101 @@
-import React, { useState } from 'react'
-import s from './Contacto.module.css'
+import { Link } from 'react-router-dom'
+import ContactForm from '../components/ContactForm'
+import Faq from '../components/Faq'
+import PlainHero from '../components/PlainHero'
+import SplitText from '../components/SplitText'
+import { BENEFITS, EMAIL, SOCIAL } from '../content'
+
+const STEPS = [
+  { n: '01', t: 'Postula', b: 'Completa el formulario con tus datos y el equipo que te interesa.' },
+  { n: '02', t: 'Conversación', b: 'Te contactamos para una breve entrevista con la directiva.' },
+  { n: '03', t: 'Bienvenida', b: 'Si quedas seleccionado, te integras a tu equipo y a las sesiones semanales del club.' },
+]
+
+const INQUIRIES = [
+  { t: 'Alianzas y patrocinios', subject: 'Alianza con Finance Club UdeC' },
+  { t: 'Charlas y visitas', subject: 'Charla o visita con Finance Club UdeC' },
+  { t: 'Reclutamiento y prácticas', subject: 'Reclutamiento: Finance Club UdeC' },
+]
 
 export default function Contacto() {
-  const [status, setStatus] = useState('idle')
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setStatus('sending')
-    try {
-      const res = await fetch('https://formspree.io/f/mrednzvj', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(e.target)
-      })
-      if (res.ok) {
-        setStatus('done')
-        setTimeout(() => { setStatus('idle'); e.target.reset() }, 3500)
-      } else { setStatus('error'); setTimeout(() => setStatus('idle'), 3500) }
-    } catch { setStatus('error'); setTimeout(() => setStatus('idle'), 3500) }
-  }
-
   return (
-    <main className={s.page}>
-      <div className={s.header}>
-        <div className={s.eyebrow}>Contacto</div>
-        <h1 className={s.title}>Únete al Club</h1>
-        <p className={s.subtitle}>Somos el club de finanzas de la <strong>Universidad de Concepción</strong>. Abiertos a todos los estudiantes interesados en mercados, análisis cuantitativo y tecnología financiera.</p>
-      </div>
+    <>
+      <PlainHero eyebrow="Contacto" title="Únete al club">
+        Somos el club de finanzas de la Universidad de Concepción. Abiertos a todos los estudiantes interesados en mercados, análisis cuantitativo y tecnología financiera.
+      </PlainHero>
+      <p className="wrap empresas-hint reveal" data-from="up">¿Eres de una empresa? <Link to="/contacto#empresas">Colabora con el club →</Link></p>
 
-      <div className="container">
-        <div className={s.grid}>
-          <div className={s.left}>
-            <div className={s.infoSection}>
-              <div className={s.secTitle}>Información de contacto</div>
-              {[
-                ['Email',    'financeclub@udec.cl'],
-                ['Sesiones', 'Miércoles · 12:00 h · Lab. Finanzas'],
-                ['Sede',     'FACEA · Facultad de Cs. Económicas y Administrativas · Lab. Finanzas · UdeC'],
-              ].map(([l,v]) => (
-                <div className={s.infoRow} key={l}>
-                  <span className={s.infoLabel}>{l}</span>
-                  <span className={s.infoVal}>{v}</span>
-                </div>
-              ))}
-              <div className={s.infoRow}>
-                <span className={s.infoLabel}>Redes</span>
-                <span className={s.infoVal}>
-                  <a href="https://www.linkedin.com/company/finance-club-udec/" target="_blank" rel="noopener noreferrer" className={s.socialLink}>LinkedIn</a>
-                  {' · '}
-                  <a href="https://www.instagram.com/fcudec/" target="_blank" rel="noopener noreferrer" className={s.socialLink}>Instagram</a>
-                </span>
-              </div>
+      <section className="wrap contact" style={{ paddingBottom: 112 }}>
+        <div className="reveal" data-from="left">
+          <dl className="info-list">
+            <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+            <div><dt>Sesiones</dt><dd>Miércoles · 12:00 h · Lab. Finanzas</dd></div>
+            <div><dt>Sede</dt><dd>FACEA · Facultad de Cs. Económicas y Administrativas · Lab. Finanzas · UdeC</dd></div>
+            <div>
+              <dt>Redes</dt>
+              <dd>
+                <a href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                {' · '}
+                <a href={SOCIAL.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+              </dd>
             </div>
-            <div className={s.infoSection}>
-              <div className={s.secTitle}>¿Por qué unirte?</div>
-              {['Acceso a terminales Bloomberg','Informes de research exclusivos','Red de alumni en la industria','Competición semestral de carteras','Talleres con profesionales'].map(b => (
-                <div className={s.benefit} key={b}>
-                  <span className={s.bulletAccent}>▸</span> {b}
-                </div>
-              ))}
-            </div>
+          </dl>
+          <h2 className="group-title">¿Por qué unirte?</h2>
+          <ul className="benefits">
+            {BENEFITS.map((b) => <li key={b}>{b}</li>)}
+          </ul>
+        </div>
+        <ContactForm />
+      </section>
+
+      <section className="wrap process">
+        <div className="process-head">
+          <div className="eyebrow reveal" data-from="up">Proceso</div>
+          <SplitText className="h-lg" text={'Cómo\npostular'} />
+        </div>
+        <ol className="process-steps" data-stagger="140">
+          {STEPS.map((s) => (
+            <li className="reveal" data-from="up" key={s.n}>
+              <span className="process-num">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p>{s.b}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="section section--gray empresas" id="empresas">
+        <div className="wrap empresas-grid">
+          <div>
+            <div className="eyebrow reveal" data-from="up">Empresas</div>
+            <SplitText className="h-lg" text={'¿Eres de una empresa?\nColaboremos'} />
           </div>
-
-          <div className={s.formBox}>
-            <div className={s.formTitle}>Formulario de inscripción</div>
-            <form onSubmit={handleSubmit} className={s.form}>
-              {[
-                ['nombre','Nombre completo','text','Ej. María Fernanda García López',true],
-                ['email','Correo electrónico','email','usuario@udec.cl',true],
-                ['carrera','Carrera / Año','text','Ej. Ingeniería Comercial, 3.º',false],
-              ].map(([name,label,type,ph,req]) => (
-                <div className={s.field} key={name}>
-                  <label className={s.label}>{label}</label>
-                  <input className={s.input} type={type} name={name} placeholder={ph} required={req} />
-                </div>
+          <div className="reveal" data-from="right">
+            <p className="empresas-lead">
+              Charlas, visitas a oficinas, mentorías, desafíos de caso o procesos de reclutamiento. Si tu empresa quiere
+              acercarse a los estudiantes de finanzas de la Universidad de Concepción, escríbenos.
+            </p>
+            <ul className="inquiries">
+              {INQUIRIES.map((q) => (
+                <li key={q.t}>
+                  <a href={`mailto:${EMAIL}?subject=${encodeURIComponent(q.subject)}`}>
+                    <span className="inq-title">{q.t}</span>
+                    <span className="inq-mail">{EMAIL}</span>
+                    <span className="inq-arrow" aria-hidden="true">→</span>
+                  </a>
+                </li>
               ))}
-              <div className={s.field}>
-                <label className={s.label}>Mensaje</label>
-                <textarea className={s.input} name="mensaje" rows={4} placeholder="¿Por qué te gustaría unirte al club?" required />
-              </div>
-              <button type="submit" className={`${s.submitBtn} ${status==='done'?s.done:''}`} disabled={status==='sending'}>
-                {status === 'idle'    && 'Enviar mensaje →'}
-                {status === 'sending' && 'Enviando...'}
-                {status === 'done'    && 'Mensaje enviado ✓'}
-                {status === 'error'   && 'Error — intenta de nuevo'}
-              </button>
-              <p className={s.privacyNotice}>
-                Al enviar este formulario aceptas que tus datos sean usados únicamente para contactarte sobre las actividades del club. No los compartimos con terceros.
-              </p>
-            </form>
+            </ul>
           </div>
         </div>
-      </div>
-    </main>
+      </section>
+
+      <section className="section">
+        <div className="wrap split">
+          <h2 className="h-lg navy">Preguntas frecuentes</h2>
+          <Faq />
+        </div>
+      </section>
+    </>
   )
 }

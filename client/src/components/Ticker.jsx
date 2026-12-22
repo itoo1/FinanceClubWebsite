@@ -1,40 +1,23 @@
-import React, { useMemo } from 'react'
+import { fmtPrice } from '../content'
 import { useMarket } from '../hooks/useData'
-import s from './Ticker.module.css'
 
-const FALLBACK = [
-  {sym:'IPSA',price:6847,chg:0.84},{sym:'USD/CLP',price:924.5,chg:-0.21},
-  {sym:'S&P 500',price:5482,chg:0.37},{sym:'NASDAQ',price:19204,chg:0.52},
-  {sym:'Oro',price:2341,chg:-0.14},{sym:'WTI',price:78.42,chg:1.02},
-  {sym:'BTC/USD',price:67840,chg:2.11},{sym:'EUR/USD',price:1.0842,chg:-0.08},
-  {sym:'Cobre',price:4.58,chg:0.73},{sym:'BOVESPA',price:128450,chg:-0.45},
-]
-
-function fmt(price, sym) {
-  if (['EUR/USD','Cobre'].includes(sym)) return price.toFixed(2)
-  if (price >= 1000) return price.toLocaleString('es-CL', { maximumFractionDigits: 1 })
-  return price.toFixed(2)
-}
-
+// Cinta de cotizaciones en movimiento continuo (se pausa al pasar el mouse).
 export default function Ticker() {
-  const { quotes, loading, error } = useMarket()
-  const live  = !loading && !error && quotes.length >= 4
-  const items = live ? quotes : FALLBACK
-  const doubled = useMemo(() => [...items, ...items], [items])
-
+  const { quotes, live } = useMarket()
+  const list = [...quotes, ...quotes]
   return (
-    <div className={s.wrap}>
-      <div className={s.label}>{live ? 'EN VIVO' : 'DELAYED'}</div>
-      <div className={s.scroll}>
-        <div className={s.track} style={{ animationDuration: `${doubled.length * 3}s` }}>
-          {doubled.map((t, i) => (
-            <div className={s.item} key={i}>
-              <span className={s.name}>{t.sym}</span>
-              <span className={s.val}>{fmt(t.price, t.sym)}</span>
-              <span className={`${s.chg} ${t.chg >= 0 ? s.up : s.dn}`}>
-                {t.chg >= 0 ? '▲' : '▼'} {Math.abs(t.chg).toFixed(2)}%
+    <div className="ticker" aria-label="Cotizaciones de mercado">
+      <span className={`ticker-label${live ? ' live' : ''}`}>{live ? 'En vivo' : 'Referencial'}</span>
+      <div className="ticker-scroll">
+        <div className="ticker-track" style={{ animationDuration: `${list.length * 3}s` }}>
+          {list.map((q, i) => (
+            <span className="ticker-item" key={i} aria-hidden={i >= quotes.length}>
+              <b>{q.sym}</b>
+              <span>{fmtPrice(q.price, q.sym)}</span>
+              <span className={q.chg >= 0 ? 'up' : 'down'}>
+                {q.chg >= 0 ? '▲' : '▼'} {Math.abs(q.chg).toFixed(2)}%
               </span>
-            </div>
+            </span>
           ))}
         </div>
       </div>
