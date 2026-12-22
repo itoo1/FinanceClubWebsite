@@ -1,0 +1,4 @@
+
+# Caché de Vite y configuración local de vista previa
+client/node_modules/.vite/
+client/.env.production-api
