@@ -1036,3 +1036,17 @@ button.rep-row:focus-visible { outline: 2px solid var(--blue-2); outline-offset:
 .ev-more:hover { color: var(--white); }
 .ev-more .team-toggle { width: 40px; height: 40px; }
 .ev-more[aria-expanded="true"] .team-toggle::after { transform: translate(-50%, -50%) rotate(0deg); }
+/* Partners: carrusel deslizable en celular */
+.pg-nav { display: none; }
+@media (max-width: 600px) {
+  .pg { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-right: calc(-1 * var(--gutter, 20px)); padding-right: var(--gutter, 20px); scroll-padding-left: 0; }
+  .pg::-webkit-scrollbar { display: none; }
+  .pg-card { flex: 0 0 78%; scroll-snap-align: start; }
+  .pg .reveal { opacity: 1; transform: none; }
+  .pg-nav { display: flex; align-items: center; gap: 16px; margin-top: 32px; }
+  .pg-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pg-bar { flex: 1; height: 1px; background: rgba(255,255,255,.18); position: relative; }
+  .pg-bar span { position: absolute; left: 0; top: -0.5px; height: 2px; background: var(--blue-2); transition: width .3s; }
+  .pg-arrow { width: 44px; height: 44px; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: none; color: var(--navy); font-size: 18px; cursor: pointer; }
+  .pg-arrow:disabled { opacity: .3; cursor: default; }
+}
