@@ -176,7 +176,7 @@ const EVENTS = [
 const INDUSTRY_EVENTS = [
   {
     id: 101,
-    day: '05', month: 'AGO',
+    day: '05', month: 'AGO', year: '2026',
     name: 'Fitch on Chile',
     organizer: 'Fitch Ratings',
     time: '8:30 - 12:00',
@@ -188,7 +188,7 @@ const INDUSTRY_EVENTS = [
   },
   {
     id: 102,
-    day: '16', month: 'JUL',
+    day: '16', month: 'JUL', year: '2026',
     name: 'LEAP: Leadership Excellence through Awareness and Practice',
     organizer: 'INSEAD Executive Education',
     time: '10:00 CEST · 1 hora',
@@ -200,7 +200,7 @@ const INDUSTRY_EVENTS = [
   },
   {
     id: 103,
-    day: '08', month: 'JUL',
+    day: '08', month: 'JUL', year: '2026',
     name: 'U.S. Market Insights con Liz Ann Sonders',
     organizer: 'Charles Schwab',
     time: '9:00 AM ET',
@@ -212,7 +212,7 @@ const INDUSTRY_EVENTS = [
   },
   {
     id: 104,
-    day: '20', month: 'DIC',
+    day: '20', month: 'DIC', year: '2026',
     name: 'Equity Research Stock Pitch Competition',
     organizer: 'Jefferies',
     time: 'Cierre de postulaciones, 23:55 ET',
@@ -225,7 +225,7 @@ const INDUSTRY_EVENTS = [
   },
   {
     id: 105,
-    day: '22', month: 'DIC',
+    day: '22', month: 'DIC', year: '2026',
     name: 'Perspectivas 2027',
     organizer: 'CFA Society Chile',
     time: '9:00',

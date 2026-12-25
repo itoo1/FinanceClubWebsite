@@ -5,6 +5,9 @@ import SplitText from '../components/SplitText'
 import { ACTIVITIES, byDate, IMAGES, VIDEOS } from '../content'
 import { useEvents, useIndustryEvents } from '../hooks/useData'
 
+// Del más nuevo al más antiguo, considerando el año
+const newestFirst = (a, b) => (Number(b.year) || 0) - (Number(a.year) || 0) || byDate(b, a)
+
 export default function Eventos() {
   const { events } = useEvents()
   const { industryEvents } = useIndustryEvents()
@@ -57,7 +60,7 @@ export default function Eventos() {
             </p>
           </div>
           <div className="industry" data-stagger="140">
-            {[...industryEvents].sort(byDate).map((ev, i) => (
+            {[...industryEvents].sort(newestFirst).map((ev, i) => (
               <article className="industry-card reveal" data-from={['left', 'tilt', 'right'][i % 3]} key={ev.id}>
                 <div className="card-img mask" data-from="up">
                   <img src={ev.image} alt={ev.name} className="fill" loading="lazy" />
