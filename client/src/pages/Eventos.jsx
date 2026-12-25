@@ -66,8 +66,10 @@ export default function Eventos() {
                   <small>{ev.organizer}</small>
                   <h3>{ev.name}</h3>
                   <p>{ev.desc}</p>
-                  <span className="event-meta">{ev.day} {ev.month} · {ev.time}<br />{ev.location}</span>
-                  {ev.link ? (
+                  <span className="event-meta">{ev.month ? `${ev.day} ${ev.month} · ${ev.time}` : 'Fecha por confirmar'}<br />{ev.location}</span>
+                  {ev.closed ? (
+                    <span className="event-closed">{ev.closed}</span>
+                  ) : ev.link ? (
                     <a href={ev.link} target="_blank" rel="noopener noreferrer" className="btn btn--blue">Inscribirme →</a>
                   ) : (
                     <Link to={`/contacto?evento=${encodeURIComponent(ev.name)}`} className="btn btn--blue">¿Te interesa? Contáctanos →</Link>
