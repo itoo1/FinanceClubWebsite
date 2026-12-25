@@ -66,7 +66,7 @@ export default function Eventos() {
                   <small>{ev.organizer}</small>
                   <h3>{ev.name}</h3>
                   <p>{ev.desc}</p>
-                  <span className="event-meta">{ev.month ? `${ev.day} ${ev.month} · ${ev.time}` : 'Fecha por confirmar'}<br />{ev.location}</span>
+                  <span className="event-meta">{ev.month ? [[ev.day, ev.month, ev.year].filter(Boolean).join(' '), ev.time].filter(Boolean).join(' · ') : 'Fecha por confirmar'}<br />{ev.location}</span>
                   {ev.closed ? (
                     <span className="event-closed">{ev.closed}</span>
                   ) : ev.link ? (

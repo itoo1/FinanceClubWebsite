@@ -238,7 +238,7 @@ const INDUSTRY_EVENTS = [
   },
   {
     id: 106,
-    day: '', month: '',
+    day: '02', month: 'ENE', year: '2027',
     name: 'Codex Community Meetup Concepción',
     organizer: 'Codex Community',
     time: '',
